@@ -1,10 +1,10 @@
 {
- "updatedAt": "2026-11-28",
- "basisDate": "2026-11-28",
+ "updatedAt": "2026-11-29",
+ "basisDate": "2026-11-29",
  "count": 39,
  "summary": {
   "total": 39,
-  "soon": 19,
+  "soon": 22,
   "gov": 8,
   "publicOrg": 13,
   "corp": 18,
@@ -49,7 +49,7 @@
    "winners": "",
    "entryType": "공모·제출",
    "prizeType": "상금·시상",
-   "dday": 1,
+   "dday": 0,
    "status": "마감임박"
   },
   {
@@ -83,7 +83,7 @@
    "winners": "72명",
    "entryType": "퀴즈·퍼즐",
    "prizeType": "기프티콘",
-   "dday": 1,
+   "dday": 0,
    "status": "마감임박"
   },
   {
@@ -116,7 +116,7 @@
    "winners": "100명",
    "entryType": "퀴즈·퍼즐",
    "prizeType": "기타",
-   "dday": 2,
+   "dday": 1,
    "status": "마감임박"
   },
   {
@@ -150,7 +150,7 @@
    "winners": "5명",
    "entryType": "공모·제출",
    "prizeType": "상금·시상",
-   "dday": 2,
+   "dday": 1,
    "status": "마감임박"
   },
   {
@@ -184,7 +184,7 @@
    "winners": "",
    "entryType": "공모·제출",
    "prizeType": "상금·시상",
-   "dday": 2,
+   "dday": 1,
    "status": "마감임박"
   },
   {
@@ -218,7 +218,7 @@
    "winners": "",
    "entryType": "공모·제출",
    "prizeType": "상금·시상",
-   "dday": 2,
+   "dday": 1,
    "status": "마감임박"
   },
   {
@@ -258,7 +258,7 @@
    "difficulty": "인증·공모",
    "entryType": "댓글·참여인증",
    "prizeType": "기프티콘",
-   "dday": 2,
+   "dday": 1,
    "status": "마감임박"
   },
   {
@@ -298,7 +298,7 @@
    "difficulty": "인증·공모",
    "entryType": "댓글·참여인증",
    "prizeType": "현물·전자기기",
-   "dday": 2,
+   "dday": 1,
    "status": "마감임박"
   },
   {
@@ -338,7 +338,7 @@
    "difficulty": "1분 간편",
    "entryType": "단순응모",
    "prizeType": "상품권·페이",
-   "dday": 2,
+   "dday": 1,
    "status": "마감임박"
   },
   {
@@ -364,14 +364,14 @@
     "서울특별시 공정경제과"
    ],
    "note": "",
-   "verifiedAt": "2026-11-28",
+   "verifiedAt": "2026-11-29",
    "addedAt": "2026-11-26T13:32:23.710Z",
    "source": "자동수집",
    "sourceLabel": "내 손안에 서울 이벤트",
    "sourceId": "seoul-event",
    "entryType": "설문·투표",
    "prizeType": "기타",
-   "dday": 2,
+   "dday": 1,
    "status": "마감임박"
   },
   {
@@ -397,14 +397,14 @@
     "서울특별시 / 신한 땡겨요사업단"
    ],
    "note": "",
-   "verifiedAt": "2026-11-28",
+   "verifiedAt": "2026-11-29",
    "addedAt": "2026-11-26T13:32:23.711Z",
    "source": "자동수집",
    "sourceLabel": "내 손안에 서울 이벤트",
    "sourceId": "seoul-event",
    "entryType": "단순응모",
    "prizeType": "기타",
-   "dday": 2,
+   "dday": 1,
    "status": "마감임박"
   },
   {
@@ -431,14 +431,14 @@
     "서울미래인재재단"
    ],
    "note": "",
-   "verifiedAt": "2026-11-28",
+   "verifiedAt": "2026-11-29",
    "addedAt": "2026-11-26T13:32:30.887Z",
    "source": "자동수집",
    "sourceLabel": "내 손안에 서울 공모전",
    "sourceId": "seoul-contest",
    "entryType": "공모·제출",
    "prizeType": "상금·시상",
-   "dday": 2,
+   "dday": 1,
    "status": "마감임박"
   },
   {
@@ -458,7 +458,7 @@
     "한국관광공사"
    ],
    "note": "",
-   "verifiedAt": "2026-11-28",
+   "verifiedAt": "2026-11-29",
    "addedAt": "2026-11-24T23:57:43.668Z",
    "source": "자동수집",
    "sourceLabel": "관광e배움터 이벤트",
@@ -471,7 +471,7 @@
    "target": "",
    "entryType": "단순응모",
    "prizeType": "기타",
-   "dday": 2,
+   "dday": 1,
    "status": "마감임박"
   },
   {
@@ -505,7 +505,7 @@
    "winners": "100명",
    "entryType": "설문·투표",
    "prizeType": "기프티콘",
-   "dday": 4,
+   "dday": 3,
    "status": "마감임박"
   },
   {
@@ -539,7 +539,7 @@
    "winners": "304명",
    "entryType": "설문·투표",
    "prizeType": "상품권·페이",
-   "dday": 4,
+   "dday": 3,
    "status": "마감임박"
   },
   {
@@ -579,7 +579,7 @@
    "difficulty": "1분 간편",
    "entryType": "단순응모",
    "prizeType": "기프티콘",
-   "dday": 4,
+   "dday": 3,
    "status": "마감임박"
   },
   {
@@ -613,7 +613,7 @@
    "winners": "100명",
    "entryType": "설문·투표",
    "prizeType": "상품권·페이",
-   "dday": 6,
+   "dday": 5,
    "status": "마감임박"
   },
   {
@@ -647,7 +647,7 @@
    "winners": "",
    "entryType": "공모·제출",
    "prizeType": "상금·시상",
-   "dday": 6,
+   "dday": 5,
    "status": "마감임박"
   },
   {
@@ -681,7 +681,7 @@
    "winners": "400명",
    "entryType": "퀴즈·퍼즐",
    "prizeType": "상품권·페이",
-   "dday": 6,
+   "dday": 5,
    "status": "마감임박"
   },
   {
@@ -715,8 +715,8 @@
    "winners": "5명",
    "entryType": "퀴즈·퍼즐",
    "prizeType": "기프티콘",
-   "dday": 8,
-   "status": "진행중"
+   "dday": 7,
+   "status": "마감임박"
   },
   {
    "id": "kh-heritage-survey-2026",
@@ -749,8 +749,8 @@
    "winners": "100명",
    "entryType": "설문·투표",
    "prizeType": "상품권·페이",
-   "dday": 8,
-   "status": "진행중"
+   "dday": 7,
+   "status": "마감임박"
   },
   {
    "id": "auto-8b33d26ea2",
@@ -779,15 +779,15 @@
     "서울시보건환경연구원 운영기획부"
    ],
    "note": "",
-   "verifiedAt": "2026-11-28",
+   "verifiedAt": "2026-11-29",
    "addedAt": "2026-11-26T13:31:26.406Z",
    "source": "자동수집",
    "sourceLabel": "내 손안에 서울 이벤트",
    "sourceId": "seoul-event",
    "entryType": "댓글·참여인증",
    "prizeType": "상품권·페이",
-   "dday": 8,
-   "status": "진행중"
+   "dday": 7,
+   "status": "마감임박"
   },
   {
    "id": "auto-6ffb446249",
@@ -812,14 +812,14 @@
     "한국관광공사"
    ],
    "note": "",
-   "verifiedAt": "2026-11-28",
+   "verifiedAt": "2026-11-29",
    "addedAt": "2026-11-26T13:31:35.006Z",
    "source": "자동수집",
    "sourceLabel": "관광e배움터 이벤트",
    "sourceId": "touredu-kto-event",
    "entryType": "댓글·참여인증",
    "prizeType": "기타",
-   "dday": 10,
+   "dday": 9,
    "status": "진행중"
   },
   {
@@ -859,7 +859,7 @@
    "difficulty": "1분 간편",
    "entryType": "퀴즈·퍼즐",
    "prizeType": "상품권·페이",
-   "dday": 13,
+   "dday": 12,
    "status": "진행중"
   },
   {
@@ -896,7 +896,7 @@
    "source": "공식 확인",
    "entryType": "단순응모",
    "prizeType": "기프티콘",
-   "dday": 15,
+   "dday": 14,
    "status": "진행중"
   },
   {
@@ -916,7 +916,7 @@
     "한국관광공사"
    ],
    "note": "",
-   "verifiedAt": "2026-11-28",
+   "verifiedAt": "2026-11-29",
    "addedAt": "2026-11-24T23:57:43.668Z",
    "source": "자동수집",
    "sourceLabel": "관광e배움터 이벤트",
@@ -929,7 +929,7 @@
    "target": "",
    "entryType": "단순응모",
    "prizeType": "기타",
-   "dday": 15,
+   "dday": 14,
    "status": "진행중"
   },
   {
@@ -966,7 +966,7 @@
    "source": "공식 확인",
    "entryType": "댓글·참여인증",
    "prizeType": "상품권·페이",
-   "dday": 17,
+   "dday": 16,
    "status": "진행중"
   },
   {
@@ -1006,7 +1006,7 @@
    "difficulty": "1분 간편",
    "entryType": "댓글·참여인증",
    "prizeType": "기타",
-   "dday": 20,
+   "dday": 19,
    "status": "진행중"
   },
   {
@@ -1032,14 +1032,14 @@
     "서울특별시 식품정책과"
    ],
    "note": "",
-   "verifiedAt": "2026-11-28",
+   "verifiedAt": "2026-11-29",
    "addedAt": "2026-11-26T13:32:23.711Z",
    "source": "자동수집",
    "sourceLabel": "내 손안에 서울 이벤트",
    "sourceId": "seoul-event",
    "entryType": "단순응모",
    "prizeType": "기타",
-   "dday": 20,
+   "dday": 19,
    "status": "진행중"
   },
   {
@@ -1070,14 +1070,14 @@
     "서울AI재단"
    ],
    "note": "",
-   "verifiedAt": "2026-11-28",
+   "verifiedAt": "2026-11-29",
    "addedAt": "2026-11-26T13:32:23.711Z",
    "source": "자동수집",
    "sourceLabel": "내 손안에 서울 이벤트",
    "sourceId": "seoul-event",
    "entryType": "단순응모",
    "prizeType": "기타",
-   "dday": 22,
+   "dday": 21,
    "status": "진행중"
   },
   {
@@ -1114,7 +1114,7 @@
    "source": "공식 확인",
    "entryType": "퀴즈·퍼즐",
    "prizeType": "상품권·페이",
-   "dday": 23,
+   "dday": 22,
    "status": "진행중"
   },
   {
@@ -1148,7 +1148,7 @@
    "winners": "3명",
    "entryType": "퀴즈·퍼즐",
    "prizeType": "기프티콘",
-   "dday": 23,
+   "dday": 22,
    "status": "진행중"
   },
   {
@@ -1185,7 +1185,7 @@
    "source": "공식 확인",
    "entryType": "단순응모",
    "prizeType": "상품권·페이",
-   "dday": 33,
+   "dday": 32,
    "status": "진행중"
   },
   {
@@ -1226,7 +1226,7 @@
    "difficulty": "인증·공모",
    "entryType": "댓글·참여인증",
    "prizeType": "상품권·페이",
-   "dday": 33,
+   "dday": 32,
    "status": "진행중"
   },
   {
@@ -1266,7 +1266,7 @@
    "difficulty": "인증·공모",
    "entryType": "단순응모",
    "prizeType": "상금·시상",
-   "dday": 33,
+   "dday": 32,
    "status": "진행중"
   },
   {
@@ -1306,7 +1306,7 @@
    "difficulty": "1분 간편",
    "entryType": "댓글·참여인증",
    "prizeType": "상품권·페이",
-   "dday": 33,
+   "dday": 32,
    "status": "진행중"
   },
   {
@@ -1346,7 +1346,7 @@
    "difficulty": "인증·공모",
    "entryType": "단순응모",
    "prizeType": "현물·전자기기",
-   "dday": 33,
+   "dday": 32,
    "status": "진행중"
   },
   {
@@ -1373,14 +1373,14 @@
     "서울공예박물관 전시기획과"
    ],
    "note": "",
-   "verifiedAt": "2026-11-28",
+   "verifiedAt": "2026-11-29",
    "addedAt": "2026-11-26T13:32:30.887Z",
    "source": "자동수집",
    "sourceLabel": "내 손안에 서울 공모전",
    "sourceId": "seoul-contest",
    "entryType": "공모·제출",
    "prizeType": "기타",
-   "dday": 43,
+   "dday": 42,
    "status": "진행중"
   },
   {
@@ -1417,7 +1417,7 @@
    "source": "공식 확인",
    "entryType": "단순응모",
    "prizeType": "기프티콘",
-   "dday": 64,
+   "dday": 63,
    "status": "진행중"
   }
  ]
