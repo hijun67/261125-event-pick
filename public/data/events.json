@@ -1,131 +1,23 @@
 {
- "updatedAt": "2026-12-02",
- "basisDate": "2026-12-02",
- "count": 36,
+ "updatedAt": "2026-12-03",
+ "basisDate": "2026-12-03",
+ "count": 33,
  "summary": {
-  "total": 36,
-  "soon": 12,
-  "gov": 8,
+  "total": 33,
+  "soon": 11,
+  "gov": 6,
   "publicOrg": 11,
-  "corp": 17,
+  "corp": 16,
   "contest": 3,
   "byPrize": {
-   "상품권·페이": 17,
-   "기프티콘": 6,
+   "상품권·페이": 15,
+   "기프티콘": 4,
    "현물·전자기기": 3,
    "상금·시상": 2,
-   "기타": 8
+   "기타": 9
   }
  },
  "events": [
-  {
-   "id": "mois-modu-square-reopen-2026",
-   "title": "모두의 광장 개편 기념 이벤트",
-   "organizer": "행정안전부",
-   "category": "정부·지자체",
-   "type": "경품·이벤트",
-   "start": "2026-11-18",
-   "end": "2026-12-02",
-   "endTime": "",
-   "prize": "온누리상품권 5만원 4명 · 치킨 모바일쿠폰 2만원 20명 · 커피 모바일쿠폰 5천원 280명 (총 304명)",
-   "howTo": "모두의 광장(modu.go.kr) 로그인 후 제안 작성·의견 남기기·투표·설문 중 1개 참여 → 개편 기념 설문 응답 후 제출",
-   "url": "https://modu.go.kr/front/qustnrNew/qustnrNewFrontView.do?menu_id=421&qustnr_id=643fda170e704cc697601a0d0bac3e93",
-   "tags": [
-    "온누리상품권",
-    "설문",
-    "정책참여",
-    "행정안전부"
-   ],
-   "note": "설문만 제출하면 응모로 인정되지 않고, 인정 활동 1회를 먼저 해야 합니다.",
-   "verifiedAt": "2026-11-25",
-   "addedAt": "2026-11-25T08:40:00+09:00",
-   "sourceLabel": "행정안전부 모두의 광장 공식 페이지",
-   "source": "공식 확인",
-   "announceDate": "",
-   "announceNote": "",
-   "cautions": "",
-   "target": "",
-   "steps": [],
-   "winners": "304명",
-   "entryType": "설문·투표",
-   "prizeType": "상품권·페이",
-   "dday": 0,
-   "status": "마감임박"
-  },
-  {
-   "id": "daegu-heatwave-survey-2026",
-   "title": "2026년 대구광역시 폭염 대응 시민 설문조사",
-   "organizer": "대구광역시",
-   "category": "정부·지자체",
-   "type": "경품·이벤트",
-   "start": "2026-11-20",
-   "end": "2026-12-02",
-   "endTime": "",
-   "prize": "아메리카노 1잔 (100명)",
-   "howTo": "공지의 수제비 링크(talk.daegu.go.kr)나 QR코드로 접속해 폭염 대응 설문 응답",
-   "url": "https://www.daegu.go.kr/index.do?bbsId=BBS_00029&menu_id=00000854&menu_link=%2Ficms%2Fbbs%2FselectBoardArticle.do&nttId=832738",
-   "tags": [
-    "커피",
-    "설문",
-    "대구",
-    "폭염"
-   ],
-   "note": "대구시민 누구나. 당첨자는 2026-12-31 이전 개별 연락.",
-   "verifiedAt": "2026-11-25",
-   "addedAt": "2026-11-25T08:43:00+09:00",
-   "sourceLabel": "대구광역시 공지사항(자연재난과)",
-   "source": "공식 확인",
-   "announceDate": "2026-12-31",
-   "announceNote": "",
-   "cautions": "당첨 발표는 2026.12.31. 전 당첨자에게 개별 발송.",
-   "target": "",
-   "steps": [],
-   "winners": "100명",
-   "entryType": "설문·투표",
-   "prizeType": "기프티콘",
-   "dday": 0,
-   "status": "마감임박"
-  },
-  {
-   "id": "musinsa-baskinrobbins-random-gift-2026",
-   "title": "무신사 x 배스킨라빈스 랜덤 기프트 — 응모하면 쿠폰 100% 지급",
-   "organizer": "무신사",
-   "category": "기업",
-   "type": "경품·이벤트",
-   "start": "2026-11-22",
-   "end": "2026-12-02",
-   "endTime": "23:59",
-   "prize": "응모자 전원 — 배스킨라빈스 쿠폰 랜덤 지급 (1인 1회)",
-   "howTo": "무신사 앱 이벤트 페이지에서 1인 1회 응모 → 배스킨라빈스 쿠폰을 랜덤으로 지급",
-   "url": "https://www.musinsa.com/content/1569968431877906666",
-   "tags": [
-    "배스킨라빈스",
-    "아이스크림",
-    "쿠폰",
-    "100%당첨"
-   ],
-   "note": "같은 제휴로 무퀴즈(11-28~12-02)와 매장 행운권 이벤트(11-20~12-16)도 함께 진행됩니다.",
-   "verifiedAt": "2026-11-26",
-   "addedAt": "2026-11-26T23:28:00+09:00",
-   "sourceLabel": "무신사 공식 이벤트 페이지",
-   "source": "공식 확인",
-   "announceDate": "",
-   "announceNote": "응모 즉시 지급(수량 소진 시 조기 종료)",
-   "cautions": "준비 수량이 소진되면 조기 종료될 수 있습니다. 무퀴즈는 정답자 추첨으로 따로 운영됩니다.",
-   "target": "무신사 앱 회원",
-   "steps": [
-    "무신사 앱 이벤트 페이지 접속",
-    "1인 1회 응모",
-    "배스킨라빈스 쿠폰 랜덤 수령"
-   ],
-   "winners": "응모자 전원",
-   "channel": "앱·기타",
-   "difficulty": "1분 간편",
-   "entryType": "단순응모",
-   "prizeType": "기프티콘",
-   "dday": 0,
-   "status": "마감임박"
-  },
   {
    "id": "ulsan-best5-survey-2026",
    "title": "2026년 「울산시정 베스트 5」 시민 설문조사",
@@ -157,7 +49,7 @@
    "winners": "100명",
    "entryType": "설문·투표",
    "prizeType": "상품권·페이",
-   "dday": 2,
+   "dday": 1,
    "status": "마감임박"
   },
   {
@@ -191,7 +83,7 @@
    "winners": "400명",
    "entryType": "퀴즈·퍼즐",
    "prizeType": "상품권·페이",
-   "dday": 2,
+   "dday": 1,
    "status": "마감임박"
   },
   {
@@ -225,7 +117,7 @@
    "winners": "",
    "entryType": "공모·제출",
    "prizeType": "상금·시상",
-   "dday": 2,
+   "dday": 1,
    "status": "마감임박"
   },
   {
@@ -259,7 +151,7 @@
    "winners": "100명",
    "entryType": "설문·투표",
    "prizeType": "상품권·페이",
-   "dday": 4,
+   "dday": 3,
    "status": "마감임박"
   },
   {
@@ -293,7 +185,7 @@
    "winners": "5명",
    "entryType": "퀴즈·퍼즐",
    "prizeType": "기프티콘",
-   "dday": 4,
+   "dday": 3,
    "status": "마감임박"
   },
   {
@@ -332,7 +224,7 @@
    "difficulty": "1분 간편",
    "entryType": "단순응모",
    "prizeType": "상품권·페이",
-   "dday": 4,
+   "dday": 3,
    "status": "마감임박"
   },
   {
@@ -362,46 +254,14 @@
     "서울시보건환경연구원 운영기획부"
    ],
    "note": "",
-   "verifiedAt": "2026-12-02",
+   "verifiedAt": "2026-12-03",
    "addedAt": "2026-11-26T13:31:26.406Z",
    "source": "자동수집",
    "sourceLabel": "내 손안에 서울 이벤트",
    "sourceId": "seoul-event",
    "entryType": "댓글·참여인증",
    "prizeType": "상품권·페이",
-   "dday": 4,
-   "status": "마감임박"
-  },
-  {
-   "id": "auto-5c641e0fd1",
-   "title": "한국우표포털 연하우표 발행 기념 이벤트",
-   "organizer": "한국우편사업진흥원",
-   "category": "공공기관",
-   "type": "경품·이벤트",
-   "start": "2026-12-01",
-   "end": "2026-12-06",
-   "endTime": "",
-   "announceDate": "",
-   "announceNote": "",
-   "winners": "",
-   "prize": "원문 확인 (경품 유무는 설문마다 다름)",
-   "howTo": "모두의 광장에서 로그인 후 설문·투표 참여",
-   "steps": [],
-   "cautions": "",
-   "target": "",
-   "url": "https://modu.go.kr/front/qustnrNew/qustnrNewFrontView.do?menu_id=421&qustnr_id=b61a38e15e7744c68ef2e494be4ffbab&searchQustnrSttusCode=&search_sj_cn=&search_orgNm=&search_code=&search_txt=&qustnr_bgnde=&qustnr_endde=&date_range=&orderBy=&miv_pageNo=",
-   "tags": [
-    "한국우편사업진흥원"
-   ],
-   "note": "",
-   "verifiedAt": "2026-12-02",
-   "addedAt": "2026-11-30T22:05:22.345Z",
-   "source": "자동수집",
-   "sourceLabel": "모두의 광장 설문 목록",
-   "sourceId": "modu-square-survey",
-   "entryType": "설문·투표",
-   "prizeType": "기타",
-   "dday": 4,
+   "dday": 3,
    "status": "마감임박"
   },
   {
@@ -427,14 +287,14 @@
     "한국관광공사"
    ],
    "note": "",
-   "verifiedAt": "2026-12-02",
+   "verifiedAt": "2026-12-03",
    "addedAt": "2026-11-26T13:31:35.006Z",
    "source": "자동수집",
    "sourceLabel": "관광e배움터 이벤트",
    "sourceId": "touredu-kto-event",
    "entryType": "댓글·참여인증",
    "prizeType": "기타",
-   "dday": 6,
+   "dday": 5,
    "status": "마감임박"
   },
   {
@@ -472,8 +332,8 @@
    "winners": "50명",
    "entryType": "댓글·참여인증",
    "prizeType": "현물·전자기기",
-   "dday": 8,
-   "status": "진행중"
+   "dday": 7,
+   "status": "마감임박"
   },
   {
    "id": "auto-7006efff2c",
@@ -499,15 +359,15 @@
     "서울특별시 체육정책과"
    ],
    "note": "",
-   "verifiedAt": "2026-12-02",
+   "verifiedAt": "2026-12-03",
    "addedAt": "2026-12-01T22:05:56.667Z",
    "source": "자동수집",
    "sourceLabel": "내 손안에 서울 공모전",
    "sourceId": "seoul-contest",
    "entryType": "공모·제출",
    "prizeType": "기타",
-   "dday": 8,
-   "status": "진행중"
+   "dday": 7,
+   "status": "마감임박"
   },
   {
    "id": "auto-918499add0",
@@ -531,15 +391,15 @@
     "통일부"
    ],
    "note": "",
-   "verifiedAt": "2026-12-02",
+   "verifiedAt": "2026-12-03",
    "addedAt": "2026-12-01T22:05:57.452Z",
    "source": "자동수집",
    "sourceLabel": "모두의 광장 설문 목록",
    "sourceId": "modu-square-survey",
    "entryType": "설문·투표",
    "prizeType": "상품권·페이",
-   "dday": 8,
-   "status": "진행중"
+   "dday": 7,
+   "status": "마감임박"
   },
   {
    "id": "musinsa-ten-million-points-2026",
@@ -578,39 +438,7 @@
    "difficulty": "1분 간편",
    "entryType": "퀴즈·퍼즐",
    "prizeType": "상품권·페이",
-   "dday": 9,
-   "status": "진행중"
-  },
-  {
-   "id": "auto-b8995dd1d6",
-   "title": "경영가치 퀴즈 이벤트(CU편의점 금액권 증정)",
-   "organizer": "건강보험심사평가원",
-   "category": "공공기관",
-   "type": "퀴즈",
-   "start": "2026-11-30",
-   "end": "2026-12-11",
-   "endTime": "",
-   "announceDate": "",
-   "announceNote": "",
-   "winners": "",
-   "prize": "원문 확인 (경품 유무는 설문마다 다름)",
-   "howTo": "모두의 광장에서 로그인 후 설문·투표 참여",
-   "steps": [],
-   "cautions": "",
-   "target": "",
-   "url": "https://modu.go.kr/front/qustnrNew/qustnrNewFrontView.do?menu_id=421&qustnr_id=4ccb0c5e9c71444a9fc5193319adb439&searchQustnrSttusCode=&search_sj_cn=&search_orgNm=&search_code=&search_txt=&qustnr_bgnde=&qustnr_endde=&date_range=&orderBy=&miv_pageNo=",
-   "tags": [
-    "건강보험심사평가원"
-   ],
-   "note": "",
-   "verifiedAt": "2026-12-02",
-   "addedAt": "2026-11-30T22:05:22.345Z",
-   "source": "자동수집",
-   "sourceLabel": "모두의 광장 설문 목록",
-   "sourceId": "modu-square-survey",
-   "entryType": "퀴즈·퍼즐",
-   "prizeType": "상품권·페이",
-   "dday": 9,
+   "dday": 8,
    "status": "진행중"
   },
   {
@@ -647,7 +475,7 @@
    "source": "공식 확인",
    "entryType": "단순응모",
    "prizeType": "기프티콘",
-   "dday": 11,
+   "dday": 10,
    "status": "진행중"
   },
   {
@@ -667,7 +495,7 @@
     "한국관광공사"
    ],
    "note": "",
-   "verifiedAt": "2026-12-02",
+   "verifiedAt": "2026-12-03",
    "addedAt": "2026-11-24T23:57:43.668Z",
    "source": "자동수집",
    "sourceLabel": "관광e배움터 이벤트",
@@ -679,6 +507,38 @@
    "cautions": "",
    "target": "",
    "entryType": "단순응모",
+   "prizeType": "기타",
+   "dday": 10,
+   "status": "진행중"
+  },
+  {
+   "id": "auto-25e4b714a0",
+   "title": "내가 추천하는 AI디지털배움터 콘텐츠(11.30~12.14, 경품증정)",
+   "organizer": "한국지능정보사회진흥원",
+   "category": "공공기관",
+   "type": "경품·이벤트",
+   "start": "2026-12-02",
+   "end": "2026-12-14",
+   "endTime": "",
+   "announceDate": "",
+   "announceNote": "",
+   "winners": "",
+   "prize": "원문 확인 (경품 유무는 설문마다 다름)",
+   "howTo": "모두의 광장에서 로그인 후 설문·투표 참여",
+   "steps": [],
+   "cautions": "",
+   "target": "",
+   "url": "https://modu.go.kr/front/qustnrNew/qustnrNewFrontView.do?menu_id=421&qustnr_id=d7472ff22cd0483c9bb3667a628ef983&searchQustnrSttusCode=&search_sj_cn=&search_orgNm=&search_code=&search_txt=&qustnr_bgnde=&qustnr_endde=&date_range=&orderBy=&miv_pageNo=",
+   "tags": [
+    "한국지능정보사회진흥원"
+   ],
+   "note": "",
+   "verifiedAt": "2026-12-03",
+   "addedAt": "2026-12-02T22:06:12.082Z",
+   "source": "자동수집",
+   "sourceLabel": "모두의 광장 설문 목록",
+   "sourceId": "modu-square-survey",
+   "entryType": "설문·투표",
    "prizeType": "기타",
    "dday": 11,
    "status": "진행중"
@@ -717,6 +577,38 @@
    "source": "공식 확인",
    "entryType": "댓글·참여인증",
    "prizeType": "상품권·페이",
+   "dday": 12,
+   "status": "진행중"
+  },
+  {
+   "id": "auto-0f7e87715d",
+   "title": "AI디지털배움터 웹드라마 퀴즈(12.02~12.16, 경품증정)",
+   "organizer": "한국지능정보사회진흥원",
+   "category": "공공기관",
+   "type": "퀴즈",
+   "start": "2026-12-02",
+   "end": "2026-12-16",
+   "endTime": "",
+   "announceDate": "",
+   "announceNote": "",
+   "winners": "",
+   "prize": "원문 확인 (경품 유무는 설문마다 다름)",
+   "howTo": "모두의 광장에서 로그인 후 설문·투표 참여",
+   "steps": [],
+   "cautions": "",
+   "target": "",
+   "url": "https://modu.go.kr/front/qustnrNew/qustnrNewFrontView.do?menu_id=421&qustnr_id=89edcef0c92c4cbda910063920487e2f&searchQustnrSttusCode=&search_sj_cn=&search_orgNm=&search_code=&search_txt=&qustnr_bgnde=&qustnr_endde=&date_range=&orderBy=&miv_pageNo=",
+   "tags": [
+    "한국지능정보사회진흥원"
+   ],
+   "note": "",
+   "verifiedAt": "2026-12-03",
+   "addedAt": "2026-12-02T22:06:12.082Z",
+   "source": "자동수집",
+   "sourceLabel": "모두의 광장 설문 목록",
+   "sourceId": "modu-square-survey",
+   "entryType": "퀴즈·퍼즐",
+   "prizeType": "기타",
    "dday": 13,
    "status": "진행중"
   },
@@ -757,7 +649,7 @@
    "difficulty": "1분 간편",
    "entryType": "댓글·참여인증",
    "prizeType": "기타",
-   "dday": 16,
+   "dday": 15,
    "status": "진행중"
   },
   {
@@ -783,14 +675,14 @@
     "서울특별시 식품정책과"
    ],
    "note": "",
-   "verifiedAt": "2026-12-02",
+   "verifiedAt": "2026-12-03",
    "addedAt": "2026-11-26T13:32:23.711Z",
    "source": "자동수집",
    "sourceLabel": "내 손안에 서울 이벤트",
    "sourceId": "seoul-event",
    "entryType": "단순응모",
    "prizeType": "기타",
-   "dday": 16,
+   "dday": 15,
    "status": "진행중"
   },
   {
@@ -821,14 +713,14 @@
     "서울AI재단"
    ],
    "note": "",
-   "verifiedAt": "2026-12-02",
+   "verifiedAt": "2026-12-03",
    "addedAt": "2026-11-26T13:32:23.711Z",
    "source": "자동수집",
    "sourceLabel": "내 손안에 서울 이벤트",
    "sourceId": "seoul-event",
    "entryType": "단순응모",
    "prizeType": "기타",
-   "dday": 18,
+   "dday": 17,
    "status": "진행중"
   },
   {
@@ -862,7 +754,7 @@
    "winners": "3명",
    "entryType": "퀴즈·퍼즐",
    "prizeType": "기프티콘",
-   "dday": 19,
+   "dday": 18,
    "status": "진행중"
   },
   {
@@ -899,7 +791,7 @@
    "source": "공식 확인",
    "entryType": "퀴즈·퍼즐",
    "prizeType": "상품권·페이",
-   "dday": 19,
+   "dday": 18,
    "status": "진행중"
   },
   {
@@ -939,7 +831,7 @@
    "difficulty": "인증·공모",
    "entryType": "단순응모",
    "prizeType": "상품권·페이",
-   "dday": 23,
+   "dday": 22,
    "status": "진행중"
   },
   {
@@ -976,7 +868,7 @@
    "source": "공식 확인",
    "entryType": "단순응모",
    "prizeType": "상품권·페이",
-   "dday": 29,
+   "dday": 28,
    "status": "진행중"
   },
   {
@@ -1017,7 +909,7 @@
    "difficulty": "인증·공모",
    "entryType": "댓글·참여인증",
    "prizeType": "상품권·페이",
-   "dday": 29,
+   "dday": 28,
    "status": "진행중"
   },
   {
@@ -1057,7 +949,7 @@
    "difficulty": "인증·공모",
    "entryType": "단순응모",
    "prizeType": "상금·시상",
-   "dday": 29,
+   "dday": 28,
    "status": "진행중"
   },
   {
@@ -1097,7 +989,7 @@
    "difficulty": "1분 간편",
    "entryType": "댓글·참여인증",
    "prizeType": "상품권·페이",
-   "dday": 29,
+   "dday": 28,
    "status": "진행중"
   },
   {
@@ -1137,7 +1029,7 @@
    "difficulty": "인증·공모",
    "entryType": "단순응모",
    "prizeType": "현물·전자기기",
-   "dday": 29,
+   "dday": 28,
    "status": "진행중"
   },
   {
@@ -1177,7 +1069,7 @@
    "difficulty": "1분 간편",
    "entryType": "단순응모",
    "prizeType": "상품권·페이",
-   "dday": 29,
+   "dday": 28,
    "status": "진행중"
   },
   {
@@ -1217,7 +1109,7 @@
    "difficulty": "1분 간편",
    "entryType": "퀴즈·퍼즐",
    "prizeType": "상품권·페이",
-   "dday": 29,
+   "dday": 28,
    "status": "진행중"
   },
   {
@@ -1244,14 +1136,14 @@
     "서울공예박물관 전시기획과"
    ],
    "note": "",
-   "verifiedAt": "2026-12-02",
+   "verifiedAt": "2026-12-03",
    "addedAt": "2026-11-26T13:32:30.887Z",
    "source": "자동수집",
    "sourceLabel": "내 손안에 서울 공모전",
    "sourceId": "seoul-contest",
    "entryType": "공모·제출",
    "prizeType": "기타",
-   "dday": 39,
+   "dday": 38,
    "status": "진행중"
   },
   {
@@ -1288,7 +1180,7 @@
    "source": "공식 확인",
    "entryType": "단순응모",
    "prizeType": "기프티콘",
-   "dday": 60,
+   "dday": 59,
    "status": "진행중"
   },
   {
@@ -1327,7 +1219,7 @@
    "difficulty": "퀴즈·설문",
    "entryType": "단순응모",
    "prizeType": "현물·전자기기",
-   "dday": 180,
+   "dday": 179,
    "status": "진행중"
   }
  ]

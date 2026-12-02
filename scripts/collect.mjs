@@ -399,18 +399,24 @@ async function main() {
   const curatedTitles = new Set(curated.map((e) => norm(e.title)));
   const curatedKeys = new Set(curated.map((e) => `${norm(e.organizer)}|${e.end}`));
   const seen = new Set();
+  const seenDup = new Set(); // 같은 주최·제목·마감일이 한 소스에 두 번 올라온 경우(중복 게시) 한 번만 남깁니다.
   const merged = [...curated];
   let added = 0;
   let updated = 0;
 
   const farLimit = new Date(Date.now() + 730 * 86400000).toISOString().slice(0, 10);
-  for (const entry of fresh) {
+  // 중복 게시에서 남길 항목을 고정하기 위해 이미 저장된 항목을 먼저 봅니다(다음 실행에서 id가 바뀌는 것을 막음).
+  const ordered = [...fresh].sort((a, b) => (prevAuto.has(b.id) ? 1 : 0) - (prevAuto.has(a.id) ? 1 : 0));
+  for (const entry of ordered) {
     if (!entry.end || entry.end < today) continue;
     if (entry.end > farLimit) continue; // 출처의 오기(예: 2036년)나 상시 모집은 목록에서 뺍니다.
     if (curatedTitles.has(norm(entry.title))) continue;
     if (curatedKeys.has(`${norm(entry.organizer)}|${entry.end}`)) continue; // 직접 확인 항목과 주최·마감일이 겹치면 중복
     if (seen.has(entry.id)) continue;
     seen.add(entry.id);
+    const dupKey = `${norm(entry.organizer)}|${norm(entry.title)}|${entry.end}`;
+    if (seenDup.has(dupKey)) continue;
+    seenDup.add(dupKey);
     const old = prevAuto.get(entry.id);
     if (old) {
       merged.push({ ...old, ...entry, addedAt: old.addedAt || entry.addedAt });
