@@ -371,9 +371,35 @@ async function main() {
   for (const source of config.sources) {
     const parser = PARSERS[source.kind];
     if (!parser) { console.warn(`- ${source.id}: 파서 없음(kind=${source.kind}), 건너뜀`); continue; }
-    const { ok, status, html, error } = await get(source.url);
+    // 목록이 한 페이지에 다 나오지 않는 소스는 pages 만큼 더 읽습니다(모두의 광장은 9건씩 쪽을 넘김).
+    const pageUrls = [source.url];
+    const pageParam = source.pageParam || 'miv_pageNo';
+    const pageCount = Math.max(1, Math.min(6, Number(source.pages) || 1));
+    for (let p = 2; p <= pageCount; p += 1) {
+      pageUrls.push(`${source.url}${source.url.includes('?') ? '&' : '?'}${pageParam}=${p}`);
+    }
+    let items = [];
+    let ok = false;
+    let status = 0;
+    let error = '';
+    let allOk = true;
+    for (const [idx, pageUrl] of pageUrls.entries()) {
+      const res = await get(pageUrl);
+      if (!res.ok) {
+        if (idx === 0) { error = res.status || res.error; break; }
+        // 뒷쪽 페이지가 실패하면 목록에 없다고 내리지 않도록 이 소스는 판정에서 뺀다.
+        allOk = false;
+        console.warn(`- ${source.id}: ${idx + 1}쪽 요청 실패(${res.status || res.error}) — 이번에는 목록 기준 삭제를 건너뜀`);
+        continue;
+      }
+      ok = true;
+      status = res.status;
+      items.push(...parser(res.html, source));
+      if (idx < pageUrls.length - 1) await new Promise((r) => setTimeout(r, 250));
+    }
     if (!ok) { console.warn(`- ${source.id}: 요청 실패(${status || error}) — 기존 데이터 유지`); continue; }
-    let items = parser(html, source);
+    const seenInSource = new Set();
+    items = items.filter((it) => (seenInSource.has(it.url) ? false : (seenInSource.add(it.url), true)));
     const limited = source.limit ? items.slice(0, source.limit) : items;
     if (source.detail) {
       const detailed = [];
@@ -391,8 +417,8 @@ async function main() {
       items = limited;
     }
     fetched += items.length;
-    okLabels.add(source.id);
-    console.log(`- ${source.id}: ${items.length}건 (HTTP ${status}${source.detail ? ', 상세 포함' : ''})`);
+    if (allOk) okLabels.add(source.id);
+    console.log(`- ${source.id}: ${items.length}건 (HTTP ${status}${source.detail ? ', 상세 포함' : ''}${pageCount > 1 ? `, ${pageUrls.length}쪽` : ''})`);
     for (const raw of items) fresh.push({ ...toEntry(raw), sourceId: source.id });
   }
 
