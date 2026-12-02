@@ -173,7 +173,7 @@ export function parseModu(html, source) {
       howTo: '모두의 광장에서 로그인 후 설문·투표 참여',
       type: /퀴즈|QUIZ/.test(title) ? '퀴즈' : '경품·이벤트',
       category: classify(organizer, source.category),
-      url: 'https://modu.go.kr' + link[1].replace(/&amp;/g, '&'),
+      url: 'https://modu.go.kr' + link[1].replace(/&amp;/g, '&').replace(/miv_pageNo=\d*/, 'miv_pageNo='),
       sourceLabel: '모두의 광장 설문 목록',
       tags: [organizer].filter(Boolean),
     });

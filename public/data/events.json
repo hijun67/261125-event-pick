@@ -442,7 +442,7 @@
    "status": "진행중"
   },
   {
-   "id": "auto-7de8063a04",
+   "id": "auto-b8995dd1d6",
    "title": "경영가치 퀴즈 이벤트(CU편의점 금액권 증정)",
    "organizer": "건강보험심사평가원",
    "category": "공공기관",
@@ -458,13 +458,13 @@
    "steps": [],
    "cautions": "",
    "target": "",
-   "url": "https://modu.go.kr/front/qustnrNew/qustnrNewFrontView.do?menu_id=421&qustnr_id=4ccb0c5e9c71444a9fc5193319adb439&searchQustnrSttusCode=&search_sj_cn=&search_orgNm=&search_code=&search_txt=&qustnr_bgnde=&qustnr_endde=&date_range=&orderBy=&miv_pageNo=2",
+   "url": "https://modu.go.kr/front/qustnrNew/qustnrNewFrontView.do?menu_id=421&qustnr_id=4ccb0c5e9c71444a9fc5193319adb439&searchQustnrSttusCode=&search_sj_cn=&search_orgNm=&search_code=&search_txt=&qustnr_bgnde=&qustnr_endde=&date_range=&orderBy=&miv_pageNo=",
    "tags": [
     "건강보험심사평가원"
    ],
    "note": "",
    "verifiedAt": "2026-12-03",
-   "addedAt": "2026-12-02T22:13:06.525Z",
+   "addedAt": "2026-12-02T22:15:19.737Z",
    "source": "자동수집",
    "sourceLabel": "모두의 광장 설문 목록",
    "sourceId": "modu-square-survey",
