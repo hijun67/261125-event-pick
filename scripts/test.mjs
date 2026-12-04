@@ -9,6 +9,12 @@ import {
   channelOf, difficultyOf, scaleOf, winnerCount, icsFor, CHANNELS, SCALES, DIFFICULTIES,
 } from '../src/lib.mjs';
 import { parseSeoulEvent, parseMediahub, parseModu, parseTouredu, seoulJsonLd, enrichSeoul, tidySteps, looseDate, classify } from './collect.mjs';
+import {
+  register as apiRegister, login as apiLogin, logout as apiLogout, me as apiMe,
+  listSubmissions as apiList, createSubmission as apiCreate, readSubmission as apiRead,
+  patchSubmission as apiPatch, removeSubmission as apiRemove, submissionImage as apiImage,
+} from '../server/api.mjs';
+import { verifyPassword as verifyPasswordWith } from '../server/auth.mjs';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const TODAY = todayKST();
@@ -255,6 +261,204 @@ execFileSync(process.execPath, [path.join(ROOT, 'scripts/build.mjs')], {
 const rebuilt = JSON.parse(fs.readFileSync(path.join(pub, 'data/events.json'), 'utf8'));
 ok('재빌드 확인일 = 오늘(KST)', rebuilt.updatedAt === TODAY, rebuilt.updatedAt);
 ok('재빌드 목록에 마감 지난 이벤트 없음', rebuilt.events.every((e) => e.end >= TODAY));
+
+/* 5. 회원제·보안·비공개 내 응모함 */
+console.log('\n[5] 회원제·보안·내 응모함 API');
+
+class MockKV {
+  constructor() { this.map = new Map(); }
+  async get(key, type) {
+    if (!this.map.has(key)) return null;
+    const value = this.map.get(key);
+    if (type === 'json') { try { return JSON.parse(value); } catch (e) { return null; } }
+    return value;
+  }
+  async put(key, value) { this.map.set(key, String(value)); }
+  async delete(key) { this.map.delete(key); }
+}
+
+const ORIGIN = 'https://event-pick.pages.dev';
+const kv = new MockKV();
+const env = { EVENTPICK_KV: kv, AUTH_SECRET: 'test-auth-secret-0123456789' };
+
+function context(handler, method, path, { body, token, params = {}, origin = ORIGIN, raw } = {}) {
+  const headers = new Headers();
+  if (body !== undefined) headers.set('content-type', 'application/json');
+  if (token) headers.set('cookie', `ep_session=${token}`);
+  if (origin) headers.set('origin', origin);
+  const request = new Request(`${ORIGIN}${path}`, {
+    method,
+    headers,
+    body: body !== undefined ? (raw || JSON.stringify(body)) : undefined,
+  });
+  return handler({ request, env, params });
+}
+
+function tokenOf(res) {
+  const cookie = res.headers.get('set-cookie') || '';
+  const m = cookie.match(/ep_session=([^;]+)/);
+  return m ? decodeURIComponent(m[1]) : '';
+}
+
+const PNG = 'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==';
+
+/* 5-1. 미인증 차단 */
+let res = await context(apiList, 'GET', '/api/submissions', { origin: null });
+let payload = await res.json();
+ok('미인증 GET /api/submissions → 401', res.status === 401, String(res.status));
+ok('401 응답에 응모 내역 없음', payload.ok === false && !('items' in payload) && !('count' in payload));
+res = await context(apiImage, 'GET', '/api/submissions/abc/image/0', { origin: null, params: { id: 'abc', idx: '0' } });
+ok('미인증 증빙 이미지 → 401', res.status === 401, String(res.status));
+res = await context(apiCreate, 'POST', '/api/submissions', { body: { eventName: 'x', appliedAt: '2026-12-04' }, origin: null });
+ok('미인증 POST /api/submissions → 401', res.status === 401, String(res.status));
+res = await context(apiRemove, 'DELETE', '/api/submissions/abc', { origin: null, params: { id: 'abc' } });
+ok('미인증 DELETE → 401', res.status === 401, String(res.status));
+res = await context(apiMe, 'GET', '/api/auth/me', { origin: null });
+ok('미인증 /api/auth/me → 401', res.status === 401, String(res.status));
+res = await context(apiImage, 'GET', '/api/submissions/abc/image/0', { token: 'forged-token', origin: null, params: { id: 'abc', idx: '0' } });
+ok('위조 세션 토큰 → 401', res.status === 401, String(res.status));
+
+/* 5-2. 회원가입 */
+res = await context(apiRegister, 'POST', '/api/auth/register', { body: { loginId: 'tester1', password: 'short', name: '테스터' } });
+ok('약한 비밀번호 가입 → 400', res.status === 400, String(res.status));
+res = await context(apiRegister, 'POST', '/api/auth/register', { body: { loginId: 'bad id!', password: 'Passw0rd!2345', name: '테스터' } });
+ok('잘못된 아이디 가입 → 400', res.status === 400);
+res = await context(apiRegister, 'POST', '/api/auth/register', { body: { loginId: 'tester1', password: 'Passw0rd!2345', name: '테스터', email: 'tester1@example.com' } });
+const cookie1 = res.headers.get('set-cookie') || '';
+const token1 = tokenOf(res);
+ok('회원가입 → 201', res.status === 201, String(res.status));
+ok('세션 쿠키 HttpOnly; Secure; SameSite=Lax', /HttpOnly/.test(cookie1) && /Secure/.test(cookie1) && /SameSite=Lax/.test(cookie1) && /Path=\//.test(cookie1), cookie1);
+ok('회원가입 응답에 해시·솔트 없음', !/hash|salt|password/i.test(await res.clone().text()));
+const storedUser = [...kv.map.entries()].filter(([k]) => k.startsWith('user:')).map(([, v]) => JSON.parse(v))[0];
+ok('KV에 비밀번호 원문 없음', !!storedUser && !JSON.stringify(storedUser).includes('Passw0rd!2345'));
+ok('비밀번호는 솔트+PBKDF2 해시', !!storedUser.salt && storedUser.hash && storedUser.hash.length === 64 && storedUser.iterations >= 25000, JSON.stringify({ salt: !!storedUser.salt, iterations: storedUser.iterations }));
+ok('비밀번호 해시에 서버 비밀키(pepper) 적용', storedUser.pepper === 'hmac-sha256');
+ok('다른 AUTH_SECRET으로는 로그인 불가', !(await verifyPasswordWith(storedUser, 'Passw0rd!2345', 'other-secret-0123456789')));
+ok('세션 토큰은 KV에 평문 저장 안 함', ![...kv.map.keys()].some((k) => k.includes(token1)) && [...kv.map.keys()].some((k) => k.startsWith('sess:')));
+res = await context(apiRegister, 'POST', '/api/auth/register', { body: { loginId: 'TESTER1', password: 'Passw0rd!2345', name: '중복' } });
+ok('아이디 중복 가입 → 409', res.status === 409, String(res.status));
+res = await context(apiRegister, 'POST', '/api/auth/register', { body: { loginId: 'tester2', password: 'Passw0rd!2345', name: '중복', email: 'tester1@example.com' } });
+ok('이메일 중복 가입 → 409', res.status === 409, String(res.status));
+
+/* 5-3. 로그인·세션·로그아웃 */
+res = await context(apiLogin, 'POST', '/api/auth/login', { body: { loginId: 'tester1', password: 'wrong-pass-1' } });
+ok('틀린 비밀번호 로그인 → 401', res.status === 401, String(res.status));
+res = await context(apiLogin, 'POST', '/api/auth/login', { body: { loginId: 'tester1', password: 'Passw0rd!2345' } });
+const token2 = tokenOf(res);
+ok('로그인 → 200 + 세션 쿠키', res.status === 200 && !!token2, String(res.status));
+res = await context(apiMe, 'GET', '/api/auth/me', { token: token2, origin: null });
+payload = await res.json();
+ok('/api/auth/me가 로그인 사용자 반환', res.status === 200 && payload.user.loginId === 'tester1' && !('hash' in payload.user), JSON.stringify(payload));
+res = await context(apiLogout, 'POST', '/api/auth/logout', { token: token2 });
+const clearCookie = res.headers.get('set-cookie') || '';
+ok('로그아웃 → 쿠키 만료', res.status === 200 && /Max-Age=0/.test(clearCookie), clearCookie);
+res = await context(apiMe, 'GET', '/api/auth/me', { token: token2, origin: null });
+ok('로그아웃한 토큰 재사용 → 401', res.status === 401, String(res.status));
+res = await context(apiRegister, 'POST', '/api/auth/register', { body: { loginId: 'ratelimit', password: 'Passw0rd!2345', name: '제한' } });
+const rlToken = tokenOf(res);
+ok('로그인 제한 테스트 계정 생성', !!rlToken);
+let lastStatus = 0;
+for (let i = 0; i < 8; i += 1) {
+  res = await context(apiLogin, 'POST', '/api/auth/login', { body: { loginId: 'ratelimit', password: 'nope-nope-1' } });
+  lastStatus = res.status;
+}
+ok('로그인 8회 실패 → 401', lastStatus === 401, String(lastStatus));
+res = await context(apiLogin, 'POST', '/api/auth/login', { body: { loginId: 'ratelimit', password: 'Passw0rd!2345' } });
+const rlBody = await res.json();
+ok('9번째 시도는 맞는 비밀번호도 429', res.status === 429 && rlBody.error === 'too_many_attempts', String(res.status));
+ok('로그인 실패 횟수가 KV에 기록', Number([...kv.map.entries()].find(([k]) => k.startsWith('rl:login:'))?.[1]) >= 8);
+
+/* 5-4. 내 응모함 CRUD·사용자 격리 */
+res = await context(apiRegister, 'POST', '/api/auth/register', { body: { loginId: 'alpha1', password: 'Passw0rd!2345', name: '알파' } });
+const tokenA = tokenOf(res);
+res = await context(apiRegister, 'POST', '/api/auth/register', { body: { loginId: 'beta1', password: 'Passw0rd!2345', name: '베타' } });
+const tokenB = tokenOf(res);
+ok('사용자 A·B 계정 생성', !!tokenA && !!tokenB);
+res = await context(apiCreate, 'POST', '/api/submissions', {
+  token: tokenA,
+  body: {
+    eventName: '테스트 공모전', organizer: '테스트기관', appliedAt: '2026-12-04 07:33',
+    status: '응모완료', announceDate: '2026-12-21', url: 'https://example.go.kr/form',
+    answer: '첫 줄 답변\n둘째 줄 <script>alert(1)</script>', memo: '테스트 메모',
+    images: [{ name: 'a.png', type: 'image/png', data: PNG }, { name: 'b.png', type: 'image/png', data: PNG }],
+  },
+});
+payload = await res.json();
+const subId = payload.item && payload.item.id;
+ok('응모 내역 생성 → 201', res.status === 201 && !!subId, String(res.status));
+ok('생성 응답에 이미지 2장 메타', payload.item.imageCount === 2 && payload.item.images.length === 2);
+res = await context(apiList, 'GET', '/api/submissions', { token: tokenA, origin: null });
+const listA = await res.json();
+const listText = JSON.stringify(listA);
+ok('A 목록에 1건', listA.count === 1 && listA.items.length === 1);
+ok('목록에 답변 전문·줄바꿈 보존', listA.items[0].answer.includes('첫 줄 답변\n둘째 줄'));
+ok('목록 응답에 이미지 원본 데이터 없음', !listText.includes('iVBORw0KGgo') && listA.items[0].imageCount === 2);
+res = await context(apiList, 'GET', '/api/submissions', { token: tokenB, origin: null });
+const listB = await res.json();
+ok('B 목록에는 A 내역이 없음', listB.count === 0, JSON.stringify(listB));
+res = await context(apiRead, 'GET', `/api/submissions/${subId}`, { token: tokenB, origin: null, params: { id: subId } });
+ok('B가 A 내역 단건 조회 → 404', res.status === 404, String(res.status));
+res = await context(apiPatch, 'PATCH', `/api/submissions/${subId}`, { token: tokenB, body: { status: '당첨' }, params: { id: subId } });
+ok('B가 A 내역 수정 → 404', res.status === 404, String(res.status));
+res = await context(apiRemove, 'DELETE', `/api/submissions/${subId}`, { token: tokenB, params: { id: subId } });
+ok('B가 A 내역 삭제 → 404', res.status === 404, String(res.status));
+res = await context(apiImage, 'GET', `/api/submissions/${subId}/image/0`, { token: tokenB, origin: null, params: { id: subId, idx: '0' } });
+ok('B가 A 증빙 이미지 접근 → 404', res.status === 404, String(res.status));
+res = await context(apiImage, 'GET', `/api/submissions/${subId}/image/0`, { token: tokenA, origin: null, params: { id: subId, idx: '0' } });
+const bytes = new Uint8Array(await res.arrayBuffer());
+ok('A는 자기 증빙 이미지 조회 → 200', res.status === 200 && bytes.length > 50, String(res.status));
+ok('이미지 content-type·캐시 금지 헤더', res.headers.get('content-type') === 'image/png' && /no-store/.test(res.headers.get('cache-control') || ''));
+res = await context(apiPatch, 'PATCH', `/api/submissions/${subId}`, { token: tokenA, body: { status: '당첨' }, params: { id: subId } });
+payload = await res.json();
+ok('A가 상태 변경 → 당첨', res.status === 200 && payload.item.status === '당첨', String(res.status));
+res = await context(apiPatch, 'PATCH', `/api/submissions/${subId}`, { token: tokenA, body: { status: '이상한상태' }, params: { id: subId } });
+ok('없는 상태 값 → 400', res.status === 400);
+res = await context(apiCreate, 'POST', '/api/submissions', { token: tokenA, body: { eventName: '', appliedAt: '2026-12-04' } });
+ok('이벤트명 없음 → 400', res.status === 400);
+res = await context(apiCreate, 'POST', '/api/submissions', { token: tokenA, body: { eventName: 'x', appliedAt: '2026-13-40' } });
+ok('잘못된 응모 일시 → 400', res.status === 400);
+res = await context(apiCreate, 'POST', '/api/submissions', { token: tokenA, body: { eventName: 'x', appliedAt: '2026-12-04', url: 'javascript:alert(1)' } });
+ok('http(s) 아닌 URL → 400', res.status === 400);
+res = await context(apiCreate, 'POST', '/api/submissions', { token: tokenA, body: { eventName: 'x', appliedAt: '2026-12-04', images: [1, 2, 3, 4].map((i) => ({ name: `${i}.png`, type: 'image/png', data: PNG })) } });
+ok('이미지 4장 → 400', res.status === 400);
+res = await context(apiCreate, 'POST', '/api/submissions', { token: tokenA, body: { eventName: 'x', appliedAt: '2026-12-04', images: [{ name: 'x.txt', type: 'text/plain', data: 'aGVsbG8=' }] } });
+ok('이미지 아닌 파일 → 400', res.status === 400);
+res = await context(apiCreate, 'POST', '/api/submissions', { body: { eventName: 'x', appliedAt: '2026-12-04' }, token: tokenA, origin: 'https://evil.example' });
+ok('다른 사이트에서 온 쓰기 요청 → 403', res.status === 403, String(res.status));
+res = await context(apiCreate, 'POST', '/api/submissions', { token: tokenA, body: { eventName: 'x', appliedAt: '2026-12-04' }, raw: 'not-json' });
+ok('깨진 JSON → 400', res.status === 400);
+res = await context(apiRemove, 'DELETE', `/api/submissions/${subId}`, { token: tokenA, params: { id: subId } });
+ok('A가 자기 내역 삭제 → 200', res.status === 200);
+res = await context(apiList, 'GET', '/api/submissions', { token: tokenA, origin: null });
+ok('삭제 후 목록 0건', (await res.json()).count === 0);
+ok('삭제 시 증빙 이미지도 KV에서 제거', ![...kv.map.keys()].some((k) => k.startsWith(`img:`) && k.includes(subId)));
+
+/* 5-5. 저장소에 개인정보·응모 데이터가 없는지 */
+const scanTargets = [
+  'src/index.html', 'src/app.js', 'src/mybox.html', 'src/mybox.js', 'src/lib.mjs', 'src/style.css',
+  'scripts/build.mjs', 'scripts/collect.mjs', 'README.md',
+  'server/http.mjs', 'server/auth.mjs', 'server/submissions.mjs', 'server/api.mjs',
+  'functions/_middleware.js', 'functions/api/auth/register.js', 'functions/api/auth/login.js',
+  'functions/api/auth/logout.js', 'functions/api/auth/me.js', 'functions/api/submissions/index.js',
+  'functions/api/submissions/[id].js', 'functions/api/submissions/[id]/image.js',
+  'functions/api/submissions/[id]/image/[idx].js',
+];
+const scanText = scanTargets.map((f) => fs.readFileSync(path.join(ROOT, f), 'utf8')).join('\n');
+ok('코드에 전화번호 없음', !/01[016789][-\s.]?\d{3,4}[-\s.]?\d{4}/.test(scanText));
+ok('코드에 개인 이메일 없음', !/[A-Za-z0-9._%+-]+@(gmail|naver|daum|kakao|hanmail|outlook|hotmail|yahoo)\.[A-Za-z.]{2,}/i.test(scanText));
+ok('코드에 실제 응모 전문 없음', !/월급방위대|단파방송|생계비 부담 경감을/.test(scanText));
+const pubFiles = fs.readdirSync(path.join(ROOT, 'public'), { recursive: true }).map(String);
+ok('public에 증빙 스크린샷 없음', !pubFiles.some((f) => /(form_filled|submitted_confirm|event2-submitted|evidence)/i.test(f)), pubFiles.filter((f) => /(form_filled|submitted_confirm|event2-submitted|evidence)/i.test(f)).join(','));
+
+/* 5-6. 내 응모함 빌드 산출물 */
+const myboxHtml = fs.readFileSync(path.join(pub, 'mybox.html'), 'utf8');
+ok('public/mybox.html 생성', fs.existsSync(path.join(pub, 'mybox.html')));
+ok('public/mybox.js 생성', fs.existsSync(path.join(pub, 'mybox.js')));
+ok('내 응모함 페이지 noindex', myboxHtml.includes('noindex'));
+ok('내 응모함 로그인·목록 UI', myboxHtml.includes('id="login-form"') && myboxHtml.includes('id="subs"') && myboxHtml.includes('id="sub-form"') && myboxHtml.includes('/mybox.js'));
+ok('내 응모함은 sitemap에 없음', !sitemap.includes('/mybox'));
+ok('목록 상단에 내 응모함 링크', indexHtml.includes('href="/mybox"'));
+ok('_headers에 내 응모함 noindex', /\/mybox\*[\s\S]*X-Robots-Tag: noindex/.test(fs.readFileSync(path.join(pub, '_headers'), 'utf8')));
 
 console.log(`\n결과: ${pass}개 통과, ${fails.length}개 실패`);
 if (fails.length) {

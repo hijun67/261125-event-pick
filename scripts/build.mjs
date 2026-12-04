@@ -24,7 +24,7 @@ fs.mkdirSync(path.join(PUB, 'data'), { recursive: true });
 fs.mkdirSync(path.join(PUB, 'e'), { recursive: true });
 
 /* 정적 자원 복사 */
-for (const f of ['style.css', 'app.js', 'lib.mjs', 'favicon.svg']) {
+for (const f of ['style.css', 'app.js', 'mybox.js', 'lib.mjs', 'favicon.svg']) {
   fs.copyFileSync(path.join(ROOT, 'src', f), path.join(PUB, f));
 }
 
@@ -63,6 +63,10 @@ const index = indexTpl
   .replaceAll('{{UPDATED}}', today)
   .replaceAll('{{JSONLD}}', jsonld.replace(/</g, '\\u003c'));
 fs.writeFileSync(path.join(PUB, 'index.html'), index);
+
+/* 비공개 '내 응모함' 페이지 (검색 노출 없음) */
+const myboxTpl = fs.readFileSync(path.join(ROOT, 'src/mybox.html'), 'utf8');
+fs.writeFileSync(path.join(PUB, 'mybox.html'), myboxTpl.replaceAll('{{SITE_URL}}', SITE));
 
 /* 데이터 (브라우저가 읽는 목록) */
 fs.writeFileSync(path.join(PUB, 'data/events.json'), JSON.stringify({
@@ -185,7 +189,7 @@ ${urls.map((u, i) => `  <url><loc>${u}</loc><lastmod>${today}</lastmod><changefr
 fs.writeFileSync(path.join(PUB, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
 
 /* Cloudflare Pages 설정 (정적 사이트, 클린 URL) */
-fs.writeFileSync(path.join(PUB, '_headers'), `/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  X-Frame-Options: SAMEORIGIN\n\n/data/*\n  Cache-Control: public, max-age=300\n`);
+fs.writeFileSync(path.join(PUB, '_headers'), `/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  X-Frame-Options: SAMEORIGIN\n\n/data/*\n  Cache-Control: public, max-age=300\n\n/mybox*\n  X-Robots-Tag: noindex, nofollow\n  Cache-Control: no-store\n`);
 
 console.log(`빌드 완료 — 이벤트 ${events.length}건(마감임박 ${stats.soon}건, 공모전 ${stats.contest}건) · 상세 페이지 ${events.length}개 · sitemap ${urls.length}개 URL`);
 console.log(`기준일 ${today} · 사이트 ${SITE}`);

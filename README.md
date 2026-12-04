@@ -1,4 +1,4 @@
-# 이벤트픽 (Event Pick) v2.1
+# 이벤트픽 (Event Pick) v2.2
 
 정부·지방자치단체·공공기관·기업이 **직접 공고한** 경품 이벤트 · 퀴즈 · 공모전을 한 보드에 모으는 사이트입니다.
 중계·목록 사이트는 수집하지 않고, 모든 항목의 `공식 원문` 버튼은 **주최가 운영하는 응모·공고 페이지**로 바로 연결됩니다.
@@ -12,6 +12,13 @@
 | 데스크톱 1440px | 모바일 390px | 상세 모달(모바일) |
 |---|---|---|
 | ![데스크톱](docs/screenshots/desktop-1440.png) | ![모바일](docs/screenshots/mobile-390.png) | ![상세](docs/screenshots/mobile-detail.png) |
+
+## v2.2에서 바뀐 것
+
+1. **회원제 · 비공개 '내 응모함' 추가** — `🔐 내 응모함`(`/mybox`)에서 로그인한 본인만 대리 응모 내역을 봅니다. 이벤트명·주최·응모 일시·상태(응모완료/발표대기/당첨/미당첨)·발표일·원문 URL·입력한 답변 전문·메모·증빙 이미지(최대 3장, 클릭 확대)를 기록하고, 화면에서 등록·상태 변경·수정·삭제까지 합니다.
+2. **Cloudflare Pages Functions + KV 인증** — `/api/auth/register`·`login`·`logout`·`me`와 `/api/submissions`(목록·등록·수정·삭제)·`/api/submissions/:id/image/:idx`를 추가했습니다. 비밀번호는 계정별 솔트 + PBKDF2-SHA256(25,000회, `AUTH_SECRET` pepper) 해시로 저장하고, 세션은 무작위 토큰의 HMAC-SHA256 해시를 KV에 두고 `HttpOnly; Secure; SameSite=Lax` 쿠키로만 주고받습니다.
+3. **비공개 보장** — 응모 키와 이미지 키에 사용자 id를 붙여, 로그인하지 않은 요청은 `401`, 다른 계정의 id로는 `404`를 돌려줍니다. `/mybox`는 `noindex`이고 sitemap에 넣지 않습니다. 저장소에는 실제 응모 내용·전화번호·이메일·증빙 스크린샷을 커밋하지 않으며, `npm test`가 이를 검사합니다.
+4. **테스트 202개** — 기존 138개에 회원가입·로그인·세션·사용자 격리·이미지·CSRF·개인정보 미포함 검사 64개를 더했습니다.
 
 ## v2.1에서 바뀐 것
 
@@ -56,12 +63,26 @@
 - 응모 형태(`entryType`)·경품 유형(`prizeType`)·당첨 인원은 `src/lib.mjs`가 값에서 유도하고, 빌드 결과(`public/data/events.json`)에 계산해 넣습니다.
 - 마감일이 지난 항목은 수집·빌드 단계에서 자동으로 빠집니다. 발표일·경품을 확인하지 못한 항목은 `원문 공고 확인`·`원문 확인`으로 표시합니다.
 
+## 비공개 내 응모함 (v2.2)
+
+| 경로 | 하는 일 |
+|---|---|
+| `/mybox` | 로그인·회원가입, 내 응모 목록, 새 응모 등록·수정·삭제, 상태 변경, 답변 전문, 증빙 이미지 확대 |
+| `POST /api/auth/register` · `login` · `logout`, `GET /api/auth/me` | 계정과 세션. 세션 쿠키 `ep_session`(HttpOnly·Secure·SameSite=Lax) |
+| `GET·POST /api/submissions` | 내 응모 목록·등록 (로그인 필요, 미인증 401) |
+| `GET·PATCH·DELETE /api/submissions/:id` | 단건 조회·수정·삭제 (다른 계정 id는 404) |
+| `GET /api/submissions/:id/image/:idx` | 증빙 이미지 (본인만, `Cache-Control: private, no-store`) |
+
+- 저장소: Cloudflare KV 바인딩 `EVENTPICK_KV` (`wrangler.toml`), 시크릿 `AUTH_SECRET`. 응모 데이터는 `sub:{userId}:{id}`, 이미지는 `img:{userId}:{id}:{idx}` 키에만 저장합니다.
+- 로그인 실패는 IP·아이디별 10분에 8회까지 허용하고, 모든 쓰기 요청은 같은 출처(Origin)인지 확인합니다.
+- `AUTH_SECRET`을 바꾸면 기존 세션과 비밀번호 해시가 모두 무효가 됩니다(비밀번호 재설정 필요).
+
 ## 명령
 
 ```bash
 npm run collect   # sources.json의 공식 공개 페이지를 읽어 data/events.json 갱신 (검증 항목 유지, 마감 지난 항목 정리)
 npm run build     # public/ 에 목록·상세 페이지·sitemap.xml·robots.txt·data 생성
-npm test          # 수집 파서·데이터·필터·ICS·렌더링·빌드 산출물 검사 (136개, 네트워크 불필요)
+npm test          # 수집 파서·데이터·필터·ICS·렌더링·빌드 산출물·회원제/보안 검사 (202개, 네트워크 불필요)
 npm run serve     # 로컬 확인 http://127.0.0.1:4173
 ```
 

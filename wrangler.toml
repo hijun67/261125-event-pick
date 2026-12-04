@@ -1,0 +1,8 @@
+name = "event-pick"
+pages_build_output_dir = "public"
+compatibility_date = "2025-07-18"
+
+# 비공개 '내 응모함' 회원·응모 데이터 (Cloudflare KV, event-pick 전용)
+[[kv_namespaces]]
+binding = "EVENTPICK_KV"
+id = "66e3724387ae4bbfb37acbdd646c2b4d"

@@ -1,0 +1,459 @@
+import { escapeHtml } from '/lib.mjs';
+
+const $ = (sel, root = document) => root.querySelector(sel);
+const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
+const toastEl = $('#toast');
+let toastTimer;
+
+function toast(message) {
+  if (!toastEl) return;
+  toastEl.textContent = message;
+  toastEl.hidden = false;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { toastEl.hidden = true; }, 3600);
+}
+
+/* ---------- 테마 ---------- */
+const themeBtn = $('#theme-toggle');
+function applyTheme(theme) {
+  document.documentElement.setAttribute('data-theme', theme);
+  const dark = theme === 'dark';
+  themeBtn.setAttribute('aria-pressed', dark ? 'true' : 'false');
+  themeBtn.setAttribute('aria-label', dark ? '라이트 모드로 전환' : '다크 모드로 전환');
+  $('.theme-icon', themeBtn).textContent = dark ? '☀️' : '🌙';
+  $('.theme-text', themeBtn).textContent = dark ? '라이트' : '다크';
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) meta.setAttribute('content', dark ? '#0c0e13' : '#f4f1ea');
+}
+applyTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light');
+themeBtn.addEventListener('click', () => {
+  const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+  applyTheme(next);
+  try { localStorage.setItem('eventpick.theme.v1', next); } catch (e) { /* 저장 불가 환경 무시 */ }
+});
+
+/* ---------- API ---------- */
+class ApiFailure extends Error {
+  constructor(status, body) {
+    super((body && body.message) || `요청 실패 (${status})`);
+    this.status = status;
+    this.body = body || {};
+  }
+}
+
+async function api(path, options = {}) {
+  const res = await fetch(path, {
+    credentials: 'same-origin',
+    cache: 'no-store',
+    ...options,
+    headers: { ...(options.body ? { 'content-type': 'application/json' } : {}), ...(options.headers || {}) },
+  });
+  let body = null;
+  try { body = await res.json(); } catch (e) { body = null; }
+  if (!res.ok) throw new ApiFailure(res.status, body);
+  return body;
+}
+
+/* ---------- 상태 ---------- */
+const state = { user: null, items: [], filter: '전체', editingId: null, formImages: [], imagesLoaded: true };
+const STATUSES = ['응모완료', '발표대기', '당첨', '미당첨'];
+
+const authView = $('#auth-view');
+const boxView = $('#box-view');
+const subsEl = $('#subs');
+const emptyEl = $('#box-empty');
+const loadEl = $('#box-load');
+
+/* ---------- 표시 도우미 ---------- */
+function fmtApplied(value) {
+  const v = String(value || '');
+  const m = v.match(/^(\d{4})-(\d{2})-(\d{2})(?:T(\d{2}):(\d{2}))?/);
+  if (!m) return v || '—';
+  const date = `${m[1]}.${Number(m[2])}.${Number(m[3])}`;
+  return m[4] ? `${date} ${m[4]}:${m[5]}` : date;
+}
+
+function fmtDate(value) {
+  const m = String(value || '').match(/^(\d{4})-(\d{2})-(\d{2})/);
+  return m ? `${m[1]}.${Number(m[2])}.${Number(m[3])}` : '';
+}
+
+function statusClass(status) {
+  return { 응모완료: 'st-done', 발표대기: 'st-wait', 당첨: 'st-win', 미당첨: 'st-lose' }[status] || 'st-wait';
+}
+
+function normalizeAppliedInput(value) {
+  const v = String(value || '').trim();
+  const m = v.match(/^(\d{4})[-./](\d{1,2})[-./](\d{1,2})(?:[ T](\d{1,2}):(\d{2}))?$/);
+  if (!m) return v;
+  const [, y, mo, d, h, mi] = m;
+  const pad = (n) => String(n).padStart(2, '0');
+  const base = `${y}-${pad(mo)}-${pad(d)}`;
+  return h ? `${base}T${pad(h)}:${mi}` : base;
+}
+
+/* ---------- 인증 화면 ---------- */
+function setAuthMessage(text, isError = true) {
+  const el = $('#auth-msg');
+  el.textContent = text || '';
+  el.classList.toggle('is-ok', !isError);
+}
+
+function showAuth(message = '') {
+  state.user = null;
+  authView.hidden = false;
+  boxView.hidden = true;
+  setAuthMessage(message, false);
+  $('#login-id').focus();
+}
+
+function showBox(user) {
+  state.user = user;
+  authView.hidden = true;
+  boxView.hidden = false;
+  $('#box-title').textContent = `${user.name || user.loginId}님의 응모함`;
+  $('#box-sub').textContent = `아이디 ${user.loginId} · 이 화면은 로그인한 본인에게만 보입니다.`;
+}
+
+$('#tab-login').addEventListener('click', () => switchTab('login'));
+$('#tab-register').addEventListener('click', () => switchTab('register'));
+function switchTab(tab) {
+  const login = tab === 'login';
+  $('#tab-login').classList.toggle('is-on', login);
+  $('#tab-register').classList.toggle('is-on', !login);
+  $('#tab-login').setAttribute('aria-selected', login ? 'true' : 'false');
+  $('#tab-register').setAttribute('aria-selected', login ? 'false' : 'true');
+  $('#login-form').hidden = !login;
+  $('#register-form').hidden = login;
+  setAuthMessage('');
+}
+
+$('#login-form').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const btn = $('#login-form button[type="submit"]');
+  btn.disabled = true;
+  try {
+    const body = await api('/api/auth/login', {
+      method: 'POST',
+      body: JSON.stringify({ loginId: $('#login-id').value, password: $('#login-pw').value }),
+    });
+    $('#login-pw').value = '';
+    showBox(body.user);
+    await loadSubs();
+  } catch (err) {
+    setAuthMessage(err.message);
+  } finally {
+    btn.disabled = false;
+  }
+});
+
+$('#register-form').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const pw = $('#reg-pw').value;
+  if (pw !== $('#reg-pw2').value) {
+    setAuthMessage('비밀번호가 서로 다릅니다.');
+    return;
+  }
+  const btn = $('#register-form button[type="submit"]');
+  btn.disabled = true;
+  try {
+    const body = await api('/api/auth/register', {
+      method: 'POST',
+      body: JSON.stringify({
+        loginId: $('#reg-id').value,
+        name: $('#reg-name').value,
+        password: pw,
+        email: $('#reg-email').value,
+      }),
+    });
+    $('#register-form').reset();
+    showBox(body.user);
+    toast('계정을 만들었습니다. 이제 응모 내역을 기록할 수 있어요.');
+    await loadSubs();
+  } catch (err) {
+    setAuthMessage(err.message);
+  } finally {
+    btn.disabled = false;
+  }
+});
+
+$('#logout').addEventListener('click', async () => {
+  try { await api('/api/auth/logout', { method: 'POST' }); } catch (e) { /* 이미 만료된 세션도 그대로 로그아웃 처리 */ }
+  state.items = [];
+  showAuth('로그아웃했습니다.');
+});
+
+/* ---------- 목록 ---------- */
+async function loadSubs() {
+  loadEl.hidden = false;
+  loadEl.textContent = '불러오는 중…';
+  try {
+    const body = await api('/api/submissions');
+    state.items = body.items || [];
+    loadEl.hidden = true;
+    render();
+  } catch (err) {
+    if (err.status === 401) {
+      showAuth('로그인이 풀렸습니다. 다시 로그인해 주세요.');
+      return;
+    }
+    loadEl.textContent = err.message;
+    loadEl.hidden = false;
+  }
+}
+
+function render() {
+  const counts = Object.fromEntries(STATUSES.map((s) => [s, 0]));
+  for (const item of state.items) counts[item.status] = (counts[item.status] || 0) + 1;
+  $('#box-stats').innerHTML = [
+    { key: '전체', n: state.items.length, cls: 'all' },
+    ...STATUSES.map((s) => ({ key: s, n: counts[s], cls: statusClass(s) })),
+  ].map((c) => `<div class="box-stat ${c.cls}"><b>${c.n}</b><span>${escapeHtml(c.key)}</span></div>`).join('');
+
+  const filtered = state.filter === '전체' ? state.items : state.items.filter((x) => x.status === state.filter);
+  $('#box-count').innerHTML = `전체 <b>${state.items.length}</b>건 중 <b>${filtered.length}</b>건 표시`;
+  emptyEl.hidden = filtered.length !== 0;
+  subsEl.innerHTML = filtered.map(renderSub).join('');
+}
+
+function renderSub(item) {
+  const thumbs = (item.images || []).map((img, i) => `
+    <button type="button" class="thumb" data-image="${escapeHtml(item.id)}" data-idx="${i}" aria-label="${escapeHtml(img.name || '증빙 이미지')} 확대 보기">
+      <img src="/api/submissions/${encodeURIComponent(item.id)}/image/${i}" alt="${escapeHtml(img.name || '증빙 이미지')}" loading="lazy" />
+    </button>`).join('');
+  const statusOptions = STATUSES.map((s) => `<option value="${s}"${s === item.status ? ' selected' : ''}>${s}</option>`).join('');
+  return `
+  <article class="sub-card" data-id="${escapeHtml(item.id)}">
+    <div class="sub-top">
+      <span class="status-pill ${statusClass(item.status)}">${escapeHtml(item.status || '발표대기')}</span>
+      <span class="sub-date">응모 ${fmtApplied(item.appliedAt)}</span>
+      ${item.announceDate ? `<span class="sub-ann">발표 ${fmtDate(item.announceDate)}</span>` : ''}
+    </div>
+    <h3 class="sub-title">${escapeHtml(item.eventName)}</h3>
+    ${item.organizer ? `<p class="sub-org">${escapeHtml(item.organizer)}</p>` : ''}
+    <div class="sub-tools">
+      <label class="status-pick">상태
+        <select data-status="${escapeHtml(item.id)}" aria-label="${escapeHtml(item.eventName)} 상태 변경">${statusOptions}</select>
+      </label>
+      ${item.url ? `<a class="btn btn-ghost btn-sm" href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer">원문 ↗</a>` : ''}
+      <button type="button" class="btn btn-ghost btn-sm" data-edit="${escapeHtml(item.id)}">수정</button>
+      <button type="button" class="btn btn-ghost btn-sm danger" data-del="${escapeHtml(item.id)}">삭제</button>
+    </div>
+    ${item.answer ? `<details class="sub-answer"><summary>입력한 답변 보기 <span class="muted">(${item.answer.length.toLocaleString('ko-KR')}자)</span></summary><div class="answer-body">${escapeHtml(item.answer)}</div></details>` : ''}
+    ${item.memo ? `<p class="sub-memo"><b>메모</b> ${escapeHtml(item.memo)}</p>` : ''}
+    ${thumbs ? `<div class="thumbs">${thumbs}</div>` : ''}
+  </article>`;
+}
+
+$('#status-filter').addEventListener('change', (e) => {
+  state.filter = e.target.value;
+  render();
+});
+
+/* ---------- 카드 동작 ---------- */
+document.addEventListener('click', (e) => {
+  const editBtn = e.target.closest('[data-edit]');
+  if (editBtn) { openForm(editBtn.dataset.edit); return; }
+  const delBtn = e.target.closest('[data-del]');
+  if (delBtn) { removeSub(delBtn.dataset.del); return; }
+  const thumb = e.target.closest('[data-image]');
+  if (thumb) { openLightbox(thumb.dataset.image, thumb.dataset.idx); return; }
+  const lbClose = e.target.closest('#lightbox-close');
+  if (lbClose) { closeLightbox(); return; }
+});
+
+document.addEventListener('change', async (e) => {
+  const sel = e.target.closest('[data-status]');
+  if (!sel) return;
+  const id = sel.dataset.status;
+  const previous = state.items.find((x) => x.id === id)?.status;
+  sel.disabled = true;
+  try {
+    const body = await api(`/api/submissions/${encodeURIComponent(id)}`, { method: 'PATCH', body: JSON.stringify({ status: sel.value }) });
+    const idx = state.items.findIndex((x) => x.id === id);
+    if (idx >= 0) state.items[idx] = body.item;
+    render();
+    toast(`상태를 '${sel.value}'로 바꿨습니다.`);
+  } catch (err) {
+    if (previous) sel.value = previous;
+    toast(err.message);
+  } finally {
+    sel.disabled = false;
+  }
+});
+
+async function removeSub(id) {
+  const item = state.items.find((x) => x.id === id);
+  if (!item) return;
+  if (!confirm(`'${item.eventName}' 응모 내역을 삭제할까요?\n답변과 증빙 이미지도 함께 지워지며 되돌릴 수 없습니다.`)) return;
+  try {
+    await api(`/api/submissions/${encodeURIComponent(id)}`, { method: 'DELETE' });
+    state.items = state.items.filter((x) => x.id !== id);
+    render();
+    toast('응모 내역을 삭제했습니다.');
+  } catch (err) {
+    toast(err.message);
+  }
+}
+
+/* ---------- 이미지 확대 ---------- */
+const lightbox = $('#lightbox');
+function openLightbox(id, idx) {
+  $('#lightbox-img').src = `/api/submissions/${encodeURIComponent(id)}/image/${Number(idx) || 0}`;
+  if (typeof lightbox.showModal === 'function') lightbox.showModal();
+  else lightbox.setAttribute('open', '');
+}
+function closeLightbox() {
+  $('#lightbox-img').removeAttribute('src');
+  if (lightbox.open && typeof lightbox.close === 'function') lightbox.close();
+  else lightbox.removeAttribute('open');
+}
+lightbox.addEventListener('click', (e) => { if (e.target === lightbox) closeLightbox(); });
+
+/* ---------- 등록·수정 폼 ---------- */
+const dialog = $('#sub-dialog');
+const form = $('#sub-form');
+const imageInput = $('#sub-images');
+const previewEl = $('#image-preview');
+
+function openForm(id = null) {
+  state.editingId = id;
+  state.formImages = [];
+  state.imagesLoaded = true;
+  form.reset();
+  $('#form-msg').textContent = '';
+  $('#sub-dialog-title').textContent = id ? '응모 내역 수정' : '새 응모 등록';
+  $('#save-sub').textContent = id ? '수정 저장' : '저장';
+  const item = id ? state.items.find((x) => x.id === id) : null;
+  if (item) {
+    form.eventName.value = item.eventName || '';
+    form.organizer.value = item.organizer || '';
+    form.appliedAt.value = item.appliedAt ? String(item.appliedAt).replace('T', ' ') : '';
+    form.status.value = item.status || '발표대기';
+    form.announceDate.value = item.announceDate || '';
+    form.url.value = item.url || '';
+    form.answer.value = item.answer || '';
+    form.memo.value = item.memo || '';
+    loadExistingImages(item);
+  } else {
+    form.appliedAt.value = new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 16).replace('T', ' ');
+  }
+  renderPreviews();
+  if (typeof dialog.showModal === 'function') dialog.showModal();
+  else dialog.setAttribute('open', '');
+  setTimeout(() => form.eventName.focus(), 40);
+}
+
+async function loadExistingImages(item) {
+  state.imagesLoaded = false;
+  try {
+    for (let i = 0; i < (item.images || []).length; i += 1) {
+      const res = await fetch(`/api/submissions/${encodeURIComponent(item.id)}/image/${i}`, { credentials: 'same-origin', cache: 'no-store' });
+      if (!res.ok) continue;
+      const blob = await res.blob();
+      const data = await blobToBase64(blob);
+      state.formImages.push({ name: item.images[i].name || `증빙-${i + 1}`, type: blob.type || item.images[i].type, data, existing: true });
+    }
+    state.imagesLoaded = true;
+    renderPreviews();
+  } catch (e) {
+    state.imagesLoaded = true;
+  }
+}
+
+function blobToBase64(blob) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(String(reader.result).split(',')[1] || '');
+    reader.onerror = reject;
+    reader.readAsDataURL(blob);
+  });
+}
+
+function renderPreviews() {
+  previewEl.innerHTML = state.formImages.map((img, i) => `
+    <figure class="preview">
+      <img src="data:${escapeHtml(img.type)};base64,${img.data}" alt="${escapeHtml(img.name || `증빙 ${i + 1}`)}" />
+      <button type="button" class="preview-del" data-remove-image="${i}" aria-label="${escapeHtml(img.name || '이미지')} 빼기">✕</button>
+    </figure>`).join('');
+}
+
+$('#image-preview').addEventListener('click', (e) => {
+  const btn = e.target.closest('[data-remove-image]');
+  if (!btn) return;
+  state.formImages.splice(Number(btn.dataset.removeImage), 1);
+  renderPreviews();
+});
+
+imageInput.addEventListener('change', async () => {
+  const picked = [...imageInput.files];
+  imageInput.value = '';
+  for (const file of picked) {
+    if (state.formImages.length >= 3) { toast('이미지는 최대 3장까지 올릴 수 있습니다.'); break; }
+    if (!/^image\/(png|jpeg|webp|gif)$/.test(file.type)) { toast(`${file.name}: PNG·JPG·WEBP·GIF만 올릴 수 있습니다.`); continue; }
+    if (file.size > 3 * 1024 * 1024) { toast(`${file.name}: 3MB를 넘습니다.`); continue; }
+    const data = await blobToBase64(file);
+    state.formImages.push({ name: file.name, type: file.type, data });
+  }
+  renderPreviews();
+});
+
+$('#cancel-sub').addEventListener('click', () => {
+  if (dialog.open && typeof dialog.close === 'function') dialog.close();
+  else dialog.removeAttribute('open');
+});
+
+form.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const msg = $('#form-msg');
+  msg.textContent = '';
+  const payload = {
+    eventName: form.eventName.value,
+    organizer: form.organizer.value,
+    appliedAt: normalizeAppliedInput(form.appliedAt.value),
+    status: form.status.value,
+    announceDate: form.announceDate.value,
+    url: form.url.value,
+    answer: form.answer.value,
+    memo: form.memo.value,
+  };
+  if (!payload.eventName.trim()) { msg.textContent = '이벤트명을 적어 주세요.'; return; }
+  if (!payload.appliedAt) { msg.textContent = '응모 일시를 YYYY-MM-DD 또는 YYYY-MM-DD HH:MM으로 적어 주세요.'; return; }
+  if (!state.editingId || state.imagesLoaded) {
+    payload.images = state.formImages.map(({ name, type, data }) => ({ name, type, data }));
+  }
+  const saveBtn = $('#save-sub');
+  saveBtn.disabled = true;
+  try {
+    const body = state.editingId
+      ? await api(`/api/submissions/${encodeURIComponent(state.editingId)}`, { method: 'PATCH', body: JSON.stringify(payload) })
+      : await api('/api/submissions', { method: 'POST', body: JSON.stringify(payload) });
+    const idx = state.items.findIndex((x) => x.id === body.item.id);
+    if (idx >= 0) state.items[idx] = body.item;
+    else state.items.unshift(body.item);
+    state.items.sort((a, b) => String(b.appliedAt).localeCompare(String(a.appliedAt)));
+    if (dialog.open && typeof dialog.close === 'function') dialog.close();
+    else dialog.removeAttribute('open');
+    render();
+    toast(state.editingId ? '응모 내역을 수정했습니다.' : '응모 내역을 저장했습니다.');
+    state.editingId = null;
+  } catch (err) {
+    msg.textContent = (err.body && err.body.errors && err.body.errors.join(' ')) || err.message;
+  } finally {
+    saveBtn.disabled = false;
+  }
+});
+
+/* ---------- 새 응모 ---------- */
+$('#new-sub').addEventListener('click', () => openForm(null));
+
+/* ---------- 시작 ---------- */
+(async function boot() {
+  try {
+    const body = await api('/api/auth/me');
+    showBox(body.user);
+    await loadSubs();
+  } catch (err) {
+    showAuth(err.status === 401 ? '' : err.message);
+  }
+})();

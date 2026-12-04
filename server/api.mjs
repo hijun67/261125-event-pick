@@ -1,0 +1,174 @@
+// API 핸들러 — Pages Functions 라우트는 이 파일의 함수만 호출합니다.
+// 테스트도 같은 함수를 호출하므로, 검증한 동작과 배포본의 동작이 같습니다.
+
+import {
+  ApiError, apiErrorResponse, clientIp, fail, isSameOrigin, json, readCookie, readJson,
+  sessionCookie, clearedSessionCookie,
+} from './http.mjs';
+import {
+  SESSION_COOKIE, checkLoginRate, clearLoginFailures, createSession, createUser, destroySession,
+  findUserByLogin, normalizeLogin, noteLoginFailure, publicUser, secretOf, sessionMaxAge, sessionUser,
+  storeOf, validateRegistration, verifyPassword,
+} from './auth.mjs';
+import {
+  createForUser, deleteForUser, getForUser, imageForUser, listForUser, updateForUser,
+} from './submissions.mjs';
+
+function guard(handler) {
+  return async (ctx) => {
+    try {
+      return await handler(ctx);
+    } catch (err) {
+      if (err instanceof ApiError) return apiErrorResponse(err);
+      console.error('handler failed', err && err.message);
+      return fail(503, 'service_unavailable', '잠시 후 다시 시도해 주세요.');
+    }
+  };
+}
+
+function assertSameOrigin(request) {
+  if (!isSameOrigin(request)) throw new ApiError(403, 'forbidden_origin', '허용되지 않은 요청입니다.');
+}
+
+async function requireUser({ request, env }) {
+  const store = storeOf(env);
+  const secret = secretOf(env);
+  const user = await sessionUser(request, store, secret);
+  if (!user) throw new ApiError(401, 'unauthorized', '로그인이 필요합니다.');
+  return { store, secret, user };
+}
+
+/* ---------- /api/auth/register ---------- */
+
+export const register = guard(async (ctx) => {
+  assertSameOrigin(ctx.request);
+  const body = await readJson(ctx.request, 64 * 1024);
+  const { errors, loginId, password, name, email } = validateRegistration(body);
+  if (errors.length) throw new ApiError(400, 'invalid_registration', errors[0], { errors });
+  const store = storeOf(ctx.env);
+  const secret = secretOf(ctx.env);
+  const result = await createUser(store, { loginId, password, name, email }, secret);
+  if (result.error) {
+    throw new ApiError(409, result.error, result.message);
+  }
+  const token = await createSession(store, result.user.id, secret);
+  return json({ ok: true, user: publicUser(result.user) }, 201, {
+    'set-cookie': sessionCookie(SESSION_COOKIE, token, sessionMaxAge()),
+  });
+});
+
+/* ---------- /api/auth/login ---------- */
+
+export const login = guard(async (ctx) => {
+  assertSameOrigin(ctx.request);
+  const body = await readJson(ctx.request, 64 * 1024);
+  const loginId = normalizeLogin(body.loginId);
+  const password = String(body.password || '');
+  if (!loginId || !password) throw new ApiError(400, 'missing_credentials', '아이디와 비밀번호를 입력해 주세요.');
+
+  const store = storeOf(ctx.env);
+  const secret = secretOf(ctx.env);
+  const rate = await checkLoginRate(store, ctx.request, loginId);
+  if (rate.blocked) {
+    throw new ApiError(429, 'too_many_attempts', '로그인 시도가 너무 많습니다. 10분 뒤 다시 시도해 주세요.');
+  }
+  const user = await findUserByLogin(store, loginId);
+  const okPassword = await verifyPassword(user, password, secret);
+  if (!user || !okPassword) {
+    await noteLoginFailure(store, rate.key);
+    throw new ApiError(401, 'invalid_credentials', '아이디 또는 비밀번호가 맞지 않습니다.');
+  }
+  await clearLoginFailures(store, rate.key);
+  const token = await createSession(store, user.id, secret);
+  return json({ ok: true, user: publicUser(user) }, 200, {
+    'set-cookie': sessionCookie(SESSION_COOKIE, token, sessionMaxAge()),
+  });
+});
+
+/* ---------- /api/auth/logout ---------- */
+
+export const logout = guard(async (ctx) => {
+  assertSameOrigin(ctx.request);
+  const store = storeOf(ctx.env);
+  const secret = secretOf(ctx.env);
+  const token = readCookie(ctx.request, SESSION_COOKIE);
+  await destroySession(store, token, secret);
+  return json({ ok: true }, 200, { 'set-cookie': clearedSessionCookie(SESSION_COOKIE) });
+});
+
+/* ---------- /api/auth/me ---------- */
+
+export const me = guard(async (ctx) => {
+  const { user } = await requireUser(ctx);
+  return json({ ok: true, user: publicUser(user) });
+});
+
+/* ---------- /api/submissions ---------- */
+
+export const listSubmissions = guard(async (ctx) => {
+  const { store, user } = await requireUser(ctx);
+  const items = await listForUser(store, user.id);
+  return json({
+    ok: true,
+    count: items.length,
+    items: items.map((s) => ({ ...s, imageCount: (s.images || []).length })),
+  });
+});
+
+export const createSubmission = guard(async (ctx) => {
+  assertSameOrigin(ctx.request);
+  const { store, user } = await requireUser(ctx);
+  const body = await readJson(ctx.request);
+  const sub = await createForUser(store, user.id, body);
+  return json({ ok: true, item: { ...sub, imageCount: (sub.images || []).length } }, 201);
+});
+
+/* ---------- /api/submissions/:id ---------- */
+
+export const readSubmission = guard(async (ctx) => {
+  const { store, user } = await requireUser(ctx);
+  const sub = await getForUser(store, user.id, ctx.params && ctx.params.id);
+  if (!sub) throw new ApiError(404, 'not_found', '응모 내역을 찾을 수 없습니다.');
+  return json({ ok: true, item: { ...sub, imageCount: (sub.images || []).length } });
+});
+
+export const patchSubmission = guard(async (ctx) => {
+  assertSameOrigin(ctx.request);
+  const { store, user } = await requireUser(ctx);
+  const body = await readJson(ctx.request);
+  const sub = await updateForUser(store, user.id, ctx.params && ctx.params.id, body);
+  if (!sub) throw new ApiError(404, 'not_found', '응모 내역을 찾을 수 없습니다.');
+  return json({ ok: true, item: { ...sub, imageCount: (sub.images || []).length } });
+});
+
+export const removeSubmission = guard(async (ctx) => {
+  assertSameOrigin(ctx.request);
+  const { store, user } = await requireUser(ctx);
+  const removed = await deleteForUser(store, user.id, ctx.params && ctx.params.id);
+  if (!removed) throw new ApiError(404, 'not_found', '응모 내역을 찾을 수 없습니다.');
+  return json({ ok: true });
+});
+
+/* ---------- /api/submissions/:id/image/:idx ---------- */
+
+export const submissionImage = guard(async (ctx) => {
+  const { store, user } = await requireUser(ctx);
+  const idx = Number((ctx.params && (ctx.params.idx ?? ctx.params.index)) || 0);
+  if (!Number.isInteger(idx) || idx < 0) throw new ApiError(400, 'invalid_image', '이미지 번호가 올바르지 않습니다.');
+  const image = await imageForUser(store, user.id, ctx.params && ctx.params.id, idx);
+  if (!image) throw new ApiError(404, 'not_found', '이미지를 찾을 수 없습니다.');
+  const { base64ToBytes } = await import('./auth.mjs');
+  const bytes = base64ToBytes(image.data);
+  return new Response(bytes, {
+    status: 200,
+    headers: {
+      'content-type': image.meta.type,
+      'content-length': String(bytes.byteLength),
+      'cache-control': 'private, no-store',
+      'x-content-type-options': 'nosniff',
+      'content-disposition': `inline; filename="evidence-${idx + 1}.${String(image.meta.type).split('/')[1] || 'bin'}"`,
+    },
+  });
+});
+
+export { clientIp };

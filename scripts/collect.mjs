@@ -9,7 +9,7 @@ import crypto from 'node:crypto';
 import { pathToFileURL } from 'node:url';
 
 const DATA = 'data/events.json';
-const UA = { 'User-Agent': 'EventPickBot/1.0 (+official event collector; contact: hijun67@gmail.com)', 'Accept-Language': 'ko-KR,ko;q=0.9' };
+const UA = { 'User-Agent': 'EventPickBot/1.0 (+official event collector; https://event-pick.pages.dev/about)', 'Accept-Language': 'ko-KR,ko;q=0.9' };
 const TIMEOUT = 15000;
 
 const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());

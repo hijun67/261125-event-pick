@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>내 응모함 — 이벤트픽</title>
+<meta name="description" content="로그인한 본인만 볼 수 있는 비공개 응모 기록. 응모 일시·상태·발표일·입력한 답변·증빙 이미지를 한곳에 모읍니다." />
+<meta name="robots" content="noindex, nofollow" />
+<meta name="theme-color" content="#f4f1ea" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="/style.css" />
+<script>
+  (function () {
+    try {
+      var t = localStorage.getItem('eventpick.theme.v1');
+      if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t);
+    } catch (e) {}
+  })();
+</script>
+</head>
+<body>
+<a class="skip" href="#box-main">본문으로 바로가기</a>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="/">
+      <span class="brand-mark" aria-hidden="true">🎯</span>
+      <span class="brand-name">이벤트픽</span>
+      <span class="brand-sub">공식 원문 직행</span>
+    </a>
+    <div class="top-actions">
+      <a class="vt-btn" href="/" style="text-decoration:none">← 전체 목록</a>
+      <button type="button" class="theme-btn" id="theme-toggle" aria-pressed="false" aria-label="다크 모드로 전환"><span class="theme-icon" aria-hidden="true">🌙</span><span class="theme-text">다크</span></button>
+    </div>
+  </div>
+</header>
+
+<main class="page mybox-page" id="box-main">
+  <section class="box-hero" aria-labelledby="box-hero-title">
+    <p class="eyebrow">나만 볼 수 있는 비공개 공간 · 로그인 필요</p>
+    <h1 id="box-hero-title">🔐 내 응모함</h1>
+    <p class="hero-desc">대신 응모해 둔 이벤트와 내가 직접 넣은 응모를 한곳에 기록합니다. 입력한 답변 전문, 증빙 스크린샷, 발표일과 당첨 상태까지 본인 계정으로만 열립니다.</p>
+    <ul class="box-points">
+      <li>응모 내역·증빙은 <b>내 계정에만</b></li>
+      <li>답변 전문·메모 보관</li>
+      <li>상태·발표일 직접 수정</li>
+    </ul>
+  </section>
+
+  <section id="auth-view" class="auth-card" hidden aria-label="로그인 또는 회원가입">
+    <div class="auth-tabs" role="tablist" aria-label="로그인 방식">
+      <button type="button" class="auth-tab is-on" id="tab-login" role="tab" aria-selected="true">로그인</button>
+      <button type="button" class="auth-tab" id="tab-register" role="tab" aria-selected="false">회원가입</button>
+    </div>
+
+    <form id="login-form" class="auth-form" novalidate>
+      <label class="field">아이디
+        <input id="login-id" name="loginId" autocomplete="username" placeholder="아이디" required />
+      </label>
+      <label class="field">비밀번호
+        <input id="login-pw" name="password" type="password" autocomplete="current-password" placeholder="비밀번호" required />
+      </label>
+      <p id="auth-msg" class="form-msg" role="alert"></p>
+      <button type="submit" class="btn btn-primary">로그인</button>
+    </form>
+
+    <form id="register-form" class="auth-form" hidden novalidate>
+      <label class="field">아이디
+        <input id="reg-id" name="loginId" autocomplete="username" placeholder="영문·숫자 4~20자" required />
+      </label>
+      <label class="field">이름
+        <input id="reg-name" name="name" autocomplete="name" placeholder="응모함에 표시할 이름" required />
+      </label>
+      <label class="field">비밀번호
+        <input id="reg-pw" name="password" type="password" autocomplete="new-password" placeholder="10자 이상, 영문+숫자" required />
+      </label>
+      <label class="field">비밀번호 확인
+        <input id="reg-pw2" name="password2" type="password" autocomplete="new-password" placeholder="한 번 더 입력" required />
+      </label>
+      <label class="field">이메일 <span class="optional">(선택)</span>
+        <input id="reg-email" name="email" type="email" autocomplete="email" placeholder="비밀번호 재설정에 쓸 이메일" />
+      </label>
+      <p id="register-msg" class="form-msg" role="alert"></p>
+      <button type="submit" class="btn btn-primary">회원가입</button>
+    </form>
+
+    <p class="auth-note">비밀번호는 계정마다 다른 솔트로 PBKDF2-SHA256 해시해 저장하며, 원문은 저장하지 않습니다. 응모 내역과 증빙 이미지는 로그인한 계정에만 연결됩니다.</p>
+  </section>
+
+  <section id="box-view" hidden aria-label="내 응모 목록">
+    <div class="box-head">
+      <div class="box-head-copy">
+        <h2 id="box-title">내 응모함</h2>
+        <p id="box-sub" class="muted"></p>
+      </div>
+      <div class="box-actions">
+        <button type="button" id="new-sub" class="btn btn-primary btn-compact">＋ 새 응모 등록</button>
+        <button type="button" id="logout" class="btn btn-ghost btn-compact">로그아웃</button>
+      </div>
+    </div>
+
+    <div class="box-stats" id="box-stats"></div>
+
+    <div class="box-toolbar">
+      <p id="box-count" aria-live="polite">불러오는 중…</p>
+      <label class="sort-label" for="status-filter">상태
+        <select id="status-filter">
+          <option value="전체" selected>전체</option>
+          <option value="응모완료">응모완료</option>
+          <option value="발표대기">발표대기</option>
+          <option value="당첨">당첨</option>
+          <option value="미당첨">미당첨</option>
+        </select>
+      </label>
+    </div>
+
+    <p id="box-load" class="empty">불러오는 중…</p>
+    <div id="subs" class="subs"></div>
+    <p id="box-empty" class="empty" hidden>아직 기록한 응모가 없습니다. <b>＋ 새 응모 등록</b>으로 첫 내역을 남겨 보세요.</p>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="foot-inner">
+    <p class="muted">내 응모함은 로그인한 본인만 열 수 있습니다. 응모 내역·답변·증빙 이미지는 Cloudflare KV에 계정별로 나뉘어 저장되고, 다른 계정에서는 주소를 알아도 접근할 수 없습니다.</p>
+    <p class="muted">이벤트 정보는 주최 측 사정으로 바뀔 수 있습니다. 응모 전 원문 공고를 다시 확인하세요. · <a href="/">전체 목록</a> · <a href="/about">소개·수집 원칙</a></p>
+  </div>
+</footer>
+
+<dialog id="sub-dialog" class="modal sub-modal" aria-labelledby="sub-dialog-title">
+  <form method="dialog" class="modal-close-form"><button class="modal-close" aria-label="닫기">✕</button></form>
+  <div class="sheet">
+    <h2 id="sub-dialog-title">새 응모 등록</h2>
+    <form id="sub-form" novalidate>
+      <label class="field">이벤트명 *
+        <input name="eventName" maxlength="200" required />
+      </label>
+      <div class="form-grid">
+        <label class="field">주최
+          <input name="organizer" maxlength="100" />
+        </label>
+        <label class="field">응모 일시 *
+          <input name="appliedAt" placeholder="2026-12-04 07:33" inputmode="numeric" required />
+        </label>
+        <label class="field">상태
+          <select name="status">
+            <option value="응모완료">응모완료</option>
+            <option value="발표대기" selected>발표대기</option>
+            <option value="당첨">당첨</option>
+            <option value="미당첨">미당첨</option>
+          </select>
+        </label>
+        <label class="field">발표일
+          <input name="announceDate" type="date" />
+        </label>
+      </div>
+      <label class="field">원문 URL
+        <input name="url" type="url" placeholder="https://" />
+      </label>
+      <label class="field">입력한 답변·건의사항 전문
+        <textarea name="answer" rows="8" maxlength="20000" placeholder="응모 폼에 실제로 넣은 답변을 그대로 붙여 두세요."></textarea>
+      </label>
+      <label class="field">메모
+        <textarea name="memo" rows="3" maxlength="2000" placeholder="계정·발표 방법·경품 등 기억할 점"></textarea>
+      </label>
+      <label class="field">증빙 이미지 <span class="optional">(최대 3장 · 장당 3MB)</span>
+        <input id="sub-images" type="file" accept="image/png,image/jpeg,image/webp,image/gif" multiple />
+      </label>
+      <div id="image-preview" class="image-preview"></div>
+      <p id="form-msg" class="form-msg" role="alert"></p>
+      <div class="form-actions">
+        <button type="button" id="cancel-sub" class="btn btn-ghost">취소</button>
+        <button type="submit" class="btn btn-primary" id="save-sub">저장</button>
+      </div>
+    </form>
+  </div>
+</dialog>
+
+<dialog id="lightbox" class="lightbox" aria-label="증빙 이미지 확대">
+  <button type="button" class="lightbox-close" id="lightbox-close" aria-label="닫기">✕</button>
+  <img id="lightbox-img" alt="증빙 이미지 확대 보기" />
+</dialog>
+
+<p id="toast" class="toast" role="status" aria-live="polite" hidden></p>
+
+<script type="module" src="/mybox.js"></script>
+</body>
+</html>
