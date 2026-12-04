@@ -1,6 +1,6 @@
 {
-  "_설명": "자동 수집 대상은 주최 기관·기업이 직접 운영하는 공식 페이지만 씁니다. 중계·목록 사이트는 넣지 않습니다. `kind`에 맞는 파서가 목록을 읽고, `detail`이 true인 소스는 항목별 상세 페이지까지 읽어 발표일·당첨 인원·단계별 응모 방법을 채웁니다. 직접 확인해 넣은 항목(curated)은 자동 수집이 덮어쓰지 않습니다.",
-  "updatedAt": "2026-11-26",
+  "_설명": "자동 수집 대상은 주최 기관·기업이 직접 운영하는 공식 페이지만 씁니다. 중계·목록 사이트는 넣지 않습니다. `kind`에 맞는 파서가 목록을 읽고, `detail`이 true인 소스는 항목별 상세 페이지까지 읽어 발표일·당첨 인원·단계별 응모 방법을 채웁니다. `format`이 json이면 응답을 JSON으로 해석해 파서에 넘깁니다. 직접 확인해 넣은 항목(curated)은 자동 수집이 덮어쓰지 않습니다.",
+  "updatedAt": "2026-12-04",
   "sources": [
     {
       "id": "seoul-event",
@@ -31,10 +31,10 @@
       "url": "https://modu.go.kr/front/qustnrNew/qustnrNewList.do",
       "category": "정부·지자체",
       "type": "경품·이벤트",
-      "limit": 20,
-      "pages": 4,
+      "limit": 30,
+      "pages": 10,
       "pageParam": "miv_pageNo",
-      "note": "정부 부처·지자체가 소통24(모두의 광장)에 올리는 국민 설문·투표 중 경품성 이벤트만. 목록은 9건씩 쪽을 넘기므로 4쪽까지 읽습니다(1쪽만 읽으면 12-01에 올라온 진행 중 이벤트가 12-02 이후 새 설문에 밀려 목록에서 빠집니다). 경품 유무는 항목마다 달라 원문 확인으로 표시합니다."
+      "note": "정부 부처·지자체가 소통24(모두의 광장)에 올리는 국민 설문·투표 중 경품성 이벤트만. 목록은 9건씩 쪽을 넘기므로 8쪽까지 읽습니다(1쪽만 읽으면 진행 중 경품 설문이 새 설문에 밀려 목록에서 빠집니다). 경품 유무는 항목마다 달라 원문 확인으로 표시합니다."
     },
     {
       "id": "touredu-kto-event",
@@ -45,6 +45,118 @@
       "type": "경품·이벤트",
       "limit": 6,
       "note": "한국관광공사 관광e배움터가 여는 수강·수료 이벤트."
+    },
+    {
+      "id": "busan-event",
+      "name": "부산광역시 이벤트",
+      "kind": "busanEvent",
+      "url": "https://www.busan.go.kr/minwon/eventresult?curPage=1",
+      "organizer": "부산광역시",
+      "baseUrl": "https://www.busan.go.kr",
+      "category": "정부·지자체",
+      "type": "경품·이벤트",
+      "limit": 40,
+      "note": "부산광역시가 시민참여 메뉴에서 직접 여는 이벤트(부산민원120). 표의 진행상태가 '진행중'인 항목만 담고, 이벤트 기간·결과발표일을 그대로 읽습니다."
+    },
+    {
+      "id": "busan-news-event",
+      "name": "부산시보 이벤트",
+      "kind": "busanEvent",
+      "url": "https://www.busan.go.kr/news/event",
+      "organizer": "부산광역시",
+      "baseUrl": "https://www.busan.go.kr",
+      "category": "정부·지자체",
+      "type": "경품·이벤트",
+      "limit": 40,
+      "note": "부산시 인터넷뉴스 '부산이라 좋다'(부산시보)가 여는 독자 참여 이벤트. 부산민원120과 같은 표 구조이며, 같은 이벤트가 양쪽에 오르면 수집 단계에서 한 번만 남깁니다."
+    },
+    {
+      "id": "gyeonggi-contest",
+      "name": "경기도뉴스포털 공모전",
+      "kind": "ggContest",
+      "url": "https://gnews.gg.go.kr/briefing/competition.do",
+      "category": "정부·지자체",
+      "type": "공모전",
+      "limit": 30,
+      "note": "경기도가 직접 공고하는 공모전. 목록에서 접수중(ing)인 항목만 담습니다."
+    },
+    {
+      "id": "incheon-event",
+      "name": "인천광역시 진행중인 이벤트",
+      "kind": "incheonEvent",
+      "url": "https://www.incheon.go.kr/IC020701?curPage=1",
+      "category": "정부·지자체",
+      "type": "경품·이벤트",
+      "limit": 30,
+      "note": "인천광역시 시민참여 > 이벤트의 진행중인 이벤트 표. 상태가 '종료'가 아닌 항목만 담습니다."
+    },
+    {
+      "id": "hyundai-card",
+      "name": "현대카드 진행 중 이벤트",
+      "kind": "hyundaiCard",
+      "url": "https://www.hyundaicard.com/cpb/ev/CPBEV0101_01.hc",
+      "category": "기업",
+      "type": "경품·이벤트",
+      "limit": 40,
+      "note": "현대카드가 공식 홈페이지 '이벤트 > 진행 중'에 올린 이벤트. 목록의 제목·기간·상세 링크를 그대로 읽습니다."
+    },
+    {
+      "id": "kb-card",
+      "name": "KB국민카드 진행 이벤트",
+      "kind": "kbCard",
+      "url": "https://card.kbcard.com/BON/DVIEW/HBBMCXCRVNEC0001?isAjax=Y&isNoFrame=Y",
+      "category": "기업",
+      "type": "경품·이벤트",
+      "limit": 60,
+      "pages": 4,
+      "pageParam": "pageCount",
+      "note": "KB국민카드 공식 홈페이지의 '진행 이벤트' 목록(비로그인 공개분). 한 쪽에 12건씩이고 pageCount로 쪽을 넘기므로 4쪽까지 읽습니다. 목록에서 제목·기간을 읽고 상세는 eventNum으로 연결합니다."
+    },
+    {
+      "id": "lotte-card",
+      "name": "롯데카드 진행 이벤트",
+      "kind": "lotteCard",
+      "url": "https://www.lottecard.co.kr/app/LPSCHBA_V200.lc?searchText=",
+      "category": "기업",
+      "type": "경품·이벤트",
+      "limit": 30,
+      "note": "롯데카드 공식 홈페이지 통합검색의 이벤트 목록 중 상태가 '진행중'인 항목만. 상세는 공식 이벤트 화면(evnBultSeq)으로 연결합니다."
+    },
+    {
+      "id": "baskin-robbins",
+      "name": "배스킨라빈스 이벤트",
+      "kind": "brEvent",
+      "url": "https://www.baskinrobbins.co.kr/play/event/list.php",
+      "category": "기업",
+      "type": "경품·이벤트",
+      "limit": 30,
+      "note": "배스킨라빈스 공식 홈페이지 BR Play > 이벤트 목록. 프로모션·제휴혜택의 제목과 기간을 읽습니다."
+    },
+    {
+      "id": "aladin-event",
+      "name": "알라딘 이벤트",
+      "kind": "aladinEvent",
+      "url": "https://www.aladin.co.kr/events/wevent_main.aspx",
+      "category": "기업",
+      "type": "경품·이벤트",
+      "limit": 30,
+      "note": "알라딘 공식 이벤트 페이지. 각 이벤트의 schema.org Event 마이크로데이터(시작·마감일)를 읽습니다."
+    },
+    {
+      "id": "nongshim-event",
+      "name": "농심 진행 중 이벤트",
+      "kind": "nongshimEvent",
+      "format": "json",
+      "url": "https://www.nongshim.com/promotion/event/ajax.listProgressEvent?page=1",
+      "headers": {
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
+        "Referer": "https://www.nongshim.com/promotion/event/progress",
+        "X-Requested-With": "XMLHttpRequest"
+      },
+      "category": "기업",
+      "type": "경품·이벤트",
+      "limit": 20,
+      "note": "농심 공식 홈페이지가 진행 중 이벤트 목록을 그리는 JSON API. 이벤트명·기간·공식 이벤트 링크를 그대로 읽습니다."
     }
   ]
 }

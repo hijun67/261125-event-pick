@@ -8,7 +8,11 @@ import {
   entryTypeOf, prizeTypeOf, winnersOf, announceOf, todayKST, escapeHtml, fmtDate, ENTRY_TYPES, PRIZE_TYPES,
   channelOf, difficultyOf, scaleOf, winnerCount, icsFor, CHANNELS, SCALES, DIFFICULTIES,
 } from '../src/lib.mjs';
-import { parseSeoulEvent, parseMediahub, parseModu, parseTouredu, seoulJsonLd, enrichSeoul, tidySteps, looseDate, classify } from './collect.mjs';
+import {
+  parseSeoulEvent, parseMediahub, parseModu, parseTouredu, seoulJsonLd, enrichSeoul, tidySteps, looseDate, classify,
+  parseHyundaiCard, parseKbCard, parseLotteCard, parseBrEvent, parseAladinEvent, parseNongshimEvent,
+  parseBusanEvent, parseGgContest, parseIncheonEvent, PARSERS,
+} from './collect.mjs';
 import {
   register as apiRegister, login as apiLogin, logout as apiLogout, me as apiMe,
   listSubmissions as apiList, createSubmission as apiCreate, readSubmission as apiRead,
@@ -47,7 +51,11 @@ ok('정부·지자체/공공기관/기업 모두 포함', cats.size === 3, [...c
 ok('경품·이벤트/퀴즈/공모전 모두 포함', types.size === 3, [...types].join(', '));
 const soon = data.filter((e) => dday(e.end) <= 7).length;
 ok('마감임박(D-7) 항목 존재', soon > 0, `${soon}건`);
-ok('당첨 인원이 채워진 항목 60% 이상', data.filter((e) => winnersOf(e)).length / data.length >= 0.5, `${data.filter((e) => winnersOf(e)).length}/${data.length}`);
+// 자동 수집분은 목록에 당첨 인원이 없는 경우가 많아 '원문 확인'으로 둡니다.
+// 직접 확인한 항목(source !== '자동수집')은 당첨 인원을 채워 두는 것이 원칙이므로 그 비율로 검사합니다.
+const verified = data.filter((e) => e.source !== '자동수집');
+ok('직접 확인 항목의 당첨 인원 60% 이상', verified.filter((e) => winnersOf(e)).length / Math.max(1, verified.length) >= 0.6, `${verified.filter((e) => winnersOf(e)).length}/${verified.length}`);
+ok('당첨 인원이 채워진 항목 20건 이상', data.filter((e) => winnersOf(e)).length >= 20, `${data.filter((e) => winnersOf(e)).length}건`);
 ok('발표일이 채워진 항목 존재', data.filter((e) => e.announceDate).length >= 5, `${data.filter((e) => e.announceDate).length}건`);
 ok('발표일 형식', data.filter((e) => e.announceDate).every((e) => /^\d{4}-\d{2}-\d{2}$/.test(e.announceDate)));
 ok('단계별 응모 방법(2단계 이상) 항목 존재', data.filter((e) => (e.steps || []).length >= 2).length >= 3, `${data.filter((e) => (e.steps || []).length >= 2).length}건`);
@@ -75,7 +83,12 @@ ok('데이터에 eventhouse 문자열 0건', !/eventhouse/i.test(rawData));
 ok('데이터에 중계 사이트 링크 없음', !/(eventhouse|링커리어|씽굿|위비티|공모전닷컴|대학내일|suto\.co|pickupcal|modupay|freeticket|contestkorea|moadeuk|getggulggeok|rewardrank)/i.test(rawData));
 const sourcesText = fs.readFileSync(path.join(ROOT, 'sources.json'), 'utf8');
 ok('sources.json에 eventhouse 없음', !/eventhouse/i.test(sourcesText));
-ok('sources.json 소스 4개 이상', JSON.parse(sourcesText).sources.length >= 4);
+const sourceList = JSON.parse(sourcesText).sources;
+ok('sources.json 소스 10개 이상', sourceList.length >= 10, `${sourceList.length}개`);
+ok('sources.json의 모든 kind에 파서 존재', sourceList.every((s) => typeof PARSERS[s.kind] === 'function'), sourceList.filter((s) => !PARSERS[s.kind]).map((s) => s.kind).join(', '));
+ok('sources.json 소스 id 중복 없음', new Set(sourceList.map((s) => s.id)).size === sourceList.length);
+ok('sources.json URL이 모두 http(s)', sourceList.every((s) => /^https?:\/\//.test(s.url)));
+ok('자동 수집 소스에 정부·기업이 모두 포함', new Set(sourceList.map((s) => s.category)).size >= 3, [...new Set(sourceList.map((s) => s.category))].join(', '));
 const collectText = fs.readFileSync(path.join(ROOT, 'scripts/collect.mjs'), 'utf8');
 ok('수집 스크립트에 eventhouse 파서 없음', !/eventhouse/i.test(collectText));
 
@@ -102,6 +115,79 @@ const toureduHtml = `<a href="/home/support/promotions/prgs/14567?x=1"><span>[�
 const te = parseTouredu(toureduHtml, { url: 'https://touredu.visitkorea.or.kr/', category: '공공기관' });
 ok('관광e배움터: 1건 파싱', te.length === 1);
 ok('관광e배움터: 기간', te[0] && te[0].start === '2026-11-18' && te[0].end === '2026-12-13', JSON.stringify(te[0] || {}));
+
+/* 2-1. 기업·지자체 공식 목록 파서 (실제 마크업 축약본) */
+const hyundaiHtml = `<div class="box_list_event" id="event_list"><ul class="list_event" id="event_list1">
+<li><a href="/cpb/ev/CPBEV0101_06.hc?bnftWebEvntCd=R91024&searchWord=">
+<span class="imgbox"><img src="/a.png" alt="넥슨 카드"></span>
+<span class="txt_title">넥슨 현대카드 Edition2 발급 시<br>연회비 상당 포인트 적립</span>
+<span class="txt_date">2026. 12. 1 ~ 2026. 12. 31</span>
+<span class="ico_end">종료</span></a></li></ul></div>`;
+const hc = parseHyundaiCard(hyundaiHtml, { category: '기업' });
+ok('현대카드: 1건 파싱', hc.length === 1, String(hc.length));
+ok('현대카드: 제목·기간·상세 URL', hc[0] && hc[0].title === '넥슨 현대카드 Edition2 발급 시 연회비 상당 포인트 적립' && hc[0].start === '2026-12-01' && hc[0].end === '2026-12-31' && hc[0].url === 'https://www.hyundaicard.com/cpb/ev/CPBEV0101_06.hc?bnftWebEvntCd=R91024', JSON.stringify(hc[0] || {}));
+
+const kbHtml = `<ul class="eventList"><li><a href="javascript:goDetail('1002867', '', '1');">
+<span class="thumb"><img src="/b.png" alt=""></span>
+<div class="evtlist-desc"><span class="subject">다이렉트 자동차보험<br>주유권+5개월 무이자할부</span>
+<span class="date">2026.12.01~2026.12.31</span></div></a>`;
+const kbc = parseKbCard(kbHtml, { category: '기업' });
+ok('KB국민카드: 1건 파싱', kbc.length === 1, String(kbc.length));
+ok('KB국민카드: 기간·상세 URL(eventNum)', kbc[0] && kbc[0].end === '2026-12-31' && kbc[0].url.endsWith('eventNum=1002867'), JSON.stringify(kbc[0] || {}));
+
+const lotteHtml = `<ul class="resultList event">
+<li class="event"><a href="#" onclick="goToLink('/app/LPBNFDA_V300.lc?evnBultSeq=11318','event','11318'); return false;">
+<b>다이소엔로카 이용하고 다이소 50% 할인</b><span class="date"> 2026.9.21 ~ 2027.9.20 </span><em>진행중</em></a></li>
+<li class="event"><a href="#" onclick="goToLink('/app/LPBNFDA_V300.lc?evnBultSeq=9999','event','9999'); return false;">
+<b>지난 이벤트</b><span class="date"> 2025.1.1 ~ 2025.2.1 </span><em>종료</em></a></li></ul>`;
+const lc = parseLotteCard(lotteHtml, { category: '기업' });
+ok('롯데카드: 진행중 1건만 파싱', lc.length === 1, String(lc.length));
+ok('롯데카드: 상세 URL(evnBultSeq)', lc[0] && lc[0].url === 'https://www.lottecard.co.kr/app/LPBNFDA_V300.lc?evnBultSeq=11318', JSON.stringify(lc[0] || {}));
+
+const brHtml = `<li class="card-list__item event-list-list__item--promotion"><a href="view.php?seq=670&category=ALL" class=" card-list__link">
+<div class="card-list__box"><p class="event-list-list__count">D-05</p></div>
+<div class="card-list__content"><h3 class="event-list-list__title"><span class="event-list-list__category">프로모션</span>NICI 하트인형 사전예약</h3>
+<p class="event-list-list__date">2026-12-03 ~ 2026-12-09</p></div></a></li>`;
+const br = parseBrEvent(brHtml, { category: '기업' });
+ok('배스킨라빈스: 1건 파싱', br.length === 1, String(br.length));
+ok('배스킨라빈스: 분류 문구 제거·기간', br[0] && br[0].title === 'NICI 하트인형 사전예약' && br[0].end === '2026-12-09', JSON.stringify(br[0] || {}));
+
+const aladinHtml = `<div itemprop="event" itemscope itemtype="http://schema.org/Event"><meta itemprop="startDate" content="2026-12-04" /><meta itemprop="endDate" content="2026-12-31" />
+<a href='/events/wevent.aspx?EventId=319207' itemprop='url'>img</a>
+<a href='/events/wevent.aspx?EventId=319207' class=ml><span itemprop='name'><h3>[단독] 디그 잇4 캔배지 세트</h3></span></a></div>`;
+const al = parseAladinEvent(aladinHtml, { category: '기업' });
+ok('알라딘: 1건 파싱', al.length === 1, String(al.length));
+ok('알라딘: 마이크로데이터 기간·링크', al[0] && al[0].start === '2026-12-04' && al[0].end === '2026-12-31' && al[0].url === 'https://www.aladin.co.kr/events/wevent.aspx?EventId=319207', JSON.stringify(al[0] || {}));
+
+const nsJson = { count: 2, list: [
+  { seq: '1533', title: '매콤마요 볶음너구리<br>출시 기념 이벤트', eventFrom: '2026.11.19', eventTo: '2026.12.31', eventPath11: 'https://www.nongshim.com/promotion/event/view/2026/11_neoguri/mob/neoguri_event', isIng: 'Y' },
+  { seq: '1500', title: '지난 이벤트', eventFrom: '2026.01.01', eventTo: '2026.02.01', eventPath11: '', isIng: 'N' },
+] };
+const ns = parseNongshimEvent(nsJson, { category: '기업' });
+ok('농심: 진행중 1건만 파싱', ns.length === 1, String(ns.length));
+ok('농심: 제목 줄바꿈 정리·기간', ns[0] && ns[0].title === '매콤마요 볶음너구리 출시 기념 이벤트' && ns[0].start === '2026-11-19' && ns[0].end === '2026-12-31', JSON.stringify(ns[0] || {}));
+
+const busanHtml = `<table class="boardList"><tbody>
+<tr><td>299</td><td class="align">진행중</td><td>모두</td><td class="txtLeft"><a href="/minwon/eventresult/EVTView?srchIdx=1836&prgcode=EVT_00000000001&event_gubun=SITE">부산시보 2026년 12월호 이벤트</a></td><td>2026-12-02 09:00 부터<br/>2026-12-24 18:00 까지</td><td>2026-12-28 13:00</td></tr>
+<tr><td>298</td><td class="align">결과발표</td><td>모두</td><td class="txtLeft"><a href="/minwon/eventresult/EVTView?srchIdx=1835">당첨자 발표</a></td><td>2026-11-02 09:00 부터<br/>2026-11-22 18:00 까지</td><td>2026-11-24 18:00</td></tr>
+</tbody></table>`;
+const bu = parseBusanEvent(busanHtml, { category: '정부·지자체', organizer: '부산광역시', baseUrl: 'https://www.busan.go.kr', name: '부산광역시 이벤트' });
+ok('부산: 진행중 1건만 파싱', bu.length === 1, String(bu.length));
+ok('부산: 기간·절대 URL·참여대상', bu[0] && bu[0].end === '2026-12-24' && bu[0].url.startsWith('https://www.busan.go.kr/minwon/eventresult/EVTView') && bu[0].target === '모두', JSON.stringify(bu[0] || {}));
+
+const ggHtml = `<ul class="list">
+<li class="ing"><a href="http://www.gg.go.kr/gongmo/bbs/boardView.do?bsIdx=923&bIdx=1&menuId=4433" class="link"><div class="txt"><div class="tit">2026 경기도 정책 아이디어 공모전</div><div class="date"><span>2026-11-19~2026-12-16</span></div><div class="statue"> 접수중 </div></div></a></li>
+<li class="end"><a href="http://www.gg.go.kr/gongmo/bbs/boardView.do?bIdx=2" class="link"><div class="txt"><div class="tit">마감 공모전</div><div class="date"><span>2026-09-01~2026-09-30</span></div><div class="statue"> 마감 </div></div></a></li></ul>`;
+const gg = parseGgContest(ggHtml, { category: '정부·지자체' });
+ok('경기 공모전: 접수중 1건만 파싱', gg.length === 1, String(gg.length));
+ok('경기 공모전: 공모전 유형·기간', gg[0] && gg[0].type === '공모전' && gg[0].end === '2026-12-16', JSON.stringify(gg[0] || {}));
+
+const incheonHtml = `<table><tbody>
+<tr><td>27</td><td class="al"><a href="/IC020701/view?eventSn=370&amp;srchSttus=ING">2026 인천 시민 참여 이벤트</a></td><td>2026-12-01 ~ 2026-12-20</td><td>12</td><td> 진행중</td></tr>
+<tr><td>26</td><td class="al"><a href="/IC020701/view?eventSn=369&amp;srchSttus=END">지난 이벤트</a></td><td>2026-10-26 ~ 2026-11-01</td><td>426</td><td> 종료</td></tr></tbody></table>`;
+const ic = parseIncheonEvent(incheonHtml, { category: '정부·지자체' });
+ok('인천: 종료 제외 1건 파싱', ic.length === 1, String(ic.length));
+ok('인천: 기간·절대 URL', ic[0] && ic[0].end === '2026-12-20' && ic[0].url === 'https://www.incheon.go.kr/IC020701/view?eventSn=370&srchSttus=ING', JSON.stringify(ic[0] || {}));
 
 /* 상세(JSON-LD) 보강 */
 const ldHtml = `<script type="application/ld+json">${JSON.stringify({

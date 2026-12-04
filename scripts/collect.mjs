@@ -77,11 +77,11 @@ export function looseDate(str = '', yearHint = '') {
   return '';
 }
 
-async function get(url) {
+async function get(url, extraHeaders) {
   const ac = new AbortController();
   const timer = setTimeout(() => ac.abort(), TIMEOUT);
   try {
-    const res = await fetch(url, { headers: UA, signal: ac.signal });
+    const res = await fetch(url, { headers: { ...UA, ...(extraHeaders || {}) }, signal: ac.signal });
     if (!res.ok) return { ok: false, status: res.status, html: '' };
     return { ok: true, status: res.status, html: await res.text() };
   } catch (err) {
@@ -210,7 +210,249 @@ export function parseTouredu(html, source) {
   return out;
 }
 
-const PARSERS = { seoulEvent: parseSeoulEvent, mediahub: parseMediahub, modu: parseModu, touredu: parseTouredu };
+/* ---------- 공통: 연·월·일 → YYYY-MM-DD ---------- */
+const ymd = (y, m, d) => `${y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+
+/* ---------- 현대카드 진행 중 이벤트 ---------- */
+export function parseHyundaiCard(html, source) {
+  const out = [];
+  const start = html.indexOf('id="event_list1"');
+  const seg = start >= 0 ? html.slice(start) : html;
+  for (const m of seg.matchAll(/<li>\s*<a href="([^"]*CPBEV0101_06[^"]*)"[^>]*>([\s\S]*?)<\/a>\s*<\/li>/g)) {
+    const title = clean((m[2].match(/class="txt_title">([\s\S]*?)<\/span>/) || [])[1] || '');
+    const date = clean((m[2].match(/class="txt_date">([\s\S]*?)<\/span>/) || [])[1] || '');
+    const p = date.match(/(\d{4})\.\s*(\d{1,2})\.\s*(\d{1,2})\s*~\s*(\d{4})\.\s*(\d{1,2})\.\s*(\d{1,2})/);
+    if (!title || !p) continue;
+    out.push({
+      title,
+      organizer: '현대카드',
+      start: ymd(p[1], p[2], p[3]),
+      end: ymd(p[4], p[5], p[6]),
+      type: typeFromText(title),
+      category: source.category,
+      url: 'https://www.hyundaicard.com' + m[1].replace(/&amp;/g, '&').replace(/&searchWord=$/, ''),
+      sourceLabel: '현대카드 진행 중 이벤트',
+      tags: ['현대카드'],
+    });
+  }
+  return out;
+}
+
+/* ---------- KB국민카드 진행 중 이벤트 ---------- */
+export function parseKbCard(html, source) {
+  const out = [];
+  for (const m of html.matchAll(/<li>\s*<a href="javascript:goDetail\('(\d+)'[^>]*>([\s\S]*?)<\/a>/g)) {
+    const title = clean((m[2].match(/class="subject">([\s\S]*?)<\/span>/) || [])[1] || '');
+    const date = clean((m[2].match(/class="date">([\s\S]*?)<\/span>/) || [])[1] || '');
+    const p = date.match(/(\d{4})\.(\d{1,2})\.(\d{1,2})\s*~\s*(\d{4})\.(\d{1,2})\.(\d{1,2})/);
+    if (!title || !p) continue;
+    out.push({
+      title,
+      organizer: 'KB국민카드',
+      start: ymd(p[1], p[2], p[3]),
+      end: ymd(p[4], p[5], p[6]),
+      type: typeFromText(title),
+      category: source.category,
+      url: `https://card.kbcard.com/BON/DVIEW/HBBMCXCRVNEC0001?mainCC=a&eventNum=${m[1]}`,
+      sourceLabel: 'KB국민카드 진행 이벤트',
+      tags: ['KB국민카드'],
+    });
+  }
+  return out;
+}
+
+/* ---------- 롯데카드 이벤트 검색 결과(진행중만) ---------- */
+export function parseLotteCard(html, source) {
+  const out = [];
+  const start = html.indexOf('class="resultList event"');
+  const seg = start >= 0 ? html.slice(start) : html;
+  for (const m of seg.matchAll(/<li[^>]*class="event"[^>]*>\s*<a href="#" onclick="goToLink\('([^']*evnBultSeq=\d+)'[^>]*>([\s\S]*?)<\/a><\/li>/g)) {
+    const title = clean((m[2].match(/<b>([\s\S]*?)<\/b>/) || [])[1] || '');
+    const date = clean((m[2].match(/class="date">([\s\S]*?)<\/span>/) || [])[1] || '');
+    const state = clean((m[2].match(/<em>([\s\S]*?)<\/em>/) || [])[1] || '');
+    if (!title || !/진행중/.test(state)) continue;
+    const p = date.match(/(\d{4})\.(\d{1,2})\.(\d{1,2})\s*~\s*(\d{4})\.(\d{1,2})\.(\d{1,2})/);
+    if (!p) continue;
+    out.push({
+      title,
+      organizer: '롯데카드',
+      start: ymd(p[1], p[2], p[3]),
+      end: ymd(p[4], p[5], p[6]),
+      type: typeFromText(title),
+      category: source.category,
+      url: 'https://www.lottecard.co.kr' + m[1],
+      sourceLabel: '롯데카드 진행 이벤트',
+      tags: ['롯데카드'],
+    });
+  }
+  return out;
+}
+
+/* ---------- 배스킨라빈스 이벤트 ---------- */
+export function parseBrEvent(html, source) {
+  const out = [];
+  for (const m of html.matchAll(/<li class="card-list__item[^"]*">\s*<a href="(view\.php\?seq=\d+[^"]*)"[^>]*>([\s\S]*?)<\/a>\s*<\/li>/g)) {
+    const h3 = (m[2].match(/event-list-list__title">([\s\S]*?)<\/h3>/) || [])[1] || '';
+    const title = clean(h3.replace(/<span class="event-list-list__category">[\s\S]*?<\/span>/g, ''));
+    const date = clean((m[2].match(/event-list-list__date">([\s\S]*?)<\/p>/) || [])[1] || '');
+    const p = date.match(/(\d{4})-(\d{1,2})-(\d{1,2})\s*~\s*(\d{4})-(\d{1,2})-(\d{1,2})/);
+    if (!title || !p) continue;
+    out.push({
+      title,
+      organizer: '배스킨라빈스',
+      start: ymd(p[1], p[2], p[3]),
+      end: ymd(p[4], p[5], p[6]),
+      type: typeFromText(title),
+      category: source.category,
+      url: 'https://www.baskinrobbins.co.kr/play/event/' + m[1].replace(/&amp;/g, '&'),
+      sourceLabel: '배스킨라빈스 이벤트',
+      tags: ['배스킨라빈스'],
+    });
+  }
+  return out;
+}
+
+/* ---------- 알라딘 이벤트 (schema.org Event 마이크로데이터) ---------- */
+export function parseAladinEvent(html, source) {
+  const out = [];
+  for (const part of html.split('itemprop="event"').slice(1)) {
+    const s = (part.match(/itemprop="startDate" content="(\d{4}-\d{2}-\d{2})"/) || [])[1];
+    const e = (part.match(/itemprop="endDate" content="(\d{4}-\d{2}-\d{2})"/) || [])[1];
+    const id = (part.match(/wevent\.aspx\?EventId=(\d+)/) || [])[1];
+    const name = clean((part.match(/itemprop='name'><h3>([\s\S]*?)<\/h3>/) || [])[1] || '');
+    if (!s || !e || !id || !name) continue;
+    out.push({
+      title: name,
+      organizer: '알라딘',
+      start: s,
+      end: e,
+      type: typeFromText(name),
+      category: source.category,
+      url: `https://www.aladin.co.kr/events/wevent.aspx?EventId=${id}`,
+      sourceLabel: '알라딘 이벤트',
+      tags: ['알라딘'],
+    });
+  }
+  return out;
+}
+
+/* ---------- 농심 진행 중 이벤트 (JSON) ---------- */
+export function parseNongshimEvent(json, source) {
+  const out = [];
+  for (const it of (json && json.list) || []) {
+    if (it.isIng && it.isIng !== 'Y') continue;
+    const s = looseDate(it.eventFrom);
+    const e = looseDate(it.eventTo);
+    const title = clean(String(it.title || it.silPath1Desc || '').replace(/<br\s*\/?>/gi, ' '));
+    if (!title || !s || !e) continue;
+    out.push({
+      title,
+      organizer: '농심',
+      start: s,
+      end: e,
+      type: typeFromText(title),
+      category: source.category,
+      url: it.eventPath11 || `https://www.nongshim.com/promotion/event/progress_view?seq=${it.seq}`,
+      sourceLabel: '농심 진행 중 이벤트',
+      tags: ['농심'],
+    });
+  }
+  return out;
+}
+
+/* ---------- 부산광역시 이벤트 게시판(부산민원120·부산시보 공통 표) ---------- */
+export function parseBusanEvent(html, source) {
+  const out = [];
+  const base = source.baseUrl || 'https://www.busan.go.kr';
+  for (const row of html.split('<tr>').slice(1)) {
+    if (!/EVTView/.test(row)) continue;
+    const state = clean((row.match(/<td[^>]*>(진행중|접수중|결과발표|종료|마감)<\/td>/) || [])[1] || '');
+    if (!/진행중|접수중/.test(state)) continue;
+    const link = row.match(/<a href="([^"]*EVTView[^"]*)">([\s\S]*?)<\/a>/);
+    if (!link) continue;
+    const title = clean(link[2]);
+    const period = row.match(/<td>(\d{4}-\d{2}-\d{2})[^<]*부터<br\/>\s*(\d{4}-\d{2}-\d{2})[^<]*까지<\/td>/);
+    if (!title || !period) continue;
+    const target = clean((row.match(/<td>\s*(모두|회원|어린이|청소년|성인)\s*<\/td>/) || [])[1] || '');
+    out.push({
+      title,
+      organizer: source.organizer || '부산광역시',
+      start: period[1],
+      end: period[2],
+      type: typeFromText(title),
+      category: source.category,
+      target,
+      url: base + link[1].replace(/&amp;/g, '&'),
+      sourceLabel: source.name || '부산광역시 이벤트',
+      tags: ['부산광역시'],
+    });
+  }
+  return out;
+}
+
+/* ---------- 경기도뉴스포털 공모전 (접수중만) ---------- */
+export function parseGgContest(html, source) {
+  const out = [];
+  for (const m of html.matchAll(/<li class="(ing|end)">([\s\S]*?)<\/li>/g)) {
+    if (m[1] !== 'ing') continue;
+    const href = (m[2].match(/<a href="([^"]+)"/) || [])[1] || '';
+    const title = clean((m[2].match(/<div class="tit">([\s\S]*?)<\/div>/) || [])[1] || '');
+    const date = clean((m[2].match(/<div class="date">[\s\S]*?<span>([\s\S]*?)<\/span>/) || [])[1] || '');
+    const p = date.match(/(\d{4}-\d{2}-\d{2})\s*~\s*(\d{4}-\d{2}-\d{2})/);
+    if (!href || !title || !p) continue;
+    out.push({
+      title,
+      organizer: '경기도',
+      start: p[1],
+      end: p[2],
+      type: '공모전',
+      category: source.category,
+      url: href.replace(/&amp;/g, '&'),
+      sourceLabel: '경기도뉴스포털 공모전',
+      tags: ['경기도', '공모전'],
+    });
+  }
+  return out;
+}
+
+/* ---------- 인천광역시 진행중인 이벤트 (표) ---------- */
+export function parseIncheonEvent(html, source) {
+  const out = [];
+  for (const row of html.split('<tr>').slice(1)) {
+    const link = row.match(/<td class="al"><a href="([^"]+)">([\s\S]*?)<\/a><\/td>\s*<td>(\d{4}-\d{2}-\d{2})\s*~\s*(\d{4}-\d{2}-\d{2})<\/td>[\s\S]*?<td>\s*([^<]*)<\/td>\s*<\/tr>/);
+    if (!link) continue;
+    const state = clean(link[5] || '');
+    if (!/진행|접수/.test(state) || /종료|마감/.test(state)) continue;
+    out.push({
+      title: clean(link[2]),
+      organizer: '인천광역시',
+      start: link[3],
+      end: link[4],
+      type: typeFromText(clean(link[2])),
+      category: source.category,
+      url: 'https://www.incheon.go.kr' + link[1].replace(/&amp;/g, '&'),
+      sourceLabel: '인천광역시 진행중인 이벤트',
+      tags: ['인천광역시'],
+    });
+  }
+  return out;
+}
+
+export const PARSERS = {
+  seoulEvent: parseSeoulEvent,
+  mediahub: parseMediahub,
+  modu: parseModu,
+  touredu: parseTouredu,
+  hyundaiCard: parseHyundaiCard,
+  kbCard: parseKbCard,
+  lotteCard: parseLotteCard,
+  brEvent: parseBrEvent,
+  aladinEvent: parseAladinEvent,
+  nongshimEvent: parseNongshimEvent,
+  busanEvent: parseBusanEvent,
+  ggContest: parseGgContest,
+  incheonEvent: parseIncheonEvent,
+};
 
 /* ---------- 상세 페이지에서 구조화 정보 읽기 ---------- */
 /** 서울시 상세 페이지: <th><span class="tit">라벨</span></th><td><div class="cont">값</div></td> */
@@ -343,7 +585,7 @@ function toEntry(raw) {
     endTime: '',
     announceDate: raw.announceDate || '',
     announceNote: raw.announceNote || '',
-    winners: raw.winners || winnerCount(raw.prize || ''),
+    winners: raw.winners || winnerCount(raw.prize || '') || winnerCount(raw.title || ''),
     prize: raw.prize || '원문 확인',
     howTo: raw.howTo || '원문 확인',
     steps: raw.steps || [],
@@ -374,7 +616,7 @@ async function main() {
     // 목록이 한 페이지에 다 나오지 않는 소스는 pages 만큼 더 읽습니다(모두의 광장은 9건씩 쪽을 넘김).
     const pageUrls = [source.url];
     const pageParam = source.pageParam || 'miv_pageNo';
-    const pageCount = Math.max(1, Math.min(6, Number(source.pages) || 1));
+    const pageCount = Math.max(1, Math.min(10, Number(source.pages) || 1));
     for (let p = 2; p <= pageCount; p += 1) {
       pageUrls.push(`${source.url}${source.url.includes('?') ? '&' : '?'}${pageParam}=${p}`);
     }
@@ -384,7 +626,7 @@ async function main() {
     let error = '';
     let allOk = true;
     for (const [idx, pageUrl] of pageUrls.entries()) {
-      const res = await get(pageUrl);
+      const res = await get(pageUrl, source.headers);
       if (!res.ok) {
         if (idx === 0) { error = res.status || res.error; break; }
         // 뒷쪽 페이지가 실패하면 목록에 없다고 내리지 않도록 이 소스는 판정에서 뺀다.
@@ -394,7 +636,15 @@ async function main() {
       }
       ok = true;
       status = res.status;
-      items.push(...parser(res.html, source));
+      let payload = res.html;
+      if (source.format === 'json') {
+        try { payload = JSON.parse(res.html); } catch (err) {
+          console.warn(`- ${source.id}: JSON 해석 실패 — 기존 데이터 유지`);
+          ok = false;
+          break;
+        }
+      }
+      items.push(...parser(payload, source));
       if (idx < pageUrls.length - 1) await new Promise((r) => setTimeout(r, 250));
     }
     if (!ok) { console.warn(`- ${source.id}: 요청 실패(${status || error}) — 기존 데이터 유지`); continue; }
