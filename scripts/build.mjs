@@ -24,7 +24,7 @@ fs.mkdirSync(path.join(PUB, 'data'), { recursive: true });
 fs.mkdirSync(path.join(PUB, 'e'), { recursive: true });
 
 /* 정적 자원 복사 */
-for (const f of ['style.css', 'auth-header.js', 'app.js', 'mybox.js', 'admin.js', 'ads.js', 'site.js', 'lib.mjs', 'favicon.svg', 'ads.txt']) {
+for (const f of ['style.css', 'auth-header.js', 'app.js', 'mybox.js', 'admin.js', 'newsletter.js', 'ads.js', 'site.js', 'lib.mjs', 'favicon.svg', 'ads.txt']) {
   fs.copyFileSync(path.join(ROOT, 'src', f), path.join(PUB, f));
 }
 
@@ -53,8 +53,32 @@ const jsonld = JSON.stringify({
   ],
 });
 
+/* 📬 뉴스레터 구독 — 목록·상세 페이지 하단(광고·푸터 위)에 같은 폼을 둡니다. */
+const newsletterSection = (source) => `<section class="newsletter" id="newsletter" aria-labelledby="newsletter-title">
+  <div class="newsletter-head">
+    <span class="newsletter-mark" aria-hidden="true">📬</span>
+    <div>
+      <h2 id="newsletter-title">마감 임박 이벤트·새 경품 소식 받아보기</h2>
+      <p>이번 주 마감되는 이벤트와 새로 올라온 공식 경품·공모전만 골라 보내 드립니다. 원할 때 메일의 해지 링크로 언제든 그만받을 수 있습니다.</p>
+    </div>
+  </div>
+  <form class="newsletter-form" id="newsletter-form" data-source="${source}" novalidate>
+    <div class="hp-field" aria-hidden="true"><label>웹사이트<input type="text" name="website" tabindex="-1" autocomplete="off" /></label></div>
+    <label class="nl-email-field" for="newsletter-email">이메일 주소
+      <input id="newsletter-email" name="email" type="email" inputmode="email" autocomplete="email" maxlength="254" placeholder="news@example.com" required />
+    </label>
+    <button type="submit" class="btn btn-primary nl-submit"><span aria-hidden="true">📬</span> 구독하기</button>
+    <label class="nl-consent">
+      <input type="checkbox" id="newsletter-agree" name="agree" required />
+      <span>이벤트 소식 이메일 수신에 동의합니다. (<a href="/privacy">개인정보처리방침</a>)</span>
+    </label>
+    <p class="form-msg nl-msg" id="newsletter-msg" role="status" aria-live="polite"></p>
+  </form>
+</section>`;
+
 const indexTpl = fs.readFileSync(path.join(ROOT, 'src/index.html'), 'utf8');
 const index = indexTpl
+  .replaceAll('{{NEWSLETTER}}', newsletterSection('index'))
   .replaceAll('{{SITE_URL}}', SITE)
   .replaceAll('{{COUNT}}', String(stats.total))
   .replaceAll('{{SOON}}', String(stats.soon))
@@ -169,10 +193,12 @@ ${topbar}
     <a class="btn btn-primary btn-compact" href="${escapeHtml(e.url)}" target="_blank" rel="noopener noreferrer" aria-label="주최 공식 원문 새 창으로 열기">원문 <span aria-hidden="true">↗</span></a>
   </div>
   <p class="detail-note">경품·일정은 주최 측 사정으로 바뀔 수 있습니다. 응모 전 주최 공식 공고를 다시 확인하세요. 확인 ${escapeHtml(e.verifiedAt || today)} · ${escapeHtml(e.sourceLabel || '공식 페이지')}</p>
+  ${newsletterSection('detail')}
   ${adSlot('detail', 'ad-detail')}
 </main>
 <footer class="site-foot"><div class="foot-inner"><p class="muted">수록 ${events.length}건 · 마지막 확인 ${today} · <a href="/about">소개·수집 원칙</a> · <a href="/privacy">개인정보처리방침</a> · <a href="/terms">이용약관</a></p>${footAdmin}</div></footer>
 <script src="/auth-header.js" defer></script>
+<script src="/newsletter.js" defer></script>
 <script type="module" src="/ads.js"></script>
 </body>
 </html>`;

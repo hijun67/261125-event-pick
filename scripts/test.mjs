@@ -28,6 +28,10 @@ import {
   startOAuth, oauthCallback, providerStatus, parseStateCookie, STATE_COOKIE,
 } from '../server/oauth.mjs';
 import { verifyPassword as verifyPasswordWith } from '../server/auth.mjs';
+import {
+  subscribe as apiNlSubscribe, unsubscribe as apiNlUnsubscribe,
+  adminNewsletterSubscribers as apiAdminNl, adminNewsletterDelete as apiAdminNlDelete,
+} from '../server/newsletter.mjs';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const TODAY = todayKST();
@@ -539,13 +543,17 @@ ok('삭제 시 증빙 이미지도 KV에서 제거', ![...kv.map.keys()].some((k
 const scanTargets = [
   'src/index.html', 'src/app.js', 'src/auth-header.js', 'src/mybox.html', 'src/mybox.js', 'src/admin.html', 'src/admin.js',
   'src/privacy.html', 'src/terms.html', 'src/ads.js', 'src/site.js', 'src/ads.txt', 'src/lib.mjs', 'src/style.css',
+  'src/newsletter.js',
   'scripts/build.mjs', 'scripts/collect.mjs', 'README.md',
   'server/http.mjs', 'server/auth.mjs', 'server/submissions.mjs', 'server/api.mjs', 'server/oauth.mjs', 'server/admin.mjs',
+  'server/newsletter.mjs',
   'functions/_middleware.js', 'functions/api/auth/register.js', 'functions/api/auth/login.js',
   'functions/api/auth/logout.js', 'functions/api/auth/me.js', 'functions/api/auth/providers.js',
   'functions/api/auth/change-password.js',
   'functions/api/auth/google.js', 'functions/api/auth/naver.js', 'functions/api/auth/kakao.js',
   'functions/api/auth/callback/google.js', 'functions/api/auth/callback/naver.js', 'functions/api/auth/callback/kakao.js',
+  'functions/api/newsletter/subscribe.js', 'functions/api/newsletter/unsubscribe.js',
+  'functions/api/admin/newsletter/subscribers.js',
   'functions/api/submissions/index.js',
   'functions/api/submissions/[id].js', 'functions/api/submissions/[id]/image.js',
   'functions/api/submissions/[id]/image/[idx].js',
@@ -990,6 +998,171 @@ ok('비밀번호 변경 뒤 안내 문구', myboxPwJs.includes('다음 로그인
 ok('내 응모함 상단 헤더 [로그인][회원가입] 그대로', inTopbar(myboxPw).includes('data-auth-guest') && inTopbar(myboxPw).includes('>로그인<') && inTopbar(myboxPw).includes('>회원가입<'));
 ok('내 응모함 푸터 관리자 아이콘 그대로', myboxPw.includes('class="admin-link"') && myboxPw.includes('href="/admin"'));
 ok('비밀번호 변경 CSS(계정 패널·접이식 폼)', fs.readFileSync(path.join(pub, 'style.css'), 'utf8').includes('.account-panel') && fs.readFileSync(path.join(pub, 'style.css'), 'utf8').includes('.pw-panel'));
+
+/* 8. 뉴스레터 구독함·관리자 구독자 목록 */
+console.log('\n[8] 뉴스레터 구독함·관리자 목록');
+
+const NL_ORIGIN = 'https://event-pick.pages.dev';
+async function nlCall(handler, method, path, { body, text, contentType, token, ip = '203.0.113.10', origin = NL_ORIGIN } = {}) {
+  const headers = new Headers();
+  if (body !== undefined) headers.set('content-type', 'application/json');
+  if (contentType) headers.set('content-type', contentType);
+  if (token) headers.set('cookie', `ep_session=${token}`);
+  if (origin) headers.set('origin', origin);
+  if (ip) headers.set('cf-connecting-ip', ip);
+  const payload = body !== undefined ? JSON.stringify(body) : text;
+  return handler({ request: new Request(`${NL_ORIGIN}${path}`, { method, headers, body: payload }), env, params: {} });
+}
+const nlKeys = () => [...kv.map.keys()].filter((k) => k.startsWith('nl:sub:'));
+const nlKvText = () => [...kv.map.values()].join('\n');
+const nlStart = nlKeys().length;
+
+let nlRes = await nlCall(apiNlSubscribe, 'POST', '/api/newsletter/subscribe', { body: { email: 'not-an-email', agree: true } });
+let nlBody = await nlRes.json();
+ok('잘못된 이메일 구독 → 400', nlRes.status === 400 && nlBody.error === 'invalid_email', String(nlRes.status));
+nlRes = await nlCall(apiNlSubscribe, 'POST', '/api/newsletter/subscribe', { body: { email: '' } });
+ok('이메일 없는 구독 → 400', nlRes.status === 400, String(nlRes.status));
+nlRes = await nlCall(apiNlSubscribe, 'POST', '/api/newsletter/subscribe', { body: { email: 'no-consent@example.com' } });
+nlBody = await nlRes.json();
+ok('수신 동의 없으면 400(consent_required)', nlRes.status === 400 && nlBody.error === 'consent_required', String(nlRes.status));
+ok('동의 없는 요청은 저장되지 않음', nlKeys().length === nlStart);
+nlRes = await nlCall(apiNlSubscribe, 'POST', '/api/newsletter/subscribe', { body: { email: 'bot@example.com', agree: true, website: 'http://spam.example' } });
+ok('허니팟 구독은 조용히 200', nlRes.status === 200 && (await nlRes.json()).accepted === true, String(nlRes.status));
+ok('허니팟 주소는 저장되지 않음', !nlKvText().includes('bot@example.com'));
+
+nlRes = await nlCall(apiNlSubscribe, 'POST', '/api/newsletter/subscribe', { body: { email: '  Sub.Tester@Example.COM ', agree: true, source: 'index' } });
+nlBody = await nlRes.json();
+const subToken = new URL(nlBody.unsubscribeUrl || 'https://x/?token=').searchParams.get('token') || '';
+ok('정상 구독 → 201', nlRes.status === 201 && nlBody.subscribed === true, String(nlRes.status));
+ok('이메일 정규화(공백 제거·소문자)', nlBody.email === 'sub.tester@example.com', nlBody.email);
+const subKey = `nl:sub:${nlBody.id}`;
+const subRecord = JSON.parse(kv.map.get(subKey) || 'null');
+ok('KV에 status=active·구독일시·동의 기록', !!subRecord && subRecord.status === 'active' && !!subRecord.subscribedAt && !!subRecord.consentAt && subRecord.email === 'sub.tester@example.com');
+ok('해지 토큰은 원문이 아닌 해시로만 저장', !!subRecord && !!subRecord.tokenHash && [...kv.map.keys()].some((k) => k.startsWith('nl:token:')) && !kv.map.has(`nl:token:${subToken}`));
+ok('KV 값에 해지 토큰 원문 없음', subToken.length >= 20 && !nlKvText().includes(subToken));
+ok('이메일 색인 키에 주소 원문 없음', ![...kv.map.keys()].some((k) => k.startsWith('nl:email:') && k.includes('sub.tester')));
+nlRes = await nlCall(apiNlSubscribe, 'POST', '/api/newsletter/subscribe', { body: { email: 'sub.tester@example.com', agree: true } });
+nlBody = await nlRes.json();
+ok('같은 이메일 중복 구독 → 200 + 친절한 안내', nlRes.status === 200 && nlBody.alreadySubscribed === true && /이미 구독/.test(nlBody.message || ''), JSON.stringify(nlBody));
+ok('중복 구독은 구독자를 늘리지 않음', nlKeys().length === nlStart + 1, `${nlKeys().length}/${nlStart + 1}`);
+nlRes = await nlCall(apiNlSubscribe, 'POST', '/api/newsletter/subscribe', { body: { email: 'csrf@example.com', agree: true }, origin: 'https://evil.example' });
+ok('다른 출처 구독 요청 → 403', nlRes.status === 403, String(nlRes.status));
+nlRes = await nlCall(apiNlSubscribe, 'POST', '/api/newsletter/subscribe', { text: 'email=x', contentType: 'text/plain' });
+ok('JSON 아닌 본문 → 415', nlRes.status === 415, String(nlRes.status));
+nlRes = await nlCall(apiNlSubscribe, 'POST', '/api/newsletter/subscribe', { text: '{not json', contentType: 'application/json' });
+ok('깨진 JSON 구독 요청 → 400', nlRes.status === 400, String(nlRes.status));
+
+/* 8-2. 같은 IP 요청 제한 */
+let nlLast = 0;
+for (let i = 0; i < 8; i += 1) {
+  nlRes = await nlCall(apiNlSubscribe, 'POST', '/api/newsletter/subscribe', { body: { email: `rl-nl-${i}@example.com`, agree: true }, ip: '198.51.100.77' });
+  nlLast = nlRes.status;
+}
+ok('같은 IP 8회 구독 → 모두 201', nlLast === 201, String(nlLast));
+nlRes = await nlCall(apiNlSubscribe, 'POST', '/api/newsletter/subscribe', { body: { email: 'rl-nl-9@example.com', agree: true }, ip: '198.51.100.77' });
+nlBody = await nlRes.json();
+ok('IP당 9번째 구독 → 429', nlRes.status === 429 && nlBody.error === 'too_many_requests', String(nlRes.status));
+
+/* 8-3. 해지 링크 */
+nlRes = await nlCall(apiNlUnsubscribe, 'GET', `/api/newsletter/unsubscribe?token=${encodeURIComponent(subToken)}&format=json`, { origin: null });
+nlBody = await nlRes.json();
+ok('해지 링크 상태 확인(JSON) → active', nlRes.status === 200 && nlBody.state === 'active', JSON.stringify(nlBody));
+ok('해지 확인 응답은 이메일을 가림', /^su\*+@example\.com$/.test(nlBody.email || '') && !JSON.stringify(nlBody).includes('sub.tester@example.com'), nlBody.email);
+nlRes = await nlCall(apiNlUnsubscribe, 'GET', `/api/newsletter/unsubscribe?token=${encodeURIComponent(subToken)}`, { origin: null });
+const unsubHtml = await nlRes.text();
+ok('해지 확인 화면 → 200 HTML', nlRes.status === 200 && (nlRes.headers.get('content-type') || '').includes('text/html'), nlRes.headers.get('content-type') || '');
+ok('확인 화면에 POST 폼·토큰·noindex', unsubHtml.includes('method="post"') && unsubHtml.includes('/api/newsletter/unsubscribe') && unsubHtml.includes('name="token"') && /noindex/.test(nlRes.headers.get('x-robots-tag') || ''));
+ok('확인 화면에도 이메일 원문 없음', !unsubHtml.includes('sub.tester@example.com'));
+nlRes = await nlCall(apiNlUnsubscribe, 'GET', '/api/newsletter/unsubscribe', { origin: null });
+ok('토큰 없는 해지 화면 → 404 안내', nlRes.status === 404, String(nlRes.status));
+nlRes = await nlCall(apiNlUnsubscribe, 'GET', '/api/newsletter/unsubscribe?token=abcdefghijklmnopqrstuvwxyz', { origin: null });
+ok('잘못된 해지 토큰 → 404', nlRes.status === 404, String(nlRes.status));
+nlRes = await nlCall(apiNlUnsubscribe, 'POST', '/api/newsletter/unsubscribe', { body: { token: subToken }, origin: 'https://evil.example' });
+ok('다른 출처 해지 요청 → 403', nlRes.status === 403, String(nlRes.status));
+nlRes = await nlCall(apiNlUnsubscribe, 'POST', '/api/newsletter/unsubscribe', { body: { token: 'abcdefghijklmnopqrstuvwxyz' }, origin: 'null' });
+ok('Origin: null 이어도 잘못된 토큰은 404', nlRes.status === 404, String(nlRes.status));
+nlRes = await nlCall(apiNlUnsubscribe, 'POST', '/api/newsletter/unsubscribe', { text: `token=${encodeURIComponent(subToken)}`, contentType: 'application/x-www-form-urlencoded' });
+const unsubDoneHtml = await nlRes.text();
+ok('해지 실행(POST 폼) → 200 완료 화면', nlRes.status === 200 && unsubDoneHtml.includes('구독을 해지했습니다'), String(nlRes.status));
+const afterUnsub = JSON.parse(kv.map.get(subKey) || 'null');
+ok('KV 상태 → unsubscribed + 해지 시각', !!afterUnsub && afterUnsub.status === 'unsubscribed' && !!afterUnsub.unsubscribedAt);
+nlRes = await nlCall(apiNlUnsubscribe, 'GET', `/api/newsletter/unsubscribe?token=${encodeURIComponent(subToken)}&format=json`, { origin: null });
+nlBody = await nlRes.json();
+ok('해지 후 링크 상태 → unsubscribed', nlRes.status === 200 && nlBody.state === 'unsubscribed');
+nlRes = await nlCall(apiNlUnsubscribe, 'POST', '/api/newsletter/unsubscribe', { body: { token: subToken } });
+nlBody = await nlRes.json();
+ok('같은 링크로 다시 해지 → alreadyUnsubscribed', nlRes.status === 200 && nlBody.alreadyUnsubscribed === true, JSON.stringify(nlBody));
+
+/* 8-4. 재구독이면 새 토큰·예전 링크 무효 */
+nlRes = await nlCall(apiNlSubscribe, 'POST', '/api/newsletter/subscribe', { body: { email: 'sub.tester@example.com', agree: true } });
+nlBody = await nlRes.json();
+ok('해지한 주소 재구독 → 201 resubscribed', nlRes.status === 201 && nlBody.resubscribed === true, JSON.stringify(nlBody));
+const newSubToken = new URL(nlBody.unsubscribeUrl || 'https://x/?token=').searchParams.get('token') || '';
+ok('재구독 시 새 해지 토큰 발급', !!newSubToken && newSubToken !== subToken);
+nlRes = await nlCall(apiNlUnsubscribe, 'GET', `/api/newsletter/unsubscribe?token=${encodeURIComponent(subToken)}&format=json`, { origin: null });
+ok('예전 해지 링크는 재구독 뒤 404', nlRes.status === 404, String(nlRes.status));
+nlRes = await nlCall(apiNlUnsubscribe, 'POST', '/api/newsletter/unsubscribe', { body: { token: newSubToken }, origin: 'null' });
+nlBody = await nlRes.json();
+ok('브라우저 폼(Origin: null)으로 해지해도 200', nlRes.status === 200 && nlBody.unsubscribed === true, String(nlRes.status));
+
+/* 8-5. 관리자 구독자 목록·CSV·삭제 */
+nlRes = await nlCall(apiAdminNl, 'GET', '/api/admin/newsletter/subscribers', { origin: null, token: '' });
+ok('미로그인 구독자 목록 → 401', nlRes.status === 401, String(nlRes.status));
+nlBody = await nlRes.json();
+ok('401 응답에 구독자 없음', !('items' in nlBody) && !('count' in nlBody));
+nlRes = await nlCall(apiAdminNl, 'GET', '/api/admin/newsletter/subscribers', { origin: null, token: tokenA });
+ok('일반 회원 구독자 목록 → 403', nlRes.status === 403, String(nlRes.status));
+nlRes = await nlCall(apiAdminNl, 'GET', '/api/admin/newsletter/subscribers', { origin: null, token: adminToken });
+const nlList = await nlRes.json();
+ok('관리자 구독자 목록 → 200', nlRes.status === 200 && Array.isArray(nlList.items), String(nlRes.status));
+ok('목록에 이메일·상태', nlList.items.some((i) => i.email === 'sub.tester@example.com' && ['active', 'unsubscribed'].includes(i.status)) && nlList.items.some((i) => i.email === 'rl-nl-0@example.com' && i.status === 'active'));
+ok('목록 응답에 토큰·IP 해시 없음', !/tokenHash|ipHash/.test(JSON.stringify(nlList)));
+ok('전체/구독중/해지 수 일치', nlList.counts.total === nlList.items.length && nlList.counts.active + nlList.counts.unsubscribed === nlList.counts.total, JSON.stringify(nlList.counts));
+
+nlRes = await nlCall(apiAdminNl, 'GET', '/api/admin/newsletter/subscribers?format=csv', { origin: null });
+ok('미로그인 CSV → 401', nlRes.status === 401, String(nlRes.status));
+nlRes = await nlCall(apiAdminNl, 'GET', '/api/admin/newsletter/subscribers?format=csv', { origin: null, token: tokenA });
+ok('일반 회원 CSV → 403', nlRes.status === 403, String(nlRes.status));
+nlRes = await nlCall(apiAdminNl, 'GET', '/api/admin/newsletter/subscribers?format=csv', { origin: null, token: adminToken });
+const nlCsvBytes = new Uint8Array(await nlRes.clone().arrayBuffer());
+const nlCsv = await nlRes.text();
+ok('관리자 CSV → 200 text/csv', nlRes.status === 200 && (nlRes.headers.get('content-type') || '').includes('text/csv'), nlRes.headers.get('content-type') || '');
+ok('CSV 머리글·구독 이메일·첨부 파일명', nlCsv.includes('이메일') && nlCsv.includes('sub.tester@example.com') && /attachment; filename="event-pick-newsletter-/.test(nlRes.headers.get('content-disposition') || ''));
+ok('CSV는 엑셀용 BOM으로 시작', nlCsvBytes[0] === 0xEF && nlCsvBytes[1] === 0xBB && nlCsvBytes[2] === 0xBF, [...nlCsvBytes.slice(0, 3)].join(','));
+
+const nlTarget = nlList.items.find((i) => i.email === 'sub.tester@example.com');
+const nlTargetRecord = JSON.parse(kv.map.get(`nl:sub:${nlTarget.id}`) || 'null');
+nlRes = await nlCall(apiAdminNlDelete, 'DELETE', `/api/admin/newsletter/subscribers?id=${encodeURIComponent(nlTarget.id)}`, { origin: null });
+ok('미로그인 구독자 삭제 → 401', nlRes.status === 401, String(nlRes.status));
+nlRes = await nlCall(apiAdminNlDelete, 'DELETE', `/api/admin/newsletter/subscribers?id=${encodeURIComponent(nlTarget.id)}`, { origin: null, token: tokenA });
+ok('일반 회원 구독자 삭제 → 403', nlRes.status === 403, String(nlRes.status));
+nlRes = await nlCall(apiAdminNlDelete, 'DELETE', '/api/admin/newsletter/subscribers?id=nl_missing', { token: adminToken });
+ok('없는 구독자 삭제 → 404', nlRes.status === 404, String(nlRes.status));
+nlRes = await nlCall(apiAdminNlDelete, 'DELETE', `/api/admin/newsletter/subscribers?id=${encodeURIComponent(nlTarget.id)}`, { token: adminToken });
+ok('관리자 구독자 삭제 → 200', nlRes.status === 200, String(nlRes.status));
+ok('삭제 시 KV 레코드·해지 토큰·이메일 색인 제거', !kv.map.has(`nl:sub:${nlTarget.id}`) && !kv.map.has(`nl:token:${nlTargetRecord.tokenHash}`) && ![...kv.map.entries()].some(([k, v]) => k.startsWith('nl:email:') && v === nlTarget.id));
+nlRes = await nlCall(apiAdminNl, 'GET', '/api/admin/newsletter/subscribers', { origin: null, token: adminToken });
+nlBody = await nlRes.json();
+ok('삭제한 구독자는 목록에서 사라짐', !nlBody.items.some((i) => i.id === nlTarget.id));
+
+nlRes = await nlCall(apiAdminOverview, 'GET', '/api/admin/overview', { origin: null, token: adminToken });
+nlBody = await nlRes.json();
+ok('관리자 개요에 구독자 수', nlRes.status === 200 && !!nlBody.newsletter && nlBody.newsletter.active >= 8 && nlBody.newsletter.active + nlBody.newsletter.unsubscribed === nlBody.newsletter.total, JSON.stringify(nlBody.newsletter || {}));
+
+/* 8-6. 정적 산출물·공개 노출 */
+const nlIndex = fs.readFileSync(path.join(pub, 'index.html'), 'utf8');
+const nlDetail = fs.readFileSync(path.join(pub, 'e', `${data[0].id}.html`), 'utf8');
+ok('목록에 뉴스레터 구독 폼', nlIndex.includes('id="newsletter-form"') && nlIndex.includes('id="newsletter-email"'));
+ok('목록 구독 폼에 수신 동의·개인정보 링크', /id="newsletter-agree"[^>]*required/.test(nlIndex) && nlIndex.includes('이벤트 소식 이메일 수신에 동의합니다') && nlIndex.includes('href="/privacy"'));
+ok('구독 폼은 목록 아래·푸터 위', nlIndex.indexOf('id="newsletter-form"') > nlIndex.indexOf('id="list"') && nlIndex.indexOf('id="newsletter-form"') < nlIndex.indexOf('<footer'));
+ok('상세 페이지에도 같은 구독 폼', nlDetail.includes('id="newsletter-form"') && nlDetail.includes('data-source="detail"'));
+ok('상세 페이지 구독 폼은 광고·푸터 위', nlDetail.indexOf('id="newsletter-form"') < nlDetail.indexOf('data-ad="detail"') && nlDetail.indexOf('id="newsletter-form"') < nlDetail.indexOf('<footer'));
+ok('목록·상세에 구독 스크립트 로드', nlIndex.includes('/newsletter.js') && nlDetail.includes('/newsletter.js'));
+ok('구독 스크립트가 API로 전송', fs.readFileSync(path.join(pub, 'newsletter.js'), 'utf8').includes('/api/newsletter/subscribe'));
+ok('관리자 화면에 뉴스레터 탭·표·CSV', adminHtmlOut.includes('data-panel="newsletter"') && adminHtmlOut.includes('id="admin-nl-table"') && adminHtmlOut.includes('/api/admin/newsletter/subscribers?format=csv'));
+ok('관리자 스크립트가 목록·삭제 API 사용', fs.readFileSync(path.join(pub, 'admin.js'), 'utf8').includes('/api/admin/newsletter/subscribers'));
+ok('공개 HTML·JS에 구독자 이메일 없음', !/sub\.tester@example\.com|rl-nl-\d+@example\.com/.test(nlIndex + nlDetail + fs.readFileSync(path.join(pub, 'admin.js'), 'utf8') + fs.readFileSync(path.join(pub, 'newsletter.js'), 'utf8')));
+ok('개인정보처리방침에 뉴스레터 구독 항목', privacyHtml.includes('뉴스레터 구독') && privacyHtml.includes('수신 동의'));
 
 console.log(`\n결과: ${pass}개 통과, ${fails.length}개 실패`);
 if (fails.length) {

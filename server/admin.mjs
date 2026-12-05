@@ -11,6 +11,7 @@ import {
 } from './auth.mjs';
 import { getForUser, imageForUser, listForUser, MAX_IMAGE_BYTES } from './submissions.mjs';
 import { providerStatus } from './oauth.mjs';
+import { newsletterStats } from './newsletter.mjs';
 
 export const SETTINGS_KEY = 'settings:site';
 export const ADSENSE_CLIENT = 'ca-pub-9904013117542370';
@@ -143,9 +144,10 @@ function statusCounts(rows) {
 
 export const adminOverview = guard(async (ctx) => {
   const { store, user, env } = await requireAdmin(ctx);
-  const [{ rows: members, truncated: membersTruncated }, settings] = await Promise.all([
+  const [{ rows: members, truncated: membersTruncated }, settings, newsletter] = await Promise.all([
     collectUsers(store, env),
     readSettings(store),
+    newsletterStats(store),
   ]);
   const submissions = await collectSubmissions(store, members, null);
   const contacts = (await store.get('contacts:index')) || [];
@@ -162,9 +164,11 @@ export const adminOverview = guard(async (ctx) => {
       submissions: submissions.rows.length,
       images: submissions.images,
       contacts: Array.isArray(contacts) ? contacts.length : 0,
+      subscribers: newsletter.active,
       dailyNewMembers: members.filter((m) => String(m.createdAt).slice(0, 10) === new Date().toISOString().slice(0, 10)).length,
     },
     statusCounts: statusCounts(submissions.rows),
+    newsletter,
     providers,
     ads: { client: ADSENSE_CLIENT, enabled: settings.adsEnabled, slots: settings.adSlots },
     membership: { mode: settings.membershipMode, updatedAt: settings.updatedAt },

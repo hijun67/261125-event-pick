@@ -659,6 +659,55 @@ h1, h2, h3 { letter-spacing: -.025em; }
   .pw-panel .btn { width: 100%; justify-content: center; }
 }
 
+/* ---------- 📬 뉴스레터 구독 ---------- */
+.newsletter {
+  position: relative; z-index: 1;
+  max-width: 880px; margin: 28px auto 8px;
+  background: var(--surface); border: 1px solid var(--line);
+  border-radius: 20px; padding: 18px clamp(14px, 2.4vw, 24px);
+  box-shadow: var(--shadow-sm);
+}
+.newsletter-head { display: flex; align-items: flex-start; gap: 12px; }
+.newsletter-mark {
+  flex: 0 0 auto; display: inline-grid; place-items: center; width: 44px; height: 44px;
+  border-radius: 14px; font-size: 22px;
+  background: color-mix(in srgb, var(--accent) 12%, var(--surface-2));
+  border: 1px solid color-mix(in srgb, var(--accent) 26%, var(--line));
+}
+.newsletter-head h2 { margin: 2px 0 5px; font-size: clamp(16px, 2.1vw, 19px); font-weight: 840; letter-spacing: -.03em; line-height: 1.35; }
+.newsletter-head p { margin: 0; font-size: 12.5px; color: var(--ink-soft); line-height: 1.55; }
+.newsletter-form { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 10px; align-items: end; margin-top: 14px; }
+.nl-email-field { display: grid; gap: 5px; font-size: 12px; font-weight: 750; color: var(--ink-soft); }
+.nl-email-field input {
+  width: 100%; font: inherit; font-size: 13.5px; font-weight: 500; color: var(--ink);
+  background: var(--surface-2); border: 1px solid var(--line-strong); border-radius: 11px; padding: 9px 11px;
+}
+.nl-email-field input:focus { outline: 2px solid color-mix(in srgb, var(--accent-2) 55%, transparent); outline-offset: 1px; border-color: var(--accent-2); }
+.nl-submit { flex: 0 0 auto; padding: 9px 16px; align-self: end; }
+.nl-consent { grid-column: 1 / -1; display: flex; align-items: flex-start; gap: 7px; font-size: 11.5px; color: var(--ink-soft); line-height: 1.5; cursor: pointer; }
+.nl-consent input { flex: 0 0 auto; margin: 2px 0 0; width: 15px; height: 15px; accent-color: var(--accent); }
+.nl-consent a { color: var(--accent-2); }
+.nl-msg { grid-column: 1 / -1; margin: 0; font-size: 12px; font-weight: 650; color: var(--hot); }
+.nl-msg:empty { display: none; }
+.nl-msg.is-ok { color: var(--live); }
+.nl-msg.is-note { color: var(--ink-soft); }
+.nl-static-detail .newsletter, .detail-page .newsletter { max-width: none; }
+
+/* ---------- 관리자: 뉴스레터 구독자 ---------- */
+.admin-nl-stats { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 12px; }
+.admin-nl-stat { display: flex; align-items: baseline; gap: 6px; padding: 7px 12px; border-radius: 11px; background: var(--surface-2); border: 1px solid var(--line); font-size: 12px; color: var(--ink-soft); }
+.admin-nl-stat b { font-size: 15px; font-weight: 850; color: var(--ink); }
+.admin-nl-tools { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+.admin-nl-tools .admin-input { flex: 1 1 200px; }
+.admin-nl-del { color: var(--hot); border-color: color-mix(in srgb, var(--hot) 35%, var(--line-strong)); }
+.admin-nl-del:hover { background: color-mix(in srgb, var(--hot) 8%, var(--surface)); }
+
+@media (max-width: 560px) {
+  .newsletter { margin: 20px 6px 6px; padding: 15px 13px; }
+  .newsletter-form { grid-template-columns: 1fr; }
+  .nl-submit { width: 100%; justify-content: center; }
+}
+
 /* ---------- 관리자 아이콘 (푸터 구석) ---------- */
 .admin-link {
   position: absolute; right: 14px; bottom: 12px;
@@ -734,7 +783,7 @@ h1, h2, h3 { letter-spacing: -.025em; }
 .admin-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin: 6px 0 2px; }
 .admin-head h2 { margin: 0; font-size: 22px; }
 .admin-head p { margin: 2px 0 0; font-size: 12.5px; }
-.admin-stats { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; margin: 14px 0 18px; }
+.admin-stats { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; margin: 14px 0 18px; }
 .admin-tabs { display: flex; gap: 6px; flex-wrap: wrap; margin: 6px 0 14px; }
 .admin-tab {
   border: 1px solid var(--line); background: var(--surface-2); color: var(--muted);

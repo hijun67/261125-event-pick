@@ -53,7 +53,7 @@ async function api(path, options = {}) {
 }
 
 /* ---------- 화면 상태 ---------- */
-const state = { user: null, overview: null, members: [], subs: [], settings: null, contacts: [], search: '', owner: '' };
+const state = { user: null, overview: null, members: [], subs: [], settings: null, contacts: [], newsletter: { counts: {}, items: [] }, search: '', owner: '', nlSearch: '' };
 const gate = $('#admin-gate');
 const forbidden = $('#admin-forbidden');
 const app = $('#admin-app');
@@ -149,18 +149,20 @@ $$('.admin-tab').forEach((tab) => {
 async function refreshAll(notify = false) {
   $('#admin-sub').textContent = `${state.user.name || state.user.loginId}(${state.user.loginId}) · 불러오는 중…`;
   try {
-    const [overview, members, subs, settings, contacts] = await Promise.all([
+    const [overview, members, subs, settings, contacts, newsletter] = await Promise.all([
       api('/api/admin/overview'),
       api('/api/admin/members'),
       api('/api/admin/submissions'),
       api('/api/admin/settings'),
       api('/api/admin/contacts'),
+      api('/api/admin/newsletter/subscribers').catch(() => null),
     ]);
     state.overview = overview;
     state.members = members.members || [];
     state.subs = subs.items || [];
     state.settings = settings.settings || {};
     state.contacts = contacts.items || [];
+    state.newsletter = newsletter && newsletter.items ? newsletter : { counts: {}, items: [] };
     renderAll();
     if (notify) toast('최신 상태로 새로고침했습니다.');
   } catch (err) {
@@ -181,6 +183,7 @@ function renderAll() {
     { label: '응모 기록', value: s.submissions || 0, cls: 'st-wait' },
     { label: '증빙 이미지', value: s.images || 0, cls: '' },
     { label: '문의', value: s.contacts || 0, cls: '' },
+    { label: '📬 구독자', value: (o.newsletter && o.newsletter.active) || s.subscribers || 0, cls: 'st-done' },
   ].map((c) => `<div class="box-stat ${c.cls}"><b>${Number(c.value).toLocaleString('ko-KR')}</b><span>${escapeHtml(c.label)}</span></div>`).join('');
 
   const providers = o.providers || {};
@@ -201,6 +204,7 @@ function renderAll() {
   renderOwnerOptions();
   renderSubs();
   fillSettings(state.settings);
+  renderNewsletter();
   renderContacts();
 }
 
@@ -378,6 +382,72 @@ $('#admin-settings-form').addEventListener('submit', async (e) => {
     msg.textContent = err.message;
   } finally {
     button.disabled = false;
+  }
+});
+
+/* ---------- 📬 뉴스레터 구독자 ---------- */
+function renderNewsletter() {
+  const nl = state.newsletter || { counts: {}, items: [] };
+  const counts = nl.counts || {};
+  const items = nl.items || [];
+  const q = state.nlSearch.toLowerCase();
+  const rows = items.filter((r) => !q || String(r.email || '').toLowerCase().includes(q));
+  $('#admin-nl-count').textContent = `${Number(counts.total || items.length)}명 · 활성 ${Number(counts.active || 0)}명`;
+  $('#admin-nl-stats').innerHTML = [
+    { label: '전체', value: counts.total || 0 },
+    { label: '구독중', value: counts.active || 0 },
+    { label: '해지', value: counts.unsubscribed || 0 },
+  ].map((c) => `<span class="admin-nl-stat"><b>${Number(c.value).toLocaleString('ko-KR')}</b>${escapeHtml(c.label)}</span>`).join('')
+    + (items.length ? `<span class="admin-nl-stat">최근 구독 <b>${escapeHtml(fmtApplied((items[0] || {}).subscribedAt) || '—')}</b></span>` : '');
+  if (!rows.length) {
+    $('#admin-nl-table').innerHTML = `<tbody><tr><td class="admin-empty">${q ? '검색에 맞는 구독자가 없습니다.' : '아직 구독자가 없습니다. 목록·상세 페이지의 구독 폼으로 받은 이메일이 여기에 쌓입니다.'}</td></tr></tbody>`;
+    return;
+  }
+  $('#admin-nl-table').innerHTML = `<thead><tr><th>이메일</th><th>구독일시</th><th>상태</th><th>해지일시</th><th>관리</th></tr></thead><tbody>${rows.map((r) => `
+    <tr>
+      <td>${escapeHtml(r.email)}</td>
+      <td class="nowrap">${escapeHtml(fmtApplied(r.subscribedAt) || '—')}</td>
+      <td class="nowrap">${r.status === 'unsubscribed'
+        ? '<span class="status-pill st-lose">해지</span>'
+        : '<span class="status-pill st-done">구독중</span>'}</td>
+      <td class="nowrap">${r.unsubscribedAt ? escapeHtml(fmtApplied(r.unsubscribedAt)) : '<span class="muted">—</span>'}</td>
+      <td class="nowrap"><button type="button" class="btn btn-ghost btn-sm admin-nl-del" data-nl-id="${escapeHtml(r.id)}" data-email="${escapeHtml(r.email)}">삭제</button></td>
+    </tr>`).join('')}</tbody>`;
+}
+
+$('#admin-nl-search').addEventListener('input', (e) => {
+  state.nlSearch = e.target.value;
+  renderNewsletter();
+});
+
+$('#admin-nl-refresh').addEventListener('click', async () => {
+  try {
+    const body = await api('/api/admin/newsletter/subscribers');
+    state.newsletter = body;
+    renderNewsletter();
+    toast('뉴스레터 구독자 목록을 다시 읽었습니다.');
+  } catch (err) {
+    toast(err.message);
+  }
+});
+
+document.addEventListener('click', async (e) => {
+  const btn = e.target.closest('.admin-nl-del');
+  if (!btn) return;
+  const id = btn.dataset.nlId;
+  const email = btn.dataset.email || '이 구독자';
+  if (!confirm(`${email} 구독자를 목록에서 삭제할까요?\n삭제하면 되돌릴 수 없습니다.`)) return;
+  btn.disabled = true;
+  try {
+    await api(`/api/admin/newsletter/subscribers?id=${encodeURIComponent(id)}`, { method: 'DELETE' });
+    const items = (state.newsletter.items || []).filter((r) => r.id !== id);
+    const unsubscribed = items.filter((r) => r.status === 'unsubscribed').length;
+    state.newsletter = { ...state.newsletter, items, count: items.length, counts: { total: items.length, active: items.length - unsubscribed, unsubscribed } };
+    renderNewsletter();
+    toast(`${email} 구독자를 삭제했습니다.`);
+  } catch (err) {
+    btn.disabled = false;
+    toast(err.message);
   }
 });
 
