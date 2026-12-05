@@ -9,9 +9,13 @@
 
 ## 화면 캡처
 
-| 데스크톱 1440px | 모바일 390px | 상세 모달(모바일) |
+| 데스크톱 1440px | 모바일 390px | 관리자(데스크톱) |
 |---|---|---|
-| ![데스크톱](docs/screenshots/desktop-1440.png) | ![모바일](docs/screenshots/mobile-390.png) | ![상세](docs/screenshots/mobile-detail.png) |
+| ![데스크톱](docs/screenshots/desktop-1440.png) | ![모바일](docs/screenshots/mobile-390.png) | ![관리자](docs/screenshots/admin-desktop.png) |
+
+| 내 응모함(로그인) | 관리자(모바일) |
+|---|---|
+| ![내 응모함](docs/screenshots/mybox-desktop.png) | ![관리자 모바일](docs/screenshots/admin-mobile.png) |
 
 ## v2.4에서 바뀐 것 — 소셜 로그인·회원제·광고·관리자
 
@@ -34,6 +38,13 @@
 | `ADMIN_LOGIN_IDS` | (선택) 관리자로 지정할 아이디 목록(쉼표, `hijun67`은 기본 포함) |
 
 각 콘솔의 콜백 주소: `https://event-pick.pages.dev/api/auth/callback/{google,naver,kakao}`. 네이버·카카오는 redirect_uri를 등록 값과 글자까지 비교하므로 위 주소를 그대로 등록해야 합니다.
+
+### 2026-12-05 라이브 연동 상태
+
+- **카카오**: 연결됨(앱 ID `1663416`, REST API 키·클라이언트 시크릿, 리다이렉트 URI `https://event-pick.pages.dev/api/auth/callback/kakao` 등록). 실제 카카오 계정으로 로그인해 회원 자동 생성·내 응모함 열림까지 확인.
+- **네이버**: 코드·화면 준비 완료, 키 등록 대기. 남은 일 — 네이버 개발자센터 애플리케이션(‘Agent Collab Studio’ 또는 ‘뉴스픽 스튜디오’)에 위 콜백 주소 추가, `NAVER_CLIENT_ID`/`NAVER_CLIENT_SECRET` 을 Cloudflare Pages 시크릿으로 넣기.
+- **구글**: 코드·화면 준비 완료, 키 등록 대기. 남은 일 — Google Cloud Console OAuth 클라이언트(`moneycube-cones` 또는 `agent-collab-studio`)에 위 콜백 주소 추가, `GOOGLE_CLIENT_ID`/`GOOGLE_CLIENT_SECRET` 을 Cloudflare Pages 시크릿으로 넣기.
+- 광고: 게시자 ID `pub-9904013117542370` 의 AdSense 계정이 아직 이 사이트를 승인하지 않아 광고가 채워지지 않는다. 승인 뒤 `/admin` → 광고·회원제 설정에서 슬롯 ID를 넣으면 재배포 없이 게재된다.
 
 ## v2.3에서 바뀐 것 — 공식 소스 대폭 확장
 
