@@ -14,7 +14,7 @@ import {
   parseBusanEvent, parseGgContest, parseIncheonEvent, PARSERS,
 } from './collect.mjs';
 import {
-  register as apiRegister, login as apiLogin, logout as apiLogout, me as apiMe,
+  register as apiRegister, login as apiLogin, logout as apiLogout, me as apiMe, changePassword as apiChangePassword,
   listSubmissions as apiList, createSubmission as apiCreate, readSubmission as apiRead,
   patchSubmission as apiPatch, removeSubmission as apiRemove, submissionImage as apiImage,
 } from '../server/api.mjs';
@@ -543,6 +543,7 @@ const scanTargets = [
   'server/http.mjs', 'server/auth.mjs', 'server/submissions.mjs', 'server/api.mjs', 'server/oauth.mjs', 'server/admin.mjs',
   'functions/_middleware.js', 'functions/api/auth/register.js', 'functions/api/auth/login.js',
   'functions/api/auth/logout.js', 'functions/api/auth/me.js', 'functions/api/auth/providers.js',
+  'functions/api/auth/change-password.js',
   'functions/api/auth/google.js', 'functions/api/auth/naver.js', 'functions/api/auth/kakao.js',
   'functions/api/auth/callback/google.js', 'functions/api/auth/callback/naver.js', 'functions/api/auth/callback/kakao.js',
   'functions/api/submissions/index.js',
@@ -864,6 +865,131 @@ ok('모바일(760px)에서 헤더 보기 전환 대신 결과 줄로 이동', ((
 ok('모바일에서 내 응모함 글자는 아이콘으로 축약', /@media \(max-width: 760px\)[\s\S]*\.auth-mybox-text \{ display: none; \}/.test(fs.readFileSync(path.join(pub, 'style.css'), 'utf8')));
 ok('내 응모함 로그인 화면이 ?mode=register 를 읽음', fs.readFileSync(path.join(pub, 'mybox.js'), 'utf8').includes("get('mode')"));
 ok('목록에서 옛 계정칩 스크립트 제거(중복 요청 없음)', !fs.readFileSync(path.join(pub, 'app.js'), 'utf8').includes('loadAccountChip'));
+
+/* 7. 비밀번호 변경 */
+console.log('\n[7] 비밀번호 변경 API·화면');
+
+const PW_BODY = (currentPassword, newPassword, confirmPassword) => ({ currentPassword, newPassword, confirmPassword });
+
+/* 7-1. 미인증·소셜 전용 계정 */
+res = await context(apiChangePassword, 'POST', '/api/auth/change-password', {
+  body: PW_BODY('Passw0rd!2345', 'NewPassw0rd!234', 'NewPassw0rd!234'), origin: null,
+});
+ok('미로그인 비밀번호 변경 → 401', res.status === 401, String(res.status));
+res = await context(apiChangePassword, 'POST', '/api/auth/change-password', {
+  body: PW_BODY('Passw0rd!2345', 'NewPassw0rd!234', 'NewPassw0rd!234'), token: 'forged-token', origin: null,
+});
+ok('위조 세션으로 비밀번호 변경 → 401', res.status === 401, String(res.status));
+res = await context(apiChangePassword, 'POST', '/api/auth/change-password', {
+  token: googleToken, body: PW_BODY('anything1', 'NewPassw0rd!234', 'NewPassw0rd!234'),
+});
+payload2 = await res.json();
+ok('소셜 전용 회원 비밀번호 변경 → 400 social_account', res.status === 400 && payload2.error === 'social_account', `${res.status} ${JSON.stringify(payload2.error || '')}`);
+ok('소셜 회원 레코드는 그대로(해시 없음)', !JSON.parse(kv.map.get(`user:${googleProfile.id}`)).hash);
+
+/* 7-2. 아이디·비밀번호 회원 */
+res = await context(apiRegister, 'POST', '/api/auth/register', { body: { loginId: 'pwuser1', password: 'Passw0rd!2345', name: '비번테스터' } });
+const pwToken = tokenOf(res);
+const pwUserId = kv.map.get('login:pwuser1');
+const pwUserBefore = JSON.parse(kv.map.get(`user:${pwUserId}`) || 'null');
+ok('비밀번호 변경 테스트 계정 생성', !!pwToken && !!pwUserBefore && pwUserBefore.loginId === 'pwuser1');
+
+res = await context(apiChangePassword, 'POST', '/api/auth/change-password', {
+  token: pwToken, body: PW_BODY('wrong-current-1', 'NewPassw0rd!234', 'NewPassw0rd!234'),
+});
+payload2 = await res.json();
+ok('현재 비밀번호 오입력 → 400 invalid_current_password', res.status === 400 && payload2.error === 'invalid_current_password', `${res.status} ${payload2.error || ''}`);
+ok('오입력 시 KV 비밀번호 그대로', JSON.parse(kv.map.get(`user:${pwUserId}`)).hash === pwUserBefore.hash);
+ok('오입력 횟수가 KV에 기록(무차별 대입 방지)', Number(kv.map.get(`rl:pwchange:${pwUserId}`) || 0) >= 1);
+
+res = await context(apiChangePassword, 'POST', '/api/auth/change-password', { token: pwToken, body: PW_BODY('Passw0rd!2345', 'short', 'short') });
+ok('새 비밀번호 10자 미만 → 400', res.status === 400, String(res.status));
+res = await context(apiChangePassword, 'POST', '/api/auth/change-password', { token: pwToken, body: PW_BODY('Passw0rd!2345', 'onlyletterslong', 'onlyletterslong') });
+ok('새 비밀번호에 숫자 없음 → 400', res.status === 400, String(res.status));
+res = await context(apiChangePassword, 'POST', '/api/auth/change-password', { token: pwToken, body: PW_BODY('Passw0rd!2345', '1234567890a', '1234567890b') });
+ok('새 비밀번호 확인 불일치 → 400', res.status === 400, String(res.status));
+res = await context(apiChangePassword, 'POST', '/api/auth/change-password', { token: pwToken, body: PW_BODY('Passw0rd!2345', 'Passw0rd!2345', 'Passw0rd!2345') });
+ok('현재와 같은 비밀번호로 변경 → 400', res.status === 400, String(res.status));
+res = await context(apiChangePassword, 'POST', '/api/auth/change-password', { token: pwToken, body: { newPassword: 'NewPassw0rd!234' } });
+ok('현재 비밀번호 없이 요청 → 400', res.status === 400, String(res.status));
+res = await context(apiChangePassword, 'POST', '/api/auth/change-password', { token: pwToken, body: PW_BODY('Passw0rd!2345', 'NewPassw0rd!234', 'NewPassw0rd!234'), origin: 'https://evil.example' });
+ok('다른 사이트에서 온 비밀번호 변경 → 403', res.status === 403, String(res.status));
+res = await context(apiChangePassword, 'POST', '/api/auth/change-password', { token: pwToken, raw: 'not-json', body: {} });
+ok('깨진 JSON 비밀번호 변경 → 400', res.status === 400, String(res.status));
+
+res = await context(apiChangePassword, 'POST', '/api/auth/change-password', {
+  token: pwToken, body: PW_BODY('Passw0rd!2345', 'NewPassw0rd!234', 'NewPassw0rd!234'),
+});
+const pwChangedText = await res.clone().text();
+payload2 = JSON.parse(pwChangedText);
+ok('정상 변경 → 200', res.status === 200 && payload2.ok === true, String(res.status));
+ok('변경 응답에 해시·솔트·비밀번호 원문 없음', !/hash|salt|Passw0rd|NewPassw0rd/i.test(pwChangedText));
+ok('변경 응답은 로그인 사용자 정보', payload2.user && payload2.user.loginId === 'pwuser1' && payload2.user.role === 'member');
+ok('변경 시각을 응답에 표시', typeof payload2.changedAt === 'string' && payload2.changedAt.length >= 20);
+
+const pwUserAfter = JSON.parse(kv.map.get(`user:${pwUserId}`) || 'null');
+ok('KV 비밀번호 해시·솔트가 새로 바뀜', pwUserAfter.hash !== pwUserBefore.hash && pwUserAfter.salt !== pwUserBefore.salt);
+ok('변경 후에도 솔트+PBKDF2+pepper 해시 방식 유지', pwUserAfter.hash.length === 64 && pwUserAfter.iterations === 25000 && pwUserAfter.pepper === 'hmac-sha256');
+ok('KV에 새 비밀번호 원문 없음', !JSON.stringify(pwUserAfter).includes('NewPassw0rd'));
+ok('KV 해시가 새 비밀번호와 일치', await verifyPasswordWith(pwUserAfter, 'NewPassw0rd!234', env.AUTH_SECRET));
+ok('KV 해시는 구 비밀번호와 불일치', !(await verifyPasswordWith(pwUserAfter, 'Passw0rd!2345', env.AUTH_SECRET)));
+ok('변경 뒤 오입력 횟수 초기화', !kv.map.has(`rl:pwchange:${pwUserId}`));
+
+res = await context(apiLogin, 'POST', '/api/auth/login', { body: { loginId: 'pwuser1', password: 'Passw0rd!2345' } });
+ok('변경 후 구 비밀번호 로그인 → 401', res.status === 401, String(res.status));
+res = await context(apiLogin, 'POST', '/api/auth/login', { body: { loginId: 'pwuser1', password: 'NewPassw0rd!234' } });
+const pwNewToken = tokenOf(res);
+ok('변경 후 새 비밀번호 로그인 → 200', res.status === 200 && !!pwNewToken, String(res.status));
+res = await context(apiMe, 'GET', '/api/auth/me', { token: pwNewToken, origin: null });
+ok('새 세션으로 /api/auth/me 200', res.status === 200 && (await res.json()).user.loginId === 'pwuser1');
+res = await context(apiMe, 'GET', '/api/auth/me', { token: pwToken, origin: null });
+ok('변경 전에 쓰던 이 브라우저 세션은 유지', res.status === 200, String(res.status));
+
+/* 7-3. 주인 계정(hijun67)도 같은 규칙으로 변경 — 모킹 KV 안에서만 */
+res = await context(apiChangePassword, 'POST', '/api/auth/change-password', {
+  token: adminToken, body: PW_BODY('Passw0rd!2345', 'OwnerNew!2345', 'OwnerNew!2345'), origin: null,
+});
+ok('hijun67 계정 비밀번호 변경 → 200', res.status === 200, String(res.status));
+res = await context(apiLogin, 'POST', '/api/auth/login', { body: { loginId: 'hijun67', password: 'Passw0rd!2345' } });
+ok('hijun67 구 비밀번호 로그인 → 401', res.status === 401, String(res.status));
+res = await context(apiLogin, 'POST', '/api/auth/login', { body: { loginId: 'hijun67', password: 'OwnerNew!2345' } });
+const ownerToken = tokenOf(res);
+ok('hijun67 새 비밀번호 로그인 → 200', res.status === 200 && !!ownerToken, String(res.status));
+res = await context(apiAdminOverview, 'GET', '/api/admin/overview', { token: ownerToken, origin: null });
+payload2 = await res.json();
+ok('변경한 비밀번호로 /admin 인증까지 통과(관리자 유지)', res.status === 200 && payload2.admin && payload2.admin.loginId === 'hijun67' && payload2.admin.role === 'admin', String(res.status));
+
+/* 7-4. 현재 비밀번호 반복 오입력 제한 */
+res = await context(apiRegister, 'POST', '/api/auth/register', { body: { loginId: 'pwrate1', password: 'Passw0rd!2345', name: '제한테스터' } });
+const pwRateToken = tokenOf(res);
+let lastPwStatus = 0;
+for (let i = 0; i < 8; i += 1) {
+  res = await context(apiChangePassword, 'POST', '/api/auth/change-password', {
+    token: pwRateToken, body: PW_BODY(`nope-${i}-nope`, 'NewPassw0rd!234', 'NewPassw0rd!234'),
+  });
+  lastPwStatus = res.status;
+}
+ok('현재 비밀번호 8회 오입력 → 400', lastPwStatus === 400, String(lastPwStatus));
+res = await context(apiChangePassword, 'POST', '/api/auth/change-password', {
+  token: pwRateToken, body: PW_BODY('Passw0rd!2345', 'NewPassw0rd!234', 'NewPassw0rd!234'),
+});
+payload2 = await res.json();
+ok('9번째는 맞는 현재 비밀번호도 429', res.status === 429 && payload2.error === 'too_many_attempts', String(res.status));
+
+/* 7-5. /mybox 비밀번호 변경 화면 산출물 */
+const myboxPw = fs.readFileSync(path.join(pub, 'mybox.html'), 'utf8');
+const myboxPwJs = fs.readFileSync(path.join(pub, 'mybox.js'), 'utf8');
+ok('내 응모함에 비밀번호 변경 폼', myboxPw.includes('id="pw-form"') && myboxPw.includes('id="pw-current"') && myboxPw.includes('id="pw-new"') && myboxPw.includes('id="pw-confirm"'));
+ok('비밀번호 변경은 접이식(details) 섹션', /<details[^>]*id="pw-panel"/.test(myboxPw) && myboxPw.includes('비밀번호 변경'));
+ok('현재·새·확인 입력은 비밀번호 타입', /id="pw-current"[^>]*type="password"/.test(myboxPw) && /id="pw-new"[^>]*type="password"/.test(myboxPw) && /id="pw-confirm"[^>]*type="password"/.test(myboxPw));
+ok('상단 계정 정보(아이디·로그인 방식) 표시', myboxPw.includes('id="account-login"') && myboxPw.includes('id="account-provider"'));
+ok('소셜 계정 안내 문구 자리', myboxPw.includes('id="pw-social-note"') && myboxPw.includes('id="pw-social-provider"'));
+ok('화면이 /api/auth/change-password 로 저장 요청', myboxPwJs.includes('/api/auth/change-password') && myboxPwJs.includes('confirmPassword'));
+ok('소셜 계정은 비밀번호 폼을 숨김(클라이언트)', myboxPwJs.includes('pw-social-note') && /#pw-panel'\)\.hidden = !isLocal/.test(myboxPwJs));
+ok('비밀번호 변경 뒤 안내 문구', myboxPwJs.includes('다음 로그인부터 새 비밀번호'));
+ok('내 응모함 상단 헤더 [로그인][회원가입] 그대로', inTopbar(myboxPw).includes('data-auth-guest') && inTopbar(myboxPw).includes('>로그인<') && inTopbar(myboxPw).includes('>회원가입<'));
+ok('내 응모함 푸터 관리자 아이콘 그대로', myboxPw.includes('class="admin-link"') && myboxPw.includes('href="/admin"'));
+ok('비밀번호 변경 CSS(계정 패널·접이식 폼)', fs.readFileSync(path.join(pub, 'style.css'), 'utf8').includes('.account-panel') && fs.readFileSync(path.join(pub, 'style.css'), 'utf8').includes('.pw-panel'));
 
 console.log(`\n결과: ${pass}개 통과, ${fails.length}개 실패`);
 if (fails.length) {

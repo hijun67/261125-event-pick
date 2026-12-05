@@ -7,8 +7,8 @@ import {
 } from './http.mjs';
 import {
   SESSION_COOKIE, checkLoginRate, clearLoginFailures, createSession, createUser, destroySession,
-  findUserByLogin, normalizeLogin, noteLoginFailure, publicUser, secretOf, sessionMaxAge, sessionUser,
-  storeOf, validateRegistration, verifyPassword,
+  findUserByLogin, isPasswordAccount, normalizeLogin, noteLoginFailure, publicUser, secretOf, sessionMaxAge, sessionUser,
+  setUserPassword, storeOf, validateNewPassword, validateRegistration, verifyPassword,
 } from './auth.mjs';
 import {
   createForUser, deleteForUser, getForUser, imageForUser, listForUser, updateForUser,
@@ -89,6 +89,49 @@ export const logout = guard(async (ctx) => {
 export const me = guard(async (ctx) => {
   const { user } = await requireUser(ctx);
   return json({ ok: true, user: publicUser(user, ctx.env) });
+});
+
+/* ---------- /api/auth/change-password ---------- */
+
+// 현재 비밀번호를 틀리는 시도도 로그인처럼 제한합니다(세션을 훔친 쪽이 현재 비밀번호를 계속 대입하는 것을 막습니다).
+const PW_CHANGE_MAX_FAILS = 8;
+const PW_CHANGE_WINDOW = 60 * 10;
+
+export const changePassword = guard(async (ctx) => {
+  assertSameOrigin(ctx.request);
+  const { store, secret, user } = await requireUser(ctx);
+  const body = await readJson(ctx.request, 16 * 1024);
+  if (!isPasswordAccount(user)) {
+    throw new ApiError(400, 'social_account', '소셜 로그인으로 가입한 계정에는 비밀번호가 없습니다. 사용 중인 소셜 계정으로 로그인해 주세요.');
+  }
+
+  const currentPassword = String(body.currentPassword == null ? '' : body.currentPassword);
+  const newPassword = String(body.newPassword == null ? '' : body.newPassword);
+  const confirmPassword = body.confirmPassword == null ? '' : String(body.confirmPassword);
+  if (!currentPassword) throw new ApiError(400, 'missing_current_password', '현재 비밀번호를 입력해 주세요.');
+  if (!newPassword) throw new ApiError(400, 'missing_new_password', '새 비밀번호를 입력해 주세요.');
+  if (confirmPassword && confirmPassword !== newPassword) {
+    throw new ApiError(400, 'confirm_mismatch', '새 비밀번호와 새 비밀번호 확인이 서로 다릅니다.');
+  }
+  const weak = validateNewPassword(newPassword);
+  if (weak) throw new ApiError(400, 'weak_password', weak);
+
+  const rateKey = `rl:pwchange:${user.id}`;
+  const fails = Number((await store.getText(rateKey)) || 0);
+  if (fails >= PW_CHANGE_MAX_FAILS) {
+    throw new ApiError(429, 'too_many_attempts', '현재 비밀번호를 여러 번 틀렸습니다. 10분 뒤 다시 시도해 주세요.');
+  }
+  if (!(await verifyPassword(user, currentPassword, secret))) {
+    await store.putText(rateKey, String(fails + 1), { expirationTtl: PW_CHANGE_WINDOW });
+    throw new ApiError(400, 'invalid_current_password', '현재 비밀번호가 맞지 않습니다.');
+  }
+  if (currentPassword === newPassword) {
+    throw new ApiError(400, 'same_password', '지금 쓰는 비밀번호와 다른 새 비밀번호를 입력해 주세요.');
+  }
+
+  await store.del(rateKey);
+  const updated = await setUserPassword(store, user, newPassword, secret);
+  return json({ ok: true, user: publicUser(updated, ctx.env), changedAt: updated.passwordChangedAt });
 });
 
 /* ---------- /api/submissions ---------- */

@@ -193,6 +193,11 @@ export async function findUserByLogin(store, loginId) {
   return store.get(`user:${id}`);
 }
 
+/** 비밀번호 해시 — 가입과 변경이 같은 방식(계정별 솔트 + AUTH_SECRET pepper + PBKDF2-SHA256)을 쓰도록 한곳에 둡니다. */
+async function passwordHash(password, salt, secret) {
+  return pbkdf2Hex(await hmacHex(secret, `pw:${password}`), salt);
+}
+
 export async function createUser(store, { loginId, password, name, email }, secret) {
   const login = normalizeLogin(loginId);
   if (await store.getText(`login:${login}`)) {
@@ -209,7 +214,7 @@ export async function createUser(store, { loginId, password, name, email }, secr
     name: String(name || login).trim() || login,
     email: email ? email.toLowerCase() : '',
     salt,
-    hash: await pbkdf2Hex(await hmacHex(secret, `pw:${password}`), salt),
+    hash: await passwordHash(password, salt, secret),
     iterations: PBKDF2_ITERATIONS,
     pepper: 'hmac-sha256',
     createdAt: new Date().toISOString(),
@@ -312,6 +317,44 @@ export async function verifyPassword(user, password, secret) {
   const material = user.pepper === 'hmac-sha256' ? await hmacHex(secret, `pw:${password}`) : String(password);
   const candidate = await pbkdf2Hex(material, user.salt, Number(user.iterations) || PBKDF2_ITERATIONS);
   return timingSafeEqual(candidate, user.hash);
+}
+
+/* ---------- 비밀번호 변경 ---------- */
+
+export const PASSWORD_MIN_LENGTH = 10;
+
+/** 새 비밀번호 규칙 — 가입(validateRegistration)과 같은 기준입니다. 통과하면 빈 문자열을 돌려줍니다. */
+export function validateNewPassword(password) {
+  const pw = String(password == null ? '' : password);
+  if (pw.length < PASSWORD_MIN_LENGTH || pw.length > 200) return `비밀번호는 ${PASSWORD_MIN_LENGTH}자 이상이어야 합니다.`;
+  if (!/[A-Za-z]/.test(pw) || !/[0-9]/.test(pw)) return '비밀번호에 영문과 숫자를 모두 넣어 주세요.';
+  return '';
+}
+
+/** 아이디·비밀번호로 가입한 계정인지. 소셜 전용 회원은 해시가 없어 비밀번호 변경 대상이 아닙니다. */
+export function isPasswordAccount(user) {
+  if (!user || !user.salt || !user.hash) return false;
+  return !user.provider || user.provider === 'local';
+}
+
+/**
+ * 새 비밀번호를 같은 방식의 새 솔트·해시로 바꿔 회원 레코드에 저장합니다.
+ * 로그인(/api/auth/login)과 세션 검증(/admin 포함)이 모두 이 `user:<id>` 레코드를 읽으므로 바꾼 비밀번호가 바로 적용됩니다.
+ */
+export async function setUserPassword(store, user, newPassword, secret) {
+  const salt = randomSalt();
+  const now = new Date().toISOString();
+  const next = {
+    ...user,
+    salt,
+    hash: await passwordHash(newPassword, salt, secret),
+    iterations: PBKDF2_ITERATIONS,
+    pepper: 'hmac-sha256',
+    passwordChangedAt: now,
+    updatedAt: now,
+  };
+  await store.put(`user:${user.id}`, next);
+  return next;
 }
 
 /* ---------- 세션 ---------- */

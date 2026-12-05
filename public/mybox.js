@@ -155,12 +155,71 @@ function showAuth(message = '') {
   $('#login-id').focus();
 }
 
+/* ---------- 계정 정보 · 비밀번호 변경 ---------- */
+// 비밀번호 계정(local)만 변경 폼을 보여 주고, 소셜 전용 회원에게는 안내만 남깁니다.
+const PROVIDER_LABELS = { local: '아이디·비밀번호 로그인', google: '구글 로그인', naver: '네이버 로그인', kakao: '카카오 로그인' };
+const PROVIDER_NAMES = { google: '구글', naver: '네이버', kakao: '카카오' };
+
+function applyAccountPanel(user) {
+  const provider = user.provider || 'local';
+  const isLocal = provider === 'local';
+  $('#account-login').textContent = user.loginId || '—';
+  $('#account-provider').textContent = PROVIDER_LABELS[provider] || `${provider} 로그인`;
+  $('#pw-panel').hidden = !isLocal;
+  $('#pw-social-note').hidden = isLocal;
+  if (!isLocal) {
+    $('#pw-social-provider').textContent = PROVIDER_NAMES[provider] || '소셜';
+    const panel = $('#pw-panel');
+    if (panel) panel.open = false;
+  }
+  const msg = $('#pw-msg');
+  msg.textContent = '';
+  msg.classList.remove('is-ok');
+  $('#pw-form').reset();
+}
+
+function setPwMessage(text, isOk = false) {
+  const el = $('#pw-msg');
+  el.textContent = text || '';
+  el.classList.toggle('is-ok', isOk);
+}
+
+$('#pw-form').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const currentPassword = $('#pw-current').value;
+  const newPassword = $('#pw-new').value;
+  const confirmPassword = $('#pw-confirm').value;
+  if (!currentPassword) { setPwMessage('현재 비밀번호를 입력해 주세요.'); return; }
+  if (newPassword.length < 10) { setPwMessage('새 비밀번호는 10자 이상이어야 합니다.'); return; }
+  if (!/[A-Za-z]/.test(newPassword) || !/[0-9]/.test(newPassword)) { setPwMessage('새 비밀번호에 영문과 숫자를 모두 넣어 주세요.'); return; }
+  if (newPassword !== confirmPassword) { setPwMessage('새 비밀번호와 확인이 서로 다릅니다.'); return; }
+  if (newPassword === currentPassword) { setPwMessage('지금 쓰는 비밀번호와 다른 새 비밀번호를 입력해 주세요.'); return; }
+
+  const btn = $('#pw-save');
+  btn.disabled = true;
+  setPwMessage('');
+  try {
+    await api('/api/auth/change-password', {
+      method: 'POST',
+      body: JSON.stringify({ currentPassword, newPassword, confirmPassword }),
+    });
+    $('#pw-form').reset();
+    setPwMessage('비밀번호를 바꿨습니다. 다음 로그인부터 새 비밀번호를 쓰세요.', true);
+    toast('비밀번호를 바꿨습니다.');
+  } catch (err) {
+    setPwMessage(err.message);
+  } finally {
+    btn.disabled = false;
+  }
+});
+
 function showBox(user) {
   state.user = user;
   authView.hidden = true;
   boxView.hidden = false;
   $('#box-title').textContent = `${user.name || user.loginId}님의 응모함`;
   $('#box-sub').textContent = `아이디 ${user.loginId} · 이 화면은 로그인한 본인에게만 보입니다.`;
+  applyAccountPanel(user);
   if (window.EventPickAuth) window.EventPickAuth.setUser(user);
 }
 

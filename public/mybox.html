@@ -120,6 +120,34 @@
       </div>
     </div>
 
+    <aside id="account-panel" class="account-panel" aria-label="계정 정보와 비밀번호">
+      <div class="account-line">
+        <span class="account-label">계정</span>
+        <b id="account-login">—</b>
+        <span id="account-provider" class="account-provider">아이디·비밀번호 로그인</span>
+      </div>
+      <details id="pw-panel" class="pw-panel">
+        <summary>🔑 비밀번호 변경</summary>
+        <form id="pw-form" class="auth-form" novalidate>
+          <label class="field">현재 비밀번호
+            <input id="pw-current" name="currentPassword" type="password" autocomplete="current-password" placeholder="지금 쓰는 비밀번호" required />
+          </label>
+          <label class="field">새 비밀번호
+            <input id="pw-new" name="newPassword" type="password" autocomplete="new-password" placeholder="10자 이상, 영문+숫자" required />
+          </label>
+          <label class="field">새 비밀번호 확인
+            <input id="pw-confirm" name="confirmPassword" type="password" autocomplete="new-password" placeholder="한 번 더 입력" required />
+          </label>
+          <p id="pw-msg" class="form-msg" role="alert"></p>
+          <div class="form-actions">
+            <button type="submit" id="pw-save" class="btn btn-primary btn-compact">비밀번호 바꾸기</button>
+          </div>
+        </form>
+        <p class="pw-note">바꾸면 다음 로그인부터 새 비밀번호를 씁니다. 지금 열어 둔 이 화면은 그대로 이어서 쓸 수 있습니다.</p>
+      </details>
+      <p id="pw-social-note" class="pw-social-note" hidden>소셜 로그인(<b id="pw-social-provider">소셜</b>)으로 시작한 계정이라 비밀번호가 없습니다. 아이디·비밀번호 계정으로 새로 가입하면 여기서 비밀번호를 바꿀 수 있습니다.</p>
+    </aside>
+
     <div class="box-stats" id="box-stats"></div>
 
     <div class="box-toolbar">

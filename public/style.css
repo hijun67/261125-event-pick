@@ -522,6 +522,12 @@ h1, h2, h3 { letter-spacing: -.025em; }
   .act-btn { padding: 7px 7px; font-size: 11.5px; gap: 3px; }
   .toast { bottom: 14px; padding: 9px 13px; font-size: 12px; }
 }
+@media (max-width: 560px) {
+  /* 로그인한 이름·내 응모함·로그아웃까지 한 줄에 다 들어가지 않는 폭에서는 브랜드와 계정 버튼이 겹치지 않도록 두 줄로 접습니다. */
+  .topbar-inner { flex-wrap: wrap; row-gap: 6px; }
+  .brand { flex: 0 0 auto; }
+  .top-actions { flex: 1 1 auto; justify-content: flex-end; flex-wrap: wrap; }
+}
 @media (max-width: 380px) {
   .vt-btn span { display: none; }
   .facts { grid-template-columns: 1fr; }
@@ -561,6 +567,24 @@ h1, h2, h3 { letter-spacing: -.025em; }
 .optional { color: var(--muted); font-weight: 500; }
 .form-msg { margin: 2px 0 0; min-height: 0; font-size: 12px; font-weight: 650; color: var(--hot); }
 .form-msg.is-ok { color: var(--live); }
+
+.account-panel {
+  display: grid; gap: 8px; margin: 0 0 13px; padding: 11px 13px;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow-sm);
+}
+.account-line { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 12px; color: var(--ink-soft); }
+.account-line b { font-size: 13px; font-weight: 800; color: var(--ink); letter-spacing: -.01em; }
+.account-label { font-size: 10.5px; font-weight: 850; letter-spacing: .04em; color: var(--muted); text-transform: uppercase; }
+.account-provider { font-size: 10.5px; font-weight: 750; color: var(--accent-2); background: color-mix(in srgb, var(--accent-2) 10%, var(--surface)); border: 1px solid color-mix(in srgb, var(--accent-2) 30%, var(--line)); border-radius: 999px; padding: 2px 8px; }
+.pw-panel summary { cursor: pointer; font-size: 12.5px; font-weight: 800; color: var(--ink-soft); }
+.pw-panel summary::marker { color: var(--muted); }
+.pw-panel[open] summary { margin-bottom: 9px; }
+.pw-panel .auth-form { max-width: 420px; }
+.pw-panel .form-actions { justify-content: flex-start; }
+.pw-panel .btn { width: auto; }
+.pw-note { margin: 9px 0 0; font-size: 11.5px; color: var(--muted); line-height: 1.55; }
+.pw-social-note { margin: 0; font-size: 12px; color: var(--ink-soft); line-height: 1.6; }
+.pw-social-note b { color: var(--ink); }
 
 .box-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px; margin: 24px 0 12px; }
 .box-head h2 { margin: 0 0 3px; font-size: clamp(20px, 3vw, 26px); font-weight: 840; letter-spacing: -.03em; }
@@ -631,6 +655,8 @@ h1, h2, h3 { letter-spacing: -.025em; }
   .form-grid { grid-template-columns: 1fr; }
   .sub-card { padding: 12px; }
   .thumb { width: 88px; height: 66px; }
+  .pw-panel .auth-form { max-width: none; }
+  .pw-panel .btn { width: 100%; justify-content: center; }
 }
 
 /* ---------- 관리자 아이콘 (푸터 구석) ---------- */
