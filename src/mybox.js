@@ -161,6 +161,7 @@ function showBox(user) {
   boxView.hidden = false;
   $('#box-title').textContent = `${user.name || user.loginId}님의 응모함`;
   $('#box-sub').textContent = `아이디 ${user.loginId} · 이 화면은 로그인한 본인에게만 보입니다.`;
+  if (window.EventPickAuth) window.EventPickAuth.setUser(user);
 }
 
 $('#tab-login').addEventListener('click', () => switchTab('login'));
@@ -174,6 +175,8 @@ function switchTab(tab) {
   $('#login-form').hidden = !login;
   $('#register-form').hidden = login;
   setAuthMessage('');
+  const first = login ? $('#login-id') : $('#reg-id');
+  if (first && !authView.hidden) first.focus();
 }
 
 $('#login-form').addEventListener('submit', async (e) => {
@@ -229,6 +232,7 @@ $('#logout').addEventListener('click', async () => {
   try { await api('/api/auth/logout', { method: 'POST' }); } catch (e) { /* 이미 만료된 세션도 그대로 로그아웃 처리 */ }
   state.items = [];
   showAuth('로그아웃했습니다.');
+  if (window.EventPickAuth) window.EventPickAuth.setUser(null);
 });
 
 /* ---------- 목록 ---------- */
@@ -498,6 +502,8 @@ $('#new-sub').addEventListener('click', () => openForm(null));
 /* ---------- 시작 ---------- */
 (async function boot() {
   setupProviders();
+  // 상단 헤더의 [로그인]·[회원가입] 버튼은 /mybox?mode=login|register 로 들어옵니다.
+  const mode = new URLSearchParams(location.search).get('mode');
   const loginMessage = takeLoginMessage();
   try {
     const body = await api('/api/auth/me');
@@ -506,6 +512,9 @@ $('#new-sub').addEventListener('click', () => openForm(null));
     if (loginMessage) toast(loginMessage);
   } catch (err) {
     showAuth(loginMessage || (err.status === 401 ? '' : err.message));
+    if (mode === 'register') switchTab('register');
+    else if (mode === 'login') switchTab('login');
+    authView.scrollIntoView({ block: 'start' });
   }
   mountAds(document).catch(() => {});
 })();

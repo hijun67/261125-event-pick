@@ -817,6 +817,54 @@ const myboxOut = fs.readFileSync(path.join(pub, 'mybox.html'), 'utf8');
 ok('내 응모함에 소셜 로그인 3종 버튼', ['google', 'naver', 'kakao'].every((p) => myboxOut.includes(`/api/auth/${p}?next=/mybox`)));
 ok('내 응모함 noindex 유지', myboxOut.includes('noindex'));
 
+/* 6-4. 상단 헤더 로그인·회원가입 버튼 (항상 맨 위) */
+console.log('\n[6-4] 상단 헤더 로그인·회원가입');
+const headerPages = {
+  '목록': indexHtml,
+  '소개': fs.readFileSync(path.join(pub, 'about.html'), 'utf8'),
+  '개인정보처리방침': privacyHtml,
+  '이용약관': termsHtml,
+  '내 응모함': myboxOut,
+  '상세': detailNow,
+  '404': fs.readFileSync(path.join(pub, '404.html'), 'utf8'),
+};
+const inTopbar = (html) => {
+  const top = html.indexOf('<header class="topbar">');
+  const end = html.indexOf('</header>', top);
+  return top >= 0 && end > top ? html.slice(top, end) : '';
+};
+for (const [label, html] of Object.entries(headerPages)) {
+  const bar = inTopbar(html);
+  ok(`${label}: 상단 헤더 안에 계정 영역`, bar.includes('id="top-auth"'), label);
+  ok(`${label}: 비로그인 상태 기본값(로그인·회원가입 먼저 보임)`, /id="top-auth"[^>]*data-auth="guest"/.test(bar));
+  ok(`${label}: 로그인 버튼 → /mybox 로그인 화면`, /class="auth-btn auth-login" href="\/mybox\?mode=login" data-auth-guest>로그인</.test(bar));
+  ok(`${label}: 회원가입 버튼 → 회원가입 탭`, /class="auth-btn auth-signup" href="\/mybox\?mode=register" data-auth-guest>회원가입</.test(bar));
+  ok(`${label}: 로그인 뒤 이름·내 응모함·로그아웃`, bar.includes('data-auth-name') && bar.includes('auth-mybox') && bar.includes('data-auth-logout'));
+  ok(`${label}: 계정 영역 스크립트 로드`, html.includes('/auth-header.js'));
+  if (label !== '404') ok(`${label}: 푸터 관리자 아이콘 유지`, html.includes('class="admin-link"') && html.includes('href="/admin"'));
+}
+ok('로그인·회원가입은 본문(hero)보다 앞·헤더 안', (() => {
+  const i = indexHtml.indexOf('id="top-auth"');
+  const hero = indexHtml.indexOf('<main class="page">');
+  return i > 0 && hero > i;
+})());
+ok('auth-header.js 생성·회원 전용 요소는 hidden', (() => {
+  if (!fs.existsSync(path.join(pub, 'auth-header.js'))) return false;
+  const js = fs.readFileSync(path.join(pub, 'auth-header.js'), 'utf8');
+  const bar = inTopbar(indexHtml);
+  return js.includes('/api/auth/me') && js.includes('/api/auth/logout') && (bar.match(/data-auth-member hidden/g) || []).length === 3;
+})());
+ok('모바일(760px)에서 헤더 보기 전환 대신 결과 줄로 이동', (() => {
+  const css = fs.readFileSync(path.join(pub, 'style.css'), 'utf8');
+  return /\.view-toggle-inline \{ display: none; \}/.test(css)
+    && /@media \(max-width: 760px\)[\s\S]*\.view-toggle-header \{ display: none; \}/.test(css)
+    && /@media \(max-width: 760px\)[\s\S]*\.view-toggle-inline \{ display: inline-flex; \}/.test(css)
+    && indexHtml.includes('view-toggle-inline');
+})());
+ok('모바일에서 내 응모함 글자는 아이콘으로 축약', /@media \(max-width: 760px\)[\s\S]*\.auth-mybox-text \{ display: none; \}/.test(fs.readFileSync(path.join(pub, 'style.css'), 'utf8')));
+ok('내 응모함 로그인 화면이 ?mode=register 를 읽음', fs.readFileSync(path.join(pub, 'mybox.js'), 'utf8').includes("get('mode')"));
+ok('목록에서 옛 계정칩 스크립트 제거(중복 요청 없음)', !fs.readFileSync(path.join(pub, 'app.js'), 'utf8').includes('loadAccountChip'));
+
 console.log(`\n결과: ${pass}개 통과, ${fails.length}개 실패`);
 if (fails.length) {
   console.log('\n실패 목록:\n' + fails.map((f) => ' - ' + f).join('\n'));

@@ -24,7 +24,7 @@ fs.mkdirSync(path.join(PUB, 'data'), { recursive: true });
 fs.mkdirSync(path.join(PUB, 'e'), { recursive: true });
 
 /* 정적 자원 복사 */
-for (const f of ['style.css', 'app.js', 'mybox.js', 'admin.js', 'ads.js', 'site.js', 'lib.mjs', 'favicon.svg', 'ads.txt']) {
+for (const f of ['style.css', 'auth-header.js', 'app.js', 'mybox.js', 'admin.js', 'ads.js', 'site.js', 'lib.mjs', 'favicon.svg', 'ads.txt']) {
   fs.copyFileSync(path.join(ROOT, 'src', f), path.join(PUB, f));
 }
 
@@ -121,7 +121,10 @@ const adSlot = (name, cls = '') => `<aside class="ad-slot ${cls}" data-ad="${nam
   <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-9904013117542370" data-ad-format="auto" data-full-width-responsive="true"></ins>
 </aside>`;
 
-const topbar = `<header class="topbar"><div class="topbar-inner"><a class="brand" href="/"><span class="brand-mark" aria-hidden="true">🎯</span><span class="brand-name">이벤트픽</span><span class="brand-sub">공식 원문 직행</span></a><div class="top-actions"><a class="vt-btn" href="/" style="text-decoration:none">← 전체 목록</a></div></div></header>`;
+/* 모든 페이지가 같은 상단 헤더 계정 영역을 씁니다 — [로그인][회원가입] 은 맨 위 오른쪽, 로그인 뒤에는 [이름][내 응모함][로그아웃]. */
+const authBlock = `<div class="top-auth" id="top-auth" data-auth="guest" role="group" aria-label="계정"><a class="auth-btn auth-login" href="/mybox?mode=login" data-auth-guest>로그인</a><a class="auth-btn auth-signup" href="/mybox?mode=register" data-auth-guest>회원가입</a><a class="auth-btn auth-account" href="/mybox" data-auth-member hidden title="내 응모함 열기"><span class="auth-avatar" aria-hidden="true">👤</span><span class="auth-name" data-auth-name>회원</span></a><a class="auth-btn auth-mybox" href="/mybox" data-auth-member hidden aria-label="내 응모함"><span aria-hidden="true">🔐</span><span class="auth-mybox-text">내 응모함</span></a><button type="button" class="auth-btn auth-logout" data-auth-logout data-auth-member hidden>로그아웃</button></div>`;
+
+const topbar = `<header class="topbar"><div class="topbar-inner"><a class="brand" href="/"><span class="brand-mark" aria-hidden="true">🎯</span><span class="brand-name">이벤트픽</span><span class="brand-sub">공식 원문 직행</span></a><div class="top-actions"><a class="vt-btn" href="/" style="text-decoration:none">← 전체 목록</a>${authBlock}</div></div></header>`;
 
 for (const e of events) {
   const ld = JSON.stringify({
@@ -169,6 +172,7 @@ ${topbar}
   ${adSlot('detail', 'ad-detail')}
 </main>
 <footer class="site-foot"><div class="foot-inner"><p class="muted">수록 ${events.length}건 · 마지막 확인 ${today} · <a href="/about">소개·수집 원칙</a> · <a href="/privacy">개인정보처리방침</a> · <a href="/terms">이용약관</a></p>${footAdmin}</div></footer>
+<script src="/auth-header.js" defer></script>
 <script type="module" src="/ads.js"></script>
 </body>
 </html>`;
@@ -194,6 +198,7 @@ ${topbar}
   <p class="detail-note">기준일 ${today} · 수록 ${events.length}건 · 문의: 사이트 운영자</p>
 </main>
 <footer class="site-foot"><div class="foot-inner"><p class="muted"><a href="/">전체 목록으로</a> · <a href="/privacy">개인정보처리방침</a> · <a href="/terms">이용약관</a></p>${footAdmin}</div></footer>
+<script src="/auth-header.js" defer></script>
 </body></html>`;
 fs.writeFileSync(path.join(PUB, 'about.html'), about);
 
@@ -202,7 +207,7 @@ fs.writeFileSync(path.join(PUB, '404.html'), `<!doctype html>
 <html lang="ko" data-theme="light"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>페이지를 찾을 수 없습니다 | 이벤트픽</title><link rel="stylesheet" href="/style.css" /></head>
 <body>${topbar}
-<main class="board"><p class="empty" style="padding-top:80px">요청한 페이지가 없습니다. 마감된 이벤트일 수 있습니다.<br /><a href="/">전체 목록으로 →</a></p></main></body></html>`);
+<main class="board"><p class="empty" style="padding-top:80px">요청한 페이지가 없습니다. 마감된 이벤트일 수 있습니다.<br /><a href="/">전체 목록으로 →</a></p></main><script src="/auth-header.js" defer></script></body></html>`);
 
 /* sitemap · robots */
 const urls = [`${SITE}/`, `${SITE}/about`, `${SITE}/privacy`, `${SITE}/terms`, ...events.map((e) => `${SITE}/e/${e.id}`)];

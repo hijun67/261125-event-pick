@@ -21,7 +21,7 @@
 </head>
 <body>
 <header class="topbar"><div class="topbar-inner"><a class="brand" href="/"><span class="brand-mark" aria-hidden="true">🎯</span><span class="brand-name">이벤트픽</span><span class="brand-sub">공식 원문 직행</span></a>
-<div class="top-actions"><a class="vt-btn" href="/" style="text-decoration:none">← 전체 목록</a><button type="button" class="theme-btn" id="theme-toggle" aria-pressed="false" aria-label="다크 모드로 전환"><span class="theme-icon" aria-hidden="true">🌙</span><span class="theme-text">다크</span></button></div></div></header>
+<div class="top-actions"><a class="vt-btn" href="/" style="text-decoration:none">← 전체 목록</a><div class="top-auth" id="top-auth" data-auth="guest" role="group" aria-label="계정"><a class="auth-btn auth-login" href="/mybox?mode=login" data-auth-guest>로그인</a><a class="auth-btn auth-signup" href="/mybox?mode=register" data-auth-guest>회원가입</a><a class="auth-btn auth-account" href="/mybox" data-auth-member hidden title="내 응모함 열기"><span class="auth-avatar" aria-hidden="true">👤</span><span class="auth-name" data-auth-name>회원</span></a><a class="auth-btn auth-mybox" href="/mybox" data-auth-member hidden aria-label="내 응모함"><span aria-hidden="true">🔐</span><span class="auth-mybox-text">내 응모함</span></a><button type="button" class="auth-btn auth-logout" data-auth-logout data-auth-member hidden>로그아웃</button></div><button type="button" class="theme-btn" id="theme-toggle" aria-pressed="false" aria-label="다크 모드로 전환"><span class="theme-icon" aria-hidden="true">🌙</span><span class="theme-text">다크</span></button></div></div></header>
 
 <main class="detail-page legal-page">
   <a class="back" href="/">← 전체 목록</a>
@@ -165,5 +165,6 @@
   </a>
 </div></footer>
 <script type="module" src="/site.js"></script>
+<script src="/auth-header.js" defer></script>
 </body>
 </html>

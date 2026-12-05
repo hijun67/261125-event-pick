@@ -274,20 +274,6 @@ $('#reset').addEventListener('click', () => {
 });
 
 /* ---------- 시작 ---------- */
-async function loadAccountChip() {
-  const chip = document.querySelector('#mybox-link');
-  if (!chip) return;
-  try {
-    const res = await fetch('/api/auth/me', { cache: 'no-store', credentials: 'same-origin' });
-    if (!res.ok) { chip.textContent = '🔐 로그인'; chip.title = '로그인하고 내 응모함을 사용하세요'; return; }
-    const body = await res.json();
-    const name = body.user && (body.user.name || body.user.loginId);
-    if (name) { chip.textContent = `🔐 ${name}님 응모함`; chip.title = '내 응모함 열기'; }
-  } catch (e) {
-    chip.textContent = '🔐 로그인';
-  }
-}
-
 async function boot() {
   try {
     const res = await fetch('/data/events.json', { cache: 'no-cache' });
@@ -305,5 +291,4 @@ async function boot() {
 }
 
 boot().then(() => console.log(`이벤트픽 · 기준일 ${todayKST()} · 총 ${events.length}건`));
-loadAccountChip();
 mountAds(document).catch(() => {});

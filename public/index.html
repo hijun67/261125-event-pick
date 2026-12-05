@@ -39,8 +39,14 @@
       <span class="brand-sub">공식 원문 직행</span>
     </a>
     <div class="top-actions">
-      <a class="vt-btn mybox-link" id="mybox-link" href="/mybox" style="text-decoration:none">🔐 내 응모함</a>
-      <div class="view-toggle" role="group" aria-label="보기 방식">
+      <div class="top-auth" id="top-auth" data-auth="guest" role="group" aria-label="계정">
+        <a class="auth-btn auth-login" href="/mybox?mode=login" data-auth-guest>로그인</a>
+        <a class="auth-btn auth-signup" href="/mybox?mode=register" data-auth-guest>회원가입</a>
+        <a class="auth-btn auth-account" href="/mybox" data-auth-member hidden title="내 응모함 열기"><span class="auth-avatar" aria-hidden="true">👤</span><span class="auth-name" data-auth-name>회원</span></a>
+        <a class="auth-btn auth-mybox" href="/mybox" data-auth-member hidden aria-label="내 응모함"><span aria-hidden="true">🔐</span><span class="auth-mybox-text">내 응모함</span></a>
+        <button type="button" class="auth-btn auth-logout" data-auth-logout data-auth-member hidden>로그아웃</button>
+      </div>
+      <div class="view-toggle view-toggle-header" role="group" aria-label="보기 방식">
         <button type="button" class="vt-btn is-on" data-view="card" aria-pressed="true" title="카드 보기"><span aria-hidden="true">▦</span> 카드</button>
         <button type="button" class="vt-btn" data-view="list" aria-pressed="false" title="리스트 보기"><span aria-hidden="true">☰</span> 리스트</button>
       </div>
@@ -177,7 +183,13 @@
 
     <div class="result-row">
       <p id="result-count" aria-live="polite">불러오는 중…</p>
-      <button type="button" class="reset-btn" id="reset">필터 초기화</button>
+      <div class="result-tools">
+        <div class="view-toggle view-toggle-inline" role="group" aria-label="보기 방식">
+          <button type="button" class="vt-btn is-on" data-view="card" aria-pressed="true"><span aria-hidden="true">▦</span> 카드</button>
+          <button type="button" class="vt-btn" data-view="list" aria-pressed="false"><span aria-hidden="true">☰</span> 리스트</button>
+        </div>
+        <button type="button" class="reset-btn" id="reset">필터 초기화</button>
+      </div>
     </div>
   </section>
 
@@ -210,6 +222,7 @@
   </div>
 </footer>
 
+<script src="/auth-header.js" defer></script>
 <script type="module" src="/ads.js"></script>
 <script type="module" src="/app.js"></script>
 </body>
