@@ -354,6 +354,9 @@ export function renderDetail(ev, opts = {}) {
     <button type="button" class="act-btn fav${saved ? ' is-on' : ''}" data-fav="${escapeHtml(ev.id)}" aria-pressed="${saved ? 'true' : 'false'}" aria-label="찜하기"><span aria-hidden="true">${saved ? '♥' : '♡'}</span> ${saved ? '찜함' : '찜'}</button>
     <button type="button" class="act-btn done${done ? ' is-on' : ''}" data-done="${escapeHtml(ev.id)}" aria-pressed="${done ? 'true' : 'false'}" aria-label="참여 완료로 표시"><span aria-hidden="true">✓</span> ${done ? '완료' : '참여'}</button>
   </div>
+  <aside class="ad-slot ad-detail" data-ad="detail" aria-label="광고" hidden>
+    <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-9904013117542370" data-ad-format="auto" data-full-width-responsive="true"></ins>
+  </aside>
   <p class="detail-note">${left >= 0 ? `마감까지 ${left}일 · ` : ''}경품·일정은 주최 측 사정으로 바뀔 수 있습니다. 응모 전 주최 공식 공고를 다시 확인하세요. 확인 ${escapeHtml(ev.verifiedAt || '')} · ${escapeHtml(ev.sourceLabel || '공식 페이지')}</p>
 </div>`;
 }

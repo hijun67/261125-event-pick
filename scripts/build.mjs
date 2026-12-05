@@ -24,7 +24,7 @@ fs.mkdirSync(path.join(PUB, 'data'), { recursive: true });
 fs.mkdirSync(path.join(PUB, 'e'), { recursive: true });
 
 /* 정적 자원 복사 */
-for (const f of ['style.css', 'app.js', 'mybox.js', 'lib.mjs', 'favicon.svg']) {
+for (const f of ['style.css', 'app.js', 'mybox.js', 'admin.js', 'ads.js', 'site.js', 'lib.mjs', 'favicon.svg', 'ads.txt']) {
   fs.copyFileSync(path.join(ROOT, 'src', f), path.join(PUB, f));
 }
 
@@ -68,6 +68,19 @@ fs.writeFileSync(path.join(PUB, 'index.html'), index);
 const myboxTpl = fs.readFileSync(path.join(ROOT, 'src/mybox.html'), 'utf8');
 fs.writeFileSync(path.join(PUB, 'mybox.html'), myboxTpl.replaceAll('{{SITE_URL}}', SITE));
 
+/* 비공개 관리자 페이지 (검색 노출 없음 · 내용은 로그인 후 API에서만) */
+const adminTpl = fs.readFileSync(path.join(ROOT, 'src/admin.html'), 'utf8');
+fs.writeFileSync(path.join(PUB, 'admin.html'), adminTpl.replaceAll('{{SITE_URL}}', SITE));
+
+/* 개인정보처리방침·이용약관 (애드센스 심사·회원제 운영 필수) */
+for (const name of ['privacy', 'terms']) {
+  const tpl = fs.readFileSync(path.join(ROOT, 'src', `${name}.html`), 'utf8');
+  fs.writeFileSync(
+    path.join(PUB, `${name}.html`),
+    tpl.replaceAll('{{SITE_URL}}', SITE).replaceAll('{{UPDATED}}', today).replaceAll('{{COUNT}}', String(stats.total)),
+  );
+}
+
 /* 데이터 (브라우저가 읽는 목록) */
 fs.writeFileSync(path.join(PUB, 'data/events.json'), JSON.stringify({
   updatedAt: today,
@@ -96,8 +109,17 @@ const head = (title, desc, canonical, ld) => `<!doctype html>
 <meta name="theme-color" content="#f4f0e6" />
 <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 <link rel="stylesheet" href="/style.css" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9904013117542370" crossorigin="anonymous"></script>
 ${ld ? `<script type="application/ld+json">${ld}</script>` : ''}
 </head>`;
+
+const footAdmin = `<a class="admin-link" href="/admin" aria-label="관리자" title="관리자" rel="nofollow">
+  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2.4" /><path d="M8 10V7a4 4 0 0 1 8 0v3" /></svg>
+</a>`;
+
+const adSlot = (name, cls = '') => `<aside class="ad-slot ${cls}" data-ad="${name}" aria-label="광고" hidden>
+  <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-9904013117542370" data-ad-format="auto" data-full-width-responsive="true"></ins>
+</aside>`;
 
 const topbar = `<header class="topbar"><div class="topbar-inner"><a class="brand" href="/"><span class="brand-mark" aria-hidden="true">🎯</span><span class="brand-name">이벤트픽</span><span class="brand-sub">공식 원문 직행</span></a><div class="top-actions"><a class="vt-btn" href="/" style="text-decoration:none">← 전체 목록</a></div></div></header>`;
 
@@ -122,6 +144,7 @@ for (const e of events) {
 ${topbar}
 <main class="detail-page">
   <a class="back" href="/">← 전체 목록</a>
+  ${adSlot('top', 'ad-top')}
   <h1>${escapeHtml(e.title)}</h1>
   <p class="meta">${escapeHtml(e.organizer)} · ${escapeHtml(e.category)} · ${escapeHtml(e.type)} · <strong>${escapeHtml(ddayLabel(e, now))}</strong></p>
   <div class="facts">
@@ -143,8 +166,10 @@ ${topbar}
     <a class="btn btn-primary btn-compact" href="${escapeHtml(e.url)}" target="_blank" rel="noopener noreferrer" aria-label="주최 공식 원문 새 창으로 열기">원문 <span aria-hidden="true">↗</span></a>
   </div>
   <p class="detail-note">경품·일정은 주최 측 사정으로 바뀔 수 있습니다. 응모 전 주최 공식 공고를 다시 확인하세요. 확인 ${escapeHtml(e.verifiedAt || today)} · ${escapeHtml(e.sourceLabel || '공식 페이지')}</p>
+  ${adSlot('detail', 'ad-detail')}
 </main>
-<footer class="site-foot"><div class="foot-inner"><p class="muted">수록 ${events.length}건 · 마지막 확인 ${today} · <a href="/about">소개·수집 원칙</a></p></div></footer>
+<footer class="site-foot"><div class="foot-inner"><p class="muted">수록 ${events.length}건 · 마지막 확인 ${today} · <a href="/about">소개·수집 원칙</a> · <a href="/privacy">개인정보처리방침</a> · <a href="/terms">이용약관</a></p>${footAdmin}</div></footer>
+<script type="module" src="/ads.js"></script>
 </body>
 </html>`;
   fs.writeFileSync(path.join(PUB, 'e', `${e.id}.html`), html);
@@ -168,7 +193,7 @@ ${topbar}
   </div>
   <p class="detail-note">기준일 ${today} · 수록 ${events.length}건 · 문의: 사이트 운영자</p>
 </main>
-<footer class="site-foot"><div class="foot-inner"><p class="muted"><a href="/">전체 목록으로</a></p></div></footer>
+<footer class="site-foot"><div class="foot-inner"><p class="muted"><a href="/">전체 목록으로</a> · <a href="/privacy">개인정보처리방침</a> · <a href="/terms">이용약관</a></p>${footAdmin}</div></footer>
 </body></html>`;
 fs.writeFileSync(path.join(PUB, 'about.html'), about);
 
@@ -180,16 +205,16 @@ fs.writeFileSync(path.join(PUB, '404.html'), `<!doctype html>
 <main class="board"><p class="empty" style="padding-top:80px">요청한 페이지가 없습니다. 마감된 이벤트일 수 있습니다.<br /><a href="/">전체 목록으로 →</a></p></main></body></html>`);
 
 /* sitemap · robots */
-const urls = [`${SITE}/`, `${SITE}/about`, ...events.map((e) => `${SITE}/e/${e.id}`)];
+const urls = [`${SITE}/`, `${SITE}/about`, `${SITE}/privacy`, `${SITE}/terms`, ...events.map((e) => `${SITE}/e/${e.id}`)];
 fs.writeFileSync(path.join(PUB, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls.map((u, i) => `  <url><loc>${u}</loc><lastmod>${today}</lastmod><changefreq>${i < 2 ? 'daily' : 'weekly'}</changefreq><priority>${i === 0 ? '1.0' : i === 1 ? '0.6' : '0.7'}</priority></url>`).join('\n')}
 </urlset>
 `);
-fs.writeFileSync(path.join(PUB, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
+fs.writeFileSync(path.join(PUB, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: /mybox\nDisallow: /admin\n\nSitemap: ${SITE}/sitemap.xml\n`);
 
 /* Cloudflare Pages 설정 (정적 사이트, 클린 URL) */
-fs.writeFileSync(path.join(PUB, '_headers'), `/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  X-Frame-Options: SAMEORIGIN\n\n/data/*\n  Cache-Control: public, max-age=300\n\n/mybox*\n  X-Robots-Tag: noindex, nofollow\n  Cache-Control: no-store\n`);
+fs.writeFileSync(path.join(PUB, '_headers'), `/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  X-Frame-Options: SAMEORIGIN\n\n/data/*\n  Cache-Control: public, max-age=300\n\n/mybox*\n  X-Robots-Tag: noindex, nofollow\n  Cache-Control: no-store\n\n/admin*\n  X-Robots-Tag: noindex, nofollow\n  Cache-Control: no-store\n`);
 
 console.log(`빌드 완료 — 이벤트 ${events.length}건(마감임박 ${stats.soon}건, 공모전 ${stats.contest}건) · 상세 페이지 ${events.length}개 · sitemap ${urls.length}개 URL`);
 console.log(`기준일 ${today} · 사이트 ${SITE}`);

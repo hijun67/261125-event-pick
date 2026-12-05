@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>관리자 — 이벤트픽</title>
+<meta name="description" content="이벤트픽 관리자 화면. 회원·전체 응모 현황·광고/회원제 설정을 관리합니다." />
+<meta name="robots" content="noindex, nofollow" />
+<meta name="theme-color" content="#f4f1ea" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="/style.css" />
+<script>
+  (function () {
+    try {
+      var t = localStorage.getItem('eventpick.theme.v1');
+      if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t);
+    } catch (e) {}
+  })();
+</script>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="/">
+      <span class="brand-mark" aria-hidden="true">🎯</span>
+      <span class="brand-name">이벤트픽</span>
+      <span class="brand-sub">관리자</span>
+    </a>
+    <div class="top-actions">
+      <a class="vt-btn" href="/" style="text-decoration:none">← 사이트로</a>
+      <button type="button" class="theme-btn" id="theme-toggle" aria-pressed="false" aria-label="다크 모드로 전환"><span class="theme-icon" aria-hidden="true">🌙</span><span class="theme-text">다크</span></button>
+    </div>
+  </div>
+</header>
+
+<main class="page admin-page" id="admin-main">
+  <section class="box-hero admin-hero">
+    <p class="eyebrow">운영자 전용 · 검색 노출 없음</p>
+    <h1>🛠️ 관리자</h1>
+    <p class="hero-desc">이 화면은 <b>관리자 계정으로 로그인한 사람만</b> 볼 수 있습니다. 회원 목록, 전체 회원의 응모 현황, 광고·회원제 설정, 접수된 문의를 다룹니다.</p>
+  </section>
+
+  <section id="admin-gate" class="auth-card" hidden aria-label="관리자 로그인">
+    <div class="social-login" role="group" aria-label="관리자 소셜 로그인">
+      <a class="social-btn google" href="/api/auth/google?next=/admin"><span class="social-icon" aria-hidden="true">G</span> 구글로 로그인</a>
+      <a class="social-btn naver" href="/api/auth/naver?next=/admin"><span class="social-icon" aria-hidden="true">N</span> 네이버로 로그인</a>
+      <a class="social-btn kakao" href="/api/auth/kakao?next=/admin"><span class="social-icon" aria-hidden="true">K</span> 카카오로 로그인</a>
+      <p class="social-note">등록된 관리자 계정(구글·네이버·카카오 포함)만 통과합니다.</p>
+    </div>
+    <div class="auth-or"><span>또는 아이디·비밀번호로</span></div>
+    <form id="admin-login-form" class="auth-form" novalidate>
+      <label class="field">아이디
+        <input id="admin-id" name="loginId" autocomplete="username" required />
+      </label>
+      <label class="field">비밀번호
+        <input id="admin-pw" name="password" type="password" autocomplete="current-password" required />
+      </label>
+      <p id="admin-login-msg" class="form-msg" role="alert"></p>
+      <button type="submit" class="btn btn-primary">관리자 로그인</button>
+    </form>
+    <p class="auth-note">로그인하지 않은 상태에서는 관리자 API가 <code>401</code>, 관리자가 아닌 계정은 <code>403</code>을 돌려줍니다. 화면에는 어떤 회원 정보도 미리 담겨 있지 않습니다.</p>
+  </section>
+
+  <section id="admin-forbidden" class="auth-card" hidden aria-label="권한 없음">
+    <h2>관리자 권한이 없는 계정입니다</h2>
+    <p class="muted" id="admin-forbidden-sub">이 계정으로는 관리자 화면을 열 수 없습니다.</p>
+    <div class="form-actions">
+      <a class="btn btn-ghost" href="/mybox">내 응모함으로</a>
+      <button type="button" class="btn btn-primary" id="admin-logout-2">다른 계정으로 로그인</button>
+    </div>
+  </section>
+
+  <section id="admin-app" hidden aria-label="관리자 대시보드">
+    <div class="admin-head">
+      <div>
+        <h2 id="admin-title">대시보드</h2>
+        <p class="muted" id="admin-sub">불러오는 중…</p>
+      </div>
+      <div class="box-actions">
+        <button type="button" class="btn btn-ghost btn-compact" id="admin-refresh">↻ 새로고침</button>
+        <button type="button" class="btn btn-ghost btn-compact" id="admin-logout">로그아웃</button>
+      </div>
+    </div>
+
+    <div class="admin-stats" id="admin-stats"></div>
+
+    <div class="admin-tabs" role="tablist" aria-label="관리자 메뉴">
+      <button type="button" class="admin-tab is-on" role="tab" aria-selected="true" data-panel="overview">개요</button>
+      <button type="button" class="admin-tab" role="tab" aria-selected="false" data-panel="members">회원</button>
+      <button type="button" class="admin-tab" role="tab" aria-selected="false" data-panel="subs">전체 응모</button>
+      <button type="button" class="admin-tab" role="tab" aria-selected="false" data-panel="settings">광고·회원제</button>
+      <button type="button" class="admin-tab" role="tab" aria-selected="false" data-panel="contacts">문의</button>
+    </div>
+
+    <div class="admin-panel" data-panel="overview">
+      <div class="admin-cols">
+        <div class="admin-card">
+          <h3>소셜 로그인 연결 상태</h3>
+          <ul class="provider-list" id="admin-providers"></ul>
+          <p class="admin-hint">키가 등록되지 않은 제공자는 내 응모함·관리자 화면에서 ‘준비 중’으로 표시됩니다. Cloudflare Pages 환경변수에 클라이언트 ID·시크릿을 넣고, 각 콘솔에 콜백 주소를 등록하면 켜집니다.</p>
+        </div>
+        <div class="admin-card">
+          <h3>광고·회원제 현황</h3>
+          <ul class="provider-list" id="admin-ads-status"></ul>
+          <p class="admin-hint">AdSense 게시자 ID <code>ca-pub-9904013117542370</code> · 광고 슬롯 ID를 넣으면 사이트에 바로 게재됩니다.</p>
+        </div>
+      </div>
+      <div class="admin-card">
+        <h3>최근 응모 <span class="muted" id="admin-recent-count"></span></h3>
+        <div class="admin-table-wrap"><table class="admin-table" id="admin-recent"></table></div>
+      </div>
+    </div>
+
+    <div class="admin-panel" data-panel="members" hidden>
+      <div class="admin-card">
+        <div class="admin-card-head">
+          <h3>회원 목록 <span class="muted" id="admin-member-count"></span></h3>
+          <input type="search" id="admin-member-search" class="admin-input" placeholder="이름·아이디·이메일 검색" />
+        </div>
+        <p class="admin-hint">관리자 권한을 켜면 그 계정도 이 화면과 전체 응모 현황을 볼 수 있습니다. 사이트 주인 계정(<code>hijun67</code>)의 권한은 해제할 수 없습니다.</p>
+        <div class="admin-table-wrap"><table class="admin-table" id="admin-members"></table></div>
+      </div>
+    </div>
+
+    <div class="admin-panel" data-panel="subs" hidden>
+      <div class="admin-card">
+        <div class="admin-card-head">
+          <h3>전체 응모 현황 <span class="muted" id="admin-sub-count"></span></h3>
+          <select id="admin-sub-owner" class="admin-input"><option value="">전체 회원</option></select>
+        </div>
+        <p class="admin-hint">회원 개인의 응모 내역·답변·증빙 이미지는 관리자에게만 보입니다. 일반 회원 화면에는 본인 것만 나옵니다.</p>
+        <div class="admin-table-wrap"><table class="admin-table" id="admin-subs"></table></div>
+      </div>
+    </div>
+
+    <div class="admin-panel" data-panel="settings" hidden>
+      <form class="admin-card" id="admin-settings-form" novalidate>
+        <h3>광고·회원제 설정</h3>
+        <label class="switch-row">
+          <input type="checkbox" id="ads-enabled" />
+          <span><b>광고 게재</b><small>끄면 사이트의 광고 자리가 모두 숨겨집니다.</small></span>
+        </label>
+        <div class="form-grid">
+          <label class="field">상단 배너 슬롯 ID
+            <input name="slotTop" id="slot-top" inputmode="numeric" placeholder="예: 1234567890" />
+          </label>
+          <label class="field">목록 중간 슬롯 ID
+            <input name="slotMid" id="slot-mid" inputmode="numeric" placeholder="예: 1234567890" />
+          </label>
+          <label class="field">상세 하단 슬롯 ID
+            <input name="slotDetail" id="slot-detail" inputmode="numeric" placeholder="예: 1234567890" />
+          </label>
+        </div>
+        <p class="admin-hint">슬롯 ID는 AdSense → 광고 → 광고 단위에서 만든 뒤 ‘광고 단위 ID’ 숫자를 넣습니다. 비워 두면 그 자리는 표시되지 않습니다. 저장하면 재배포 없이 바로 반영됩니다.</p>
+        <p id="admin-settings-msg" class="form-msg" role="alert"></p>
+        <div class="form-actions"><button type="submit" class="btn btn-primary">설정 저장</button></div>
+        <p class="admin-hint" id="admin-settings-updated"></p>
+      </form>
+    </div>
+
+    <div class="admin-panel" data-panel="contacts" hidden>
+      <div class="admin-card">
+        <h3>접수된 문의 <span class="muted" id="admin-contact-count"></span></h3>
+        <div id="admin-contacts" class="contact-list"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="foot-inner">
+    <p class="muted"><a href="/">전체 목록</a> · <a href="/mybox">내 응모함</a> · <a href="/privacy">개인정보처리방침</a> · <a href="/terms">이용약관</a></p>
+  </div>
+</footer>
+
+<dialog id="admin-sub-dialog" class="modal sub-modal" aria-labelledby="admin-sub-title">
+  <form method="dialog" class="modal-close-form"><button class="modal-close" aria-label="닫기">✕</button></form>
+  <div class="sheet" id="admin-sub-body"></div>
+</dialog>
+
+<p id="toast" class="toast" role="status" aria-live="polite" hidden></p>
+
+<script type="module" src="/admin.js"></script>
+</body>
+</html>

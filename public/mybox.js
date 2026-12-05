@@ -1,4 +1,5 @@
 import { escapeHtml } from '/lib.mjs';
+import { mountAds } from '/ads.js';
 
 const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
@@ -90,6 +91,53 @@ function normalizeAppliedInput(value) {
   const pad = (n) => String(n).padStart(2, '0');
   const base = `${y}-${pad(mo)}-${pad(d)}`;
   return h ? `${base}T${pad(h)}:${mi}` : base;
+}
+
+/* ---------- 소셜 로그인 ---------- */
+const LOGIN_MESSAGES = {
+  ok: '소셜 로그인으로 내 응모함을 열었습니다.',
+  joined: '소셜 계정으로 회원가입이 끝났습니다. 이제 내 응모함을 사용할 수 있어요.',
+  oauth_pending: '이 로그인은 서버에 키가 아직 등록되지 않았습니다. 아이디·비밀번호로 로그인하거나 아래 회원가입을 이용해 주세요.',
+  cancelled: '소셜 로그인을 취소했습니다.',
+  missing_code: '소셜 로그인 응답에 인증 코드가 없습니다. 다시 시도해 주세요.',
+  bad_state: '로그인 요청이 만료되었습니다. 다시 시도해 주세요.',
+  token_failed: '소셜 로그인 토큰을 받지 못했습니다. 잠시 뒤 다시 시도해 주세요.',
+  userinfo_failed: '소셜 계정 정보를 받지 못했습니다.',
+  signup_failed: '회원 정보를 저장하지 못했습니다. 잠시 뒤 다시 시도해 주세요.',
+  server_unconfigured: '로그인 서버 설정이 아직 끝나지 않았습니다.',
+};
+
+function takeLoginMessage() {
+  const params = new URLSearchParams(location.search);
+  const key = params.get('login');
+  if (!key) return '';
+  const provider = params.get('provider') || '';
+  const label = { google: '구글', naver: '네이버', kakao: '카카오' }[provider] || '소셜';
+  const text = LOGIN_MESSAGES[key] || '';
+  history.replaceState(null, '', location.pathname);
+  if (!text) return '';
+  return key === 'joined' || key === 'ok' ? text : `${label} 로그인: ${text}`;
+}
+
+async function setupProviders() {
+  const buttons = $$('.social-btn[data-provider]');
+  try {
+    const res = await fetch('/api/auth/providers', { cache: 'no-store' });
+    if (!res.ok) return;
+    const body = await res.json();
+    const providers = body.providers || {};
+    for (const btn of buttons) {
+      const key = btn.dataset.provider;
+      if (providers[key]) continue;
+      btn.classList.add('is-pending');
+      btn.setAttribute('aria-disabled', 'true');
+      btn.innerHTML = `${btn.innerHTML}<span class="social-badge">준비 중</span>`;
+      btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        setAuthMessage(`${btn.textContent.replace('준비 중', '').trim()} — 이 로그인은 서버에 키가 아직 등록되지 않았습니다. 아이디·비밀번호로 로그인해 주세요.`);
+      });
+    }
+  } catch (e) { /* 키 상태를 못 읽어도 버튼은 그대로 둡니다 */ }
 }
 
 /* ---------- 인증 화면 ---------- */
@@ -203,8 +251,7 @@ async function loadSubs() {
 }
 
 function render() {
-  const counts = Object.fromEntries(STATUSES.map((s) => [s, 0]));
-  for (const item of state.items) counts[item.status] = (counts[item.status] || 0) + 1;
+  const counts = Object.fromEntries(STATUSES.map((s) => [s, 0]));  for (const item of state.items) counts[item.status] = (counts[item.status] || 0) + 1;
   $('#box-stats').innerHTML = [
     { key: '전체', n: state.items.length, cls: 'all' },
     ...STATUSES.map((s) => ({ key: s, n: counts[s], cls: statusClass(s) })),
@@ -214,6 +261,7 @@ function render() {
   $('#box-count').innerHTML = `전체 <b>${state.items.length}</b>건 중 <b>${filtered.length}</b>건 표시`;
   emptyEl.hidden = filtered.length !== 0;
   subsEl.innerHTML = filtered.map(renderSub).join('');
+  mountAds(document).catch(() => {});
 }
 
 function renderSub(item) {
@@ -449,11 +497,15 @@ $('#new-sub').addEventListener('click', () => openForm(null));
 
 /* ---------- 시작 ---------- */
 (async function boot() {
+  setupProviders();
+  const loginMessage = takeLoginMessage();
   try {
     const body = await api('/api/auth/me');
     showBox(body.user);
     await loadSubs();
+    if (loginMessage) toast(loginMessage);
   } catch (err) {
-    showAuth(err.status === 401 ? '' : err.message);
+    showAuth(loginMessage || (err.status === 401 ? '' : err.message));
   }
+  mountAds(document).catch(() => {});
 })();

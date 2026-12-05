@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
+Disallow: /mybox
+Disallow: /admin
 
 Sitemap: https://event-pick.pages.dev/sitemap.xml

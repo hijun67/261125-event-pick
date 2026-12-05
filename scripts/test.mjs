@@ -18,6 +18,15 @@ import {
   listSubmissions as apiList, createSubmission as apiCreate, readSubmission as apiRead,
   patchSubmission as apiPatch, removeSubmission as apiRemove, submissionImage as apiImage,
 } from '../server/api.mjs';
+import {
+  adminOverview as apiAdminOverview, adminMembers as apiAdminMembers, adminSubmissions as apiAdminSubs,
+  adminSubmission as apiAdminSub, adminImage as apiAdminImage, adminSettings as apiAdminSettings,
+  adminRole as apiAdminRole, adminContacts as apiAdminContacts, siteSettings as apiSiteSettings,
+  createContact as apiContact, ADSENSE_CLIENT,
+} from '../server/admin.mjs';
+import {
+  startOAuth, oauthCallback, providerStatus, parseStateCookie, STATE_COOKIE,
+} from '../server/oauth.mjs';
 import { verifyPassword as verifyPasswordWith } from '../server/auth.mjs';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
@@ -323,7 +332,7 @@ ok('소개 페이지에 중계 사이트 배제 원칙', fs.readFileSync(path.jo
 
 const sitemap = fs.readFileSync(path.join(pub, 'sitemap.xml'), 'utf8');
 const locs = (sitemap.match(/<loc>/g) || []).length;
-ok('sitemap URL 수 = 목록+소개+상세', locs === data.length + 2, `${locs}개`);
+ok('sitemap URL 수 = 목록+소개+약관+상세', locs === data.length + 4, `${locs}개`);
 ok('robots에 sitemap 주소', fs.readFileSync(path.join(pub, 'robots.txt'), 'utf8').includes('https://event-pick.pages.dev/sitemap.xml'));
 
 const built = JSON.parse(fs.readFileSync(path.join(pub, 'data/events.json'), 'utf8'));
@@ -361,6 +370,13 @@ class MockKV {
   }
   async put(key, value) { this.map.set(key, String(value)); }
   async delete(key) { this.map.delete(key); }
+  async list({ prefix = '', cursor, limit = 1000 } = {}) {
+    const names = [...this.map.keys()].filter((k) => k.startsWith(prefix)).sort();
+    const start = cursor ? Number(cursor) : 0;
+    const slice = names.slice(start, start + limit);
+    const done = start + slice.length >= names.length;
+    return { keys: slice.map((name) => ({ name })), list_complete: done, cursor: done ? undefined : String(start + slice.length) };
+  }
 }
 
 const ORIGIN = 'https://event-pick.pages.dev';
@@ -521,11 +537,15 @@ ok('삭제 시 증빙 이미지도 KV에서 제거', ![...kv.map.keys()].some((k
 
 /* 5-5. 저장소에 개인정보·응모 데이터가 없는지 */
 const scanTargets = [
-  'src/index.html', 'src/app.js', 'src/mybox.html', 'src/mybox.js', 'src/lib.mjs', 'src/style.css',
+  'src/index.html', 'src/app.js', 'src/mybox.html', 'src/mybox.js', 'src/admin.html', 'src/admin.js',
+  'src/privacy.html', 'src/terms.html', 'src/ads.js', 'src/site.js', 'src/ads.txt', 'src/lib.mjs', 'src/style.css',
   'scripts/build.mjs', 'scripts/collect.mjs', 'README.md',
-  'server/http.mjs', 'server/auth.mjs', 'server/submissions.mjs', 'server/api.mjs',
+  'server/http.mjs', 'server/auth.mjs', 'server/submissions.mjs', 'server/api.mjs', 'server/oauth.mjs', 'server/admin.mjs',
   'functions/_middleware.js', 'functions/api/auth/register.js', 'functions/api/auth/login.js',
-  'functions/api/auth/logout.js', 'functions/api/auth/me.js', 'functions/api/submissions/index.js',
+  'functions/api/auth/logout.js', 'functions/api/auth/me.js', 'functions/api/auth/providers.js',
+  'functions/api/auth/google.js', 'functions/api/auth/naver.js', 'functions/api/auth/kakao.js',
+  'functions/api/auth/callback/google.js', 'functions/api/auth/callback/naver.js', 'functions/api/auth/callback/kakao.js',
+  'functions/api/submissions/index.js',
   'functions/api/submissions/[id].js', 'functions/api/submissions/[id]/image.js',
   'functions/api/submissions/[id]/image/[idx].js',
 ];
@@ -545,6 +565,257 @@ ok('내 응모함 로그인·목록 UI', myboxHtml.includes('id="login-form"') &
 ok('내 응모함은 sitemap에 없음', !sitemap.includes('/mybox'));
 ok('목록 상단에 내 응모함 링크', indexHtml.includes('href="/mybox"'));
 ok('_headers에 내 응모함 noindex', /\/mybox\*[\s\S]*X-Robots-Tag: noindex/.test(fs.readFileSync(path.join(pub, '_headers'), 'utf8')));
+
+/* 6. 소셜 로그인(OAuth) · 관리자 화면 · 광고·회원제 */
+console.log('\n[6] 소셜 로그인·관리자·광고');
+
+function cookiesOf(res) {
+  const list = typeof res.headers.getSetCookie === 'function' ? res.headers.getSetCookie() : [res.headers.get('set-cookie') || ''];
+  return list.join('\n');
+}
+function cookieValue(res, name) {
+  const m = cookiesOf(res).match(new RegExp(`${name}=([^;,\n]*)`));
+  return m ? decodeURIComponent(m[1]) : '';
+}
+
+const bareEnv = { EVENTPICK_KV: kv, AUTH_SECRET: 'test-auth-secret-0123456789' };
+ok('OAuth 키가 없으면 세 제공자 모두 미설정', Object.values(providerStatus(bareEnv)).every((v) => v === false));
+res = await startOAuth({ request: new Request(`${ORIGIN}/api/auth/google`), env: bareEnv }, 'google');
+let loc = res.headers.get('location') || '';
+ok('키 없는 구글 로그인 → 대기 안내 302', res.status === 302 && loc.includes('/mybox?login=oauth_pending') && loc.includes('provider=google'), `${res.status} ${loc}`);
+res = await startOAuth({ request: new Request(`${ORIGIN}/api/auth/google?format=json`), env: bareEnv }, 'google');
+let payload2 = await res.json();
+ok('키 없는 구글 로그인 JSON → 503', res.status === 503 && payload2.error === 'oauth_pending', String(res.status));
+res = await startOAuth({ request: new Request(`${ORIGIN}/api/auth/google?next=https://evil.example`), env: bareEnv }, 'google');
+ok('로그인 후 이동 주소는 /mybox·/admin 만 허용', !(res.headers.get('location') || '').includes('evil.example'));
+
+const oauthEnv = {
+  ...bareEnv,
+  GOOGLE_CLIENT_ID: 'google-client-id', GOOGLE_CLIENT_SECRET: 'google-client-secret',
+  NAVER_CLIENT_ID: 'naver-client-id', NAVER_CLIENT_SECRET: 'naver-client-secret',
+  KAKAO_CLIENT_ID: 'kakao-client-id',
+};
+ok('키를 넣으면 제공자 3종 모두 설정됨', Object.values(providerStatus(oauthEnv)).every(Boolean));
+
+res = await startOAuth({ request: new Request(`${ORIGIN}/api/auth/google?next=/admin`), env: oauthEnv }, 'google');
+loc = res.headers.get('location') || '';
+const oauthState = new URL(loc).searchParams.get('state');
+ok('구글 로그인 시작 → accounts.google.com 302', res.status === 302 && loc.startsWith('https://accounts.google.com/o/oauth2/v2/auth'), loc.slice(0, 70));
+ok('구글 redirect_uri = 이벤트픽 콜백', new URL(loc).searchParams.get('redirect_uri') === `${ORIGIN}/api/auth/callback/google`);
+ok('상태 쿠키 HttpOnly·SameSite=Lax + /admin 복귀 표시', /HttpOnly/.test(cookiesOf(res)) && /SameSite=Lax/.test(cookiesOf(res)) && parseStateCookie(cookieValue(res, STATE_COOKIE)).next === '/admin');
+
+const realFetch = globalThis.fetch;
+function mockFetch(routes) {
+  globalThis.fetch = async (url) => {
+    const target = String(url);
+    for (const [key, value] of Object.entries(routes)) {
+      if (target.includes(key)) return new Response(JSON.stringify(value), { status: 200, headers: { 'content-type': 'application/json' } });
+    }
+    return new Response('{}', { status: 404 });
+  };
+}
+function callbackRequest(provider, state, nextCode = 'm') {
+  return new Request(`${ORIGIN}/api/auth/callback/${provider}?code=test-code&state=${state}`, {
+    headers: { cookie: `${STATE_COOKIE}=${state}.${nextCode}` },
+  });
+}
+
+mockFetch({
+  'oauth2.googleapis.com/token': { access_token: 'google-access-token' },
+  'openidconnect.googleapis.com': { sub: 'g-100', name: '구글테스터', email: 'gtest@example.com', picture: 'https://example.com/p.png' },
+});
+let cb = await oauthCallback({ request: callbackRequest('google', oauthState, 'a'), env: oauthEnv }, 'google');
+const googleToken = cookieValue(cb, 'ep_session');
+ok('구글 콜백 → /admin 복귀 + 세션 쿠키', cb.status === 302 && (cb.headers.get('location') || '').startsWith('/admin?login=joined') && !!googleToken, `${cb.status} ${cb.headers.get('location')}`);
+const googleProfile = JSON.parse(kv.map.get('USER:google:g-100') || 'null');
+ok('USER:google:<id> 프로필 자동 생성', !!googleProfile && googleProfile.provider === 'google' && googleProfile.sub === 'g-100' && googleProfile.name === '구글테스터');
+const googleUser = JSON.parse(kv.map.get(`user:${googleProfile && googleProfile.id}`) || 'null');
+ok('소셜 회원은 비밀번호 해시를 갖지 않음', !!googleUser && !googleUser.hash && googleUser.provider === 'google');
+res = await context(apiMe, 'GET', '/api/auth/me', { token: googleToken, origin: null });
+let socialMe = await res.json();
+ok('소셜 세션으로 /api/auth/me 200', res.status === 200 && socialMe.user.provider === 'google' && socialMe.user.role === 'member', JSON.stringify(socialMe));
+res = await context(apiList, 'GET', '/api/submissions', { token: googleToken, origin: null });
+ok('새 소셜 회원의 내 응모함은 비어 있음', (await res.json()).count === 0);
+res = await context(apiMe, 'GET', '/api/auth/me', { origin: null });
+ok('소셜 로그인 전에는 /api/auth/me 401', res.status === 401);
+
+const usersBefore = [...kv.map.keys()].filter((k) => k.startsWith('user:')).length;
+res = await startOAuth({ request: new Request(`${ORIGIN}/api/auth/google`), env: oauthEnv }, 'google');
+const secondState = new URL(res.headers.get('location')).searchParams.get('state');
+cb = await oauthCallback({ request: callbackRequest('google', secondState), env: oauthEnv }, 'google');
+ok('같은 구글 계정 재로그인 시 회원이 늘지 않음', [...kv.map.keys()].filter((k) => k.startsWith('user:')).length === usersBefore);
+ok('재로그인은 /mybox 로 복귀·login=ok', (cb.headers.get('location') || '').startsWith('/mybox?login=ok'));
+
+mockFetch({
+  'oauth2.googleapis.com/token': { access_token: 'google-access-token' },
+  'openidconnect.googleapis.com': { sub: 'g-200', name: '관리자소셜', email: 'boss@example.com' },
+});
+const adminSocialEnv = { ...oauthEnv, ADMIN_EMAILS: 'boss@example.com' };
+res = await startOAuth({ request: new Request(`${ORIGIN}/api/auth/google`), env: adminSocialEnv }, 'google');
+const bossState = new URL(res.headers.get('location')).searchParams.get('state');
+cb = await oauthCallback({ request: callbackRequest('google', bossState), env: adminSocialEnv }, 'google');
+const bossToken = cookieValue(cb, 'ep_session');
+res = await context(apiMe, 'GET', '/api/auth/me', { token: bossToken, origin: null });
+payload2 = await res.json();
+ok('ADMIN_EMAILS 로 지정한 소셜 계정은 관리자', res.status === 200 && payload2.user.role === 'admin', JSON.stringify(payload2.user || {}));
+
+mockFetch({
+  'nid.naver.com/oauth2.0/token': { access_token: 'naver-access-token' },
+  'openapi.naver.com': { resultcode: '00', response: { id: 'n-7', name: '네이버테스터', email: '', profile_image: '' } },
+});
+res = await startOAuth({ request: new Request(`${ORIGIN}/api/auth/naver`), env: oauthEnv }, 'naver');
+loc = res.headers.get('location') || '';
+const naverState = new URL(loc).searchParams.get('state');
+ok('네이버 로그인 시작 → nid.naver.com 302', res.status === 302 && loc.startsWith('https://nid.naver.com/oauth2.0/authorize'));
+cb = await oauthCallback({ request: callbackRequest('naver', naverState), env: oauthEnv }, 'naver');
+ok('네이버 콜백 → /mybox 복귀', (cb.headers.get('location') || '').startsWith('/mybox?login=joined'));
+const naverProfile = JSON.parse(kv.map.get('USER:naver:n-7') || 'null');
+ok('네이버 프로필(id)로 회원 저장', !!naverProfile && naverProfile.name === '네이버테스터');
+
+mockFetch({
+  'kauth.kakao.com/oauth/token': { access_token: 'kakao-access-token' },
+  'kapi.kakao.com': { id: 98765, kakao_account: { email: 'kakao@example.com', profile: { nickname: '카카오테스터' } } },
+});
+res = await startOAuth({ request: new Request(`${ORIGIN}/api/auth/kakao`), env: oauthEnv }, 'kakao');
+loc = res.headers.get('location') || '';
+const kakaoState = new URL(loc).searchParams.get('state');
+ok('카카오 로그인 시작 → kauth.kakao.com 302', res.status === 302 && loc.startsWith('https://kauth.kakao.com/oauth/authorize'));
+cb = await oauthCallback({ request: callbackRequest('kakao', kakaoState), env: oauthEnv }, 'kakao');
+ok('카카오 콜백 → /mybox 복귀', (cb.headers.get('location') || '').startsWith('/mybox?login=joined'));
+const kakaoProfile = JSON.parse(kv.map.get('USER:kakao:98765') || 'null');
+ok('카카오 프로필(회원번호)로 회원 저장', !!kakaoProfile && kakaoProfile.name === '카카오테스터');
+
+res = await oauthCallback({ request: new Request(`${ORIGIN}/api/auth/callback/google?code=x&state=forged`, { headers: { cookie: `${STATE_COOKIE}=other.m` } }), env: oauthEnv }, 'google');
+ok('state 가 다른 콜백은 거부(bad_state)', (res.headers.get('location') || '').includes('login=bad_state'));
+res = await oauthCallback({ request: new Request(`${ORIGIN}/api/auth/callback/naver?error=access_denied`, { headers: { cookie: `${STATE_COOKIE}=x.m` } }), env: oauthEnv }, 'naver');
+ok('사용자가 취소한 콜백 → cancelled 안내', (res.headers.get('location') || '').includes('login=cancelled'));
+globalThis.fetch = realFetch;
+
+/* 6-2. 관리자 API */
+res = await context(apiRegister, 'POST', '/api/auth/register', { body: { loginId: 'hijun67', password: 'Passw0rd!2345', name: '전한일' } });
+const adminToken = tokenOf(res);
+res = await context(apiMe, 'GET', '/api/auth/me', { token: adminToken, origin: null });
+const adminMe = await res.json();
+ok('주인 계정 hijun67 은 관리자 역할', res.status === 200 && adminMe.user.role === 'admin', JSON.stringify(adminMe.user || {}));
+const adminUserId = adminMe.user.id;
+
+res = await context(apiAdminOverview, 'GET', '/api/admin/overview', { origin: null });
+ok('미로그인 /api/admin/overview → 401', res.status === 401, String(res.status));
+res = await context(apiAdminMembers, 'GET', '/api/admin/members', { origin: null });
+ok('미로그인 /api/admin/members → 401', res.status === 401);
+res = await context(apiAdminSubs, 'GET', '/api/admin/submissions', { origin: null });
+ok('미로그인 /api/admin/submissions → 401', res.status === 401);
+res = await context(apiAdminImage, 'GET', '/api/admin/image?userId=x&id=y&idx=0', { origin: null });
+ok('미로그인 /api/admin/image → 401', res.status === 401);
+res = await context(apiAdminSettings, 'POST', '/api/admin/settings', { origin: null, body: { adsEnabled: false } });
+ok('미로그인 관리자 설정 변경 → 401', res.status === 401);
+res = await context(apiAdminOverview, 'GET', '/api/admin/overview', { token: tokenA, origin: null });
+ok('일반 회원 /api/admin/overview → 403', res.status === 403, String(res.status));
+res = await context(apiAdminMembers, 'GET', '/api/admin/members', { token: tokenA, origin: null });
+ok('일반 회원 회원 목록 → 403', res.status === 403);
+
+res = await context(apiAdminOverview, 'GET', '/api/admin/overview', { token: adminToken, origin: null });
+payload2 = await res.json();
+ok('관리자 overview → 200', res.status === 200, String(res.status));
+ok('overview 회원·응모 수', payload2.stats.members >= 5 && payload2.stats.admins >= 1, JSON.stringify(payload2.stats));
+ok('overview 에 소셜 제공자 상태', payload2.providers && typeof payload2.providers.google === 'boolean');
+ok('overview 최근 응모에 답변 전문 없음', Array.isArray(payload2.recent) && payload2.recent.every((r) => !('answer' in r)));
+
+res = await context(apiAdminMembers, 'GET', '/api/admin/members', { token: adminToken, origin: null });
+let members = (await res.json()).members;
+ok('회원 목록에 주인 계정(고정 관리자)', members.some((m) => m.loginId === 'hijun67' && m.role === 'admin' && m.roleSource === 'owner'), JSON.stringify(members.map((m) => [m.loginId, m.role, m.roleSource])));
+ok('회원 목록에 이메일·응모 건수', members.every((m) => 'email' in m && 'submissions' in m));
+
+res = await context(apiCreate, 'POST', '/api/submissions', { token: adminToken, body: { eventName: '관리자 증빙 테스트', appliedAt: '2026-12-05', images: [{ name: 'e.png', type: 'image/png', data: PNG }] } });
+const adminSubId = (await res.json()).item.id;
+res = await context(apiAdminImage, 'GET', `/api/admin/image?userId=${encodeURIComponent(adminUserId)}&id=${encodeURIComponent(adminSubId)}&idx=0`, { token: adminToken, origin: null });
+const adminImageBytes = new Uint8Array(await res.arrayBuffer());
+ok('관리자는 임의 회원의 증빙 이미지 조회 200', res.status === 200 && adminImageBytes.length > 50, String(res.status));
+res = await context(apiAdminImage, 'GET', `/api/admin/image?userId=${encodeURIComponent(adminUserId)}&id=${encodeURIComponent(adminSubId)}&idx=0`, { token: tokenA, origin: null });
+ok('일반 회원은 관리자 이미지 API 403', res.status === 403);
+res = await context(apiAdminSubs, 'GET', '/api/admin/submissions', { token: adminToken, origin: null });
+payload2 = await res.json();
+ok('전체 응모 현황에 회원별 기록', payload2.items.some((r) => r.userId === adminUserId && r.ownerName === '전한일'));
+ok('응모 목록 응답에 증빙 원본 데이터 없음', !JSON.stringify(payload2).includes('iVBORw0KGgo'));
+res = await context(apiAdminSub, 'GET', `/api/admin/submission?userId=${encodeURIComponent(adminUserId)}&id=${encodeURIComponent(adminSubId)}`, { token: adminToken, origin: null });
+ok('응모 단건 상세(관리자) 200', res.status === 200 && (await res.json()).item.eventName === '관리자 증빙 테스트');
+res = await context(apiAdminSub, 'GET', `/api/admin/submission?userId=${encodeURIComponent(adminUserId)}&id=${encodeURIComponent(adminSubId)}`, { token: tokenA, origin: null });
+ok('일반 회원 응모 단건 상세 → 403', res.status === 403);
+
+const betaId = members.find((m) => m.loginId === 'beta1').id;
+res = await context(apiAdminRole, 'POST', '/api/admin/role', { token: adminToken, body: { userId: betaId, role: 'admin' } });
+ok('관리자가 회원을 관리자로 지정 → 200', res.status === 200 && (await res.json()).member.role === 'admin');
+res = await context(apiMe, 'GET', '/api/auth/me', { token: tokenB, origin: null });
+ok('지정된 회원은 관리자 역할로 바뀜', (await res.json()).user.role === 'admin');
+res = await context(apiAdminOverview, 'GET', '/api/admin/overview', { token: tokenB, origin: null });
+ok('새 관리자는 overview 200', res.status === 200);
+res = await context(apiAdminRole, 'POST', '/api/admin/role', { token: adminToken, body: { userId: betaId, role: 'member' } });
+ok('관리자 권한 해제 → 200', res.status === 200);
+res = await context(apiAdminOverview, 'GET', '/api/admin/overview', { token: tokenB, origin: null });
+ok('해제된 회원은 다시 403', res.status === 403);
+res = await context(apiAdminRole, 'POST', '/api/admin/role', { token: adminToken, body: { userId: adminUserId, role: 'member' } });
+ok('주인 계정 권한은 해제 불가(400)', res.status === 400);
+res = await context(apiAdminRole, 'POST', '/api/admin/role', { token: tokenA, body: { userId: betaId, role: 'admin' } });
+ok('일반 회원은 권한 변경 불가(403)', res.status === 403);
+
+res = await context(apiAdminSettings, 'GET', '/api/admin/settings', { token: adminToken, origin: null });
+payload2 = await res.json();
+ok('관리자 설정 기본값(광고 켜짐)', res.status === 200 && payload2.settings.adsEnabled === true && payload2.client === ADSENSE_CLIENT);
+res = await context(apiAdminSettings, 'POST', '/api/admin/settings', { token: adminToken, body: { adsEnabled: false, adSlots: { top: '1234567890', mid: 'abc', detail: '' } } });
+payload2 = await res.json();
+ok('광고 설정 저장·슬롯 검증', res.status === 200 && payload2.settings.adsEnabled === false && payload2.settings.adSlots.top === '1234567890' && payload2.settings.adSlots.mid === '', JSON.stringify(payload2.settings));
+res = await context(apiSiteSettings, 'GET', '/api/site/settings', { origin: null });
+const siteSettingsText = await res.text();
+payload2 = JSON.parse(siteSettingsText);
+ok('공개 /api/site/settings 에 광고 상태·슬롯', res.status === 200 && payload2.adsEnabled === false && payload2.adSlots.top === '1234567890');
+ok('공개 설정 응답에 비밀값 없음', !/secret/i.test(siteSettingsText));
+res = await context(apiAdminSettings, 'POST', '/api/admin/settings', { token: tokenA, body: { adsEnabled: true } });
+ok('일반 회원은 광고 설정 변경 403', res.status === 403);
+
+res = await context(apiContact, 'POST', '/api/contact', { body: { name: '문의자', email: 'q@example.com', message: '내 계정과 응모 기록 삭제를 요청합니다.' } });
+ok('문의 접수 → 201', res.status === 201, String(res.status));
+res = await context(apiContact, 'POST', '/api/contact', { body: { name: '봇', email: '', message: '스팸 스팸 스팸', website: 'http://spam.example' } });
+ok('허니팟 문의는 조용히 무시', res.status === 200);
+res = await context(apiContact, 'POST', '/api/contact', { body: { message: '짧음' } });
+ok('짧은 문의 → 400', res.status === 400);
+res = await context(apiContact, 'POST', '/api/contact', { body: { message: '이메일 형식 오류 테스트', email: 'not-an-email' } });
+ok('잘못된 이메일 → 400', res.status === 400);
+res = await context(apiAdminContacts, 'GET', '/api/admin/contacts', { token: adminToken, origin: null });
+payload2 = await res.json();
+ok('관리자 문의 목록에 1건(허니팟 제외)', res.status === 200 && payload2.count === 1 && payload2.items[0].message.includes('삭제를 요청'), JSON.stringify(payload2.count));
+res = await context(apiAdminContacts, 'GET', '/api/admin/contacts', { origin: null });
+ok('미로그인 문의 목록 → 401', res.status === 401);
+
+/* 6-3. 광고·약관·관리자 정적 산출물 */
+console.log('\n[6-3] 광고·약관·관리자 산출물');
+const adsTxt = fs.readFileSync(path.join(pub, 'ads.txt'), 'utf8').trim();
+ok('ads.txt 게시자 ID', adsTxt === 'google.com, pub-9904013117542370, DIRECT, f08c47fec0942f0', adsTxt);
+const privacyHtml = fs.readFileSync(path.join(pub, 'privacy.html'), 'utf8');
+ok('개인정보처리방침 생성', privacyHtml.includes('개인정보처리방침') && privacyHtml.includes('Google AdSense') && privacyHtml.includes('ep_session'));
+ok('개인정보처리방침에 문의 접수 폼', privacyHtml.includes('id="contact-form"') && privacyHtml.includes('/api/contact'));
+ok('개인정보처리방침에 맞춤형 광고 끄기 안내', privacyHtml.includes('adssettings.google.com'));
+const termsHtml = fs.readFileSync(path.join(pub, 'terms.html'), 'utf8');
+ok('이용약관 생성', termsHtml.includes('이용약관') && termsHtml.includes('응모를 대신하지 않습니다'));
+ok('약관·방침에 자리표시자 없음', !/\{\{[A-Z_]+\}\}/.test(privacyHtml + termsHtml));
+const adminHtmlOut = fs.readFileSync(path.join(pub, 'admin.html'), 'utf8');
+ok('관리자 페이지·스크립트 생성', fs.existsSync(path.join(pub, 'admin.js')) && adminHtmlOut.includes('/admin.js'));
+ok('관리자 페이지 noindex', adminHtmlOut.includes('noindex'));
+ok('관리자 페이지에 회원 데이터 없음', !adminHtmlOut.includes('s_') && !adminHtmlOut.includes('Passw0rd'));
+ok('관리자 로그인·대시보드 UI', adminHtmlOut.includes('id="admin-login-form"') && adminHtmlOut.includes('id="admin-stats"') && adminHtmlOut.includes('data-panel="settings"'));
+ok('목록에 애드센스 스크립트·광고 자리', indexHtml.includes('ca-pub-9904013117542370') && indexHtml.includes('adsbygoogle.js') && indexHtml.includes('class="ad-slot'));
+ok('목록 푸터에 개인정보·약관 링크', indexHtml.includes('href="/privacy"') && indexHtml.includes('href="/terms"'));
+const detailNow = fs.readFileSync(path.join(pub, 'e', `${data[0].id}.html`), 'utf8');
+ok('상세 페이지에 광고 자리·관리자 아이콘', detailNow.includes('data-ad="detail"') && detailNow.includes('class="admin-link"'));
+ok('모든 공개 페이지에 관리자 아이콘(aria-label)', ['index.html', 'mybox.html', 'about.html', 'privacy.html', 'terms.html'].every((f) => /class="admin-link"[^>]*aria-label="관리자"/.test(fs.readFileSync(path.join(pub, f), 'utf8'))));
+ok('관리자 링크는 보이는 글자 없이 아이콘만', !/class="admin-link"[^>]*>[^<]*관리자/.test(fs.readFileSync(path.join(pub, 'index.html'), 'utf8')));
+ok('_headers 에 /admin noindex', /\/admin\*[\s\S]*X-Robots-Tag: noindex/.test(fs.readFileSync(path.join(pub, '_headers'), 'utf8')));
+ok('robots.txt 가 /admin·/mybox 를 막음', (() => { const r = fs.readFileSync(path.join(pub, 'robots.txt'), 'utf8'); return r.includes('Disallow: /admin') && r.includes('Disallow: /mybox'); })());
+const sitemapOut = fs.readFileSync(path.join(pub, 'sitemap.xml'), 'utf8');
+ok('sitemap 에 개인정보·약관 포함', sitemapOut.includes(`${'https://event-pick.pages.dev'}/privacy`) && sitemapOut.includes('https://event-pick.pages.dev/terms'));
+ok('sitemap 에 관리자·내 응모함 없음', !sitemapOut.includes('/admin') && !sitemapOut.includes('/mybox'));
+const myboxOut = fs.readFileSync(path.join(pub, 'mybox.html'), 'utf8');
+ok('내 응모함에 소셜 로그인 3종 버튼', ['google', 'naver', 'kakao'].every((p) => myboxOut.includes(`/api/auth/${p}?next=/mybox`)));
+ok('내 응모함 noindex 유지', myboxOut.includes('noindex'));
 
 console.log(`\n결과: ${pass}개 통과, ${fails.length}개 실패`);
 if (fails.length) {

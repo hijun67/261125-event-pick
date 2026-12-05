@@ -2,6 +2,7 @@ import {
   filterEvents, sortEvents, hotEvents, summarize, renderCard, renderRow, renderSpot, renderDetail,
   icsFor, todayKST,
 } from '/lib.mjs';
+import { mountAds } from '/ads.js';
 
 const LS = { theme: 'eventpick.theme.v1', view: 'eventpick.view.v1', saved: 'eventpick.saved.v1', done: 'eventpick.done.v1' };
 const state = {
@@ -144,7 +145,12 @@ function render() {
   const filtered = sortEvents(filterEvents(events, { ...state, saved, done }), state.sort);
   const opts = { saved, done };
   cardsEl.dataset.view = state.view;
-  cardsEl.innerHTML = filtered.map((ev) => (state.view === 'list' ? renderRow(ev, opts) : renderCard(ev, opts))).join('');
+  const parts = filtered.map((ev) => (state.view === 'list' ? renderRow(ev, opts) : renderCard(ev, opts)));
+  // 목록 중간(6번째 카드 뒤)에 광고 자리 하나 — 슬롯 ID가 설정되어 있을 때만 보입니다.
+  if (parts.length > 7) {
+    parts.splice(6, 0, `<aside class="ad-slot ad-mid" data-ad="mid" aria-label="광고" hidden><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-9904013117542370" data-ad-format="auto" data-full-width-responsive="true"></ins></aside>`);
+  }
+  cardsEl.innerHTML = parts.join('');
   const mine = state.status === '내 찜·참여완료';
   countEl.innerHTML = `전체 <b>${events.length}</b>건 중 <b>${filtered.length}</b>건 표시${mine ? ` · 찜 ${saved.size} · 참여완료 ${done.size}` : ''}`;
   const activeFilters = FILTER_KEYS.filter((k) => state[k] !== '전체').length;
@@ -158,6 +164,7 @@ function render() {
     : '조건에 맞는 이벤트가 없습니다. 검색어나 필터를 바꿔 보세요.';
   renderSpots();
   renderStats();
+  mountAds(cardsEl).catch(() => {});
 }
 
 function renderSpots() {
@@ -207,6 +214,7 @@ function openDetail(id) {
   const ev = events.find((x) => x.id === id);
   if (!ev) return;
   detailBody.innerHTML = renderDetail(ev, { saved, done });
+  mountAds(detailBody).catch(() => {});
   if (typeof dialog.showModal === 'function') {
     if (!dialog.open) dialog.showModal();
   } else {
@@ -266,6 +274,20 @@ $('#reset').addEventListener('click', () => {
 });
 
 /* ---------- 시작 ---------- */
+async function loadAccountChip() {
+  const chip = document.querySelector('#mybox-link');
+  if (!chip) return;
+  try {
+    const res = await fetch('/api/auth/me', { cache: 'no-store', credentials: 'same-origin' });
+    if (!res.ok) { chip.textContent = '🔐 로그인'; chip.title = '로그인하고 내 응모함을 사용하세요'; return; }
+    const body = await res.json();
+    const name = body.user && (body.user.name || body.user.loginId);
+    if (name) { chip.textContent = `🔐 ${name}님 응모함`; chip.title = '내 응모함 열기'; }
+  } catch (e) {
+    chip.textContent = '🔐 로그인';
+  }
+}
+
 async function boot() {
   try {
     const res = await fetch('/data/events.json', { cache: 'no-cache' });
@@ -283,3 +305,5 @@ async function boot() {
 }
 
 boot().then(() => console.log(`이벤트픽 · 기준일 ${todayKST()} · 총 ${events.length}건`));
+loadAccountChip();
+mountAds(document).catch(() => {});

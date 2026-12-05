@@ -1,17 +1,39 @@
-# 이벤트픽 (Event Pick) v2.3
+# 이벤트픽 (Event Pick) v2.4
 
 정부·지방자치단체·공공기관·기업이 **직접 공고한** 경품 이벤트 · 퀴즈 · 공모전을 한 보드에 모으는 사이트입니다.
 중계·목록 사이트는 수집하지 않고, 모든 항목의 `공식 원문` 버튼은 **주최가 운영하는 응모·공고 페이지**로 바로 연결됩니다.
 
 - 라이브: **https://event-pick.pages.dev** (Cloudflare Pages)
 - 저장소: `hijun67/261125-event-pick`
-- 기준일: 2026-12-04 (KST)
+- 기준일: 2026-12-05 (KST)
 
 ## 화면 캡처
 
 | 데스크톱 1440px | 모바일 390px | 상세 모달(모바일) |
 |---|---|---|
 | ![데스크톱](docs/screenshots/desktop-1440.png) | ![모바일](docs/screenshots/mobile-390.png) | ![상세](docs/screenshots/mobile-detail.png) |
+
+## v2.4에서 바뀐 것 — 소셜 로그인·회원제·광고·관리자
+
+1. **구글·네이버·카카오 로그인 + 자동 회원가입** — `/api/auth/{google,naver,kakao}` → `/api/auth/callback/{provider}`. 처음 로그인하면 `EVENTPICK_KV`에 회원 레코드(`user:<id>`)와 프로필(`USER:<provider>:<sub>`)이 함께 만들어지고, 14일 세션 쿠키(`ep_session`)가 발급됩니다. 기존 아이디·비밀번호 로그인은 그대로 남아 있어 주인 계정(`hijun67`)이 계속 접속할 수 있습니다. 키가 없는 제공자는 버튼이 ‘준비 중’으로 표시되고 사이트는 정상 동작합니다.
+2. **내 응모함은 로그인 회원 전용** — 로그인하면 목록 상단 메뉴가 `🔐 {이름}님 응모함`으로 바뀌고 `/mybox`에서 본인 기록만 다룹니다. 다른 회원의 응모·증빙 이미지는 주소를 알아도 열리지 않습니다(미로그인 401, 남의 id 404).
+3. **광고(AdSense)·약관** — `ads.txt`(`pub-9904013117542370`), 애드센스 스크립트, 반응형 슬롯(상단·목록 중간·상세 하단)을 넣었습니다. 슬롯 ID는 `/admin`에서 저장하면 재배포 없이 반영되고, 비어 있으면 자리가 숨겨져 빈 상자가 남지 않습니다. `/privacy`·`/terms`를 새로 만들었습니다(AdSense 쿠키·맞춤광고 끄기·보관 기간 포함).
+4. **관리자 화면 `/admin`** — 푸터 구석의 작은 자물쇠 아이콘(`aria-label="관리자"`)으로 들어갑니다. 관리자만 회원 목록·전체 회원의 응모 현황·증빙 이미지·광고/회원제 설정·접수 문의를 봅니다. 미로그인 `401`, 일반 회원 `403`이고, 페이지 HTML에는 회원 데이터가 담기지 않습니다. 관리자는 `hijun67`(고정)과 환경변수 `ADMIN_EMAILS`·`ADMIN_LOGIN_IDS`로 지정한 계정, 또는 관리자 화면에서 권한을 올린 회원입니다.
+5. **테스트 309개** — 소셜 로그인 3종의 state 검증·콜백·프로필 저장·재로그인 중복 방지(모의 fetch), 관리자 401/403·권한 변경·증빙 이미지 접근, 광고 설정·공개 설정, 문의 접수(허니팟·이메일 검증), 약관·광고·관리자 산출물 검사를 더했습니다.
+
+### Cloudflare Pages 환경변수
+
+| 이름 | 용도 |
+| --- | --- |
+| `AUTH_SECRET` | 세션·비밀번호 pepper (필수, 16자 이상) |
+| `GOOGLE_CLIENT_ID` / `GOOGLE_CLIENT_SECRET` | 구글 로그인 |
+| `NAVER_CLIENT_ID` / `NAVER_CLIENT_SECRET` | 네이버 로그인 |
+| `KAKAO_CLIENT_ID` / `KAKAO_CLIENT_SECRET` | 카카오 로그인(REST API 키 + 시크릿, 시크릿은 선택) |
+| `GOOGLE_REDIRECT_URI` / `NAVER_REDIRECT_URI` / `KAKAO_REDIRECT_URI` | (선택) 콜백 주소를 요청 origin 대신 고정값으로 |
+| `ADMIN_EMAILS` | (선택) 관리자로 지정할 소셜 계정 이메일 목록(쉼표) |
+| `ADMIN_LOGIN_IDS` | (선택) 관리자로 지정할 아이디 목록(쉼표, `hijun67`은 기본 포함) |
+
+각 콘솔의 콜백 주소: `https://event-pick.pages.dev/api/auth/callback/{google,naver,kakao}`. 네이버·카카오는 redirect_uri를 등록 값과 글자까지 비교하므로 위 주소를 그대로 등록해야 합니다.
 
 ## v2.3에서 바뀐 것 — 공식 소스 대폭 확장
 

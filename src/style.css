@@ -51,6 +51,7 @@
 }
 
 * { box-sizing: border-box; }
+[hidden] { display: none !important; }
 html, body { margin: 0; padding: 0; }
 body {
   font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
@@ -596,4 +597,135 @@ h1, h2, h3 { letter-spacing: -.025em; }
   .sub-card { padding: 12px; }
   .thumb { width: 88px; height: 66px; }
   .top-actions .mybox-link { padding: 6px 8px; font-size: 11.5px; }
+}
+
+/* ---------- 관리자 아이콘 (푸터 구석) ---------- */
+.admin-link {
+  position: absolute; right: 14px; bottom: 12px;
+  display: inline-grid; place-items: center; width: 28px; height: 28px;
+  border-radius: 9px; color: var(--muted); opacity: .45;
+  transition: opacity .15s ease, background .15s ease;
+}
+.admin-link:hover, .admin-link:focus-visible { opacity: 1; color: var(--ink); background: var(--surface-2); text-decoration: none; }
+
+/* ---------- 광고 자리 ---------- */
+.ad-slot { position: relative; margin: 16px auto; }
+.ad-slot[hidden] { display: none !important; }
+.ad-slot::before {
+  content: "광고"; position: absolute; top: -8px; left: 10px;
+  font-size: 9.5px; letter-spacing: .04em; font-weight: 700; color: var(--muted);
+  background: var(--paper); padding: 0 5px; border-radius: 4px;
+}
+.ad-slot .adsbygoogle { min-height: 0; }
+.ad-top { max-width: 1440px; margin: 4px auto 2px; }
+.ad-mid { grid-column: 1 / -1; margin: 2px 0 6px; }
+.ad-detail, .ad-bottom { margin: 18px 0 6px; }
+
+/* ---------- 소셜 로그인 ---------- */
+.social-login { display: grid; gap: 8px; }
+.social-btn {
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  border: 1px solid var(--line-strong); border-radius: 12px; background: var(--surface);
+  padding: 11px 14px; font-size: 14px; font-weight: 750; color: var(--ink);
+  transition: border-color .15s ease, background .15s ease;
+}
+.social-btn:hover { border-color: var(--ink-soft); background: var(--surface-2); text-decoration: none; }
+.social-icon {
+  display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%;
+  font-size: 11.5px; font-weight: 850; color: #fff; flex: 0 0 auto;
+}
+.social-btn.google .social-icon { background: #ea4335; }
+.social-btn.naver .social-icon { background: #03c75a; }
+.social-btn.kakao .social-icon { background: #fee500; color: #3c1e1e; }
+.social-btn.is-pending { opacity: .62; }
+.social-badge {
+  margin-left: 4px; font-size: 10px; font-weight: 800; color: var(--muted);
+  border: 1px solid var(--line-strong); border-radius: 999px; padding: 1px 7px;
+}
+.social-note { margin: 2px 0 0; font-size: 11.5px; color: var(--muted); line-height: 1.5; }
+.auth-or { display: flex; align-items: center; gap: 10px; margin: 14px 0; color: var(--muted); font-size: 11.5px; font-weight: 700; }
+.auth-or::before, .auth-or::after { content: ""; height: 1px; flex: 1; background: var(--line); }
+
+/* ---------- 개인정보처리방침·이용약관 ---------- */
+.legal-page { max-width: 920px; }
+.legal-summary {
+  margin: 16px 0 4px; padding: 14px 16px; border-radius: 14px;
+  background: var(--surface-2); border: 1px solid var(--line); font-size: 13.5px;
+}
+.legal-summary p { margin: 6px 0 0; }
+.legal-section { margin: 26px 0; }
+.legal-section h2 { margin: 0 0 10px; font-size: 18px; font-weight: 830; }
+.legal-section h3 { margin: 16px 0 6px; font-size: 14px; font-weight: 800; }
+.legal-section p { margin: 8px 0; font-size: 13.5px; }
+.legal-section ul { margin: 8px 0; padding-left: 18px; display: grid; gap: 6px; font-size: 13.5px; }
+.legal-table-wrap { margin: 10px 0; overflow-x: auto; }
+.legal-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+.legal-table th, .legal-table td { border: 1px solid var(--line); padding: 8px 10px; text-align: left; vertical-align: top; }
+.legal-table th { background: var(--surface-2); font-weight: 800; white-space: nowrap; }
+.legal-table code { font-size: 11.5px; background: var(--surface-2); padding: 1px 4px; border-radius: 4px; }
+.legal-note { font-size: 12px; color: var(--muted); }
+.legal-contact { border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; background: var(--surface); }
+.contact-form { display: grid; gap: 10px; margin-top: 10px; }
+.hp-field { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+/* ---------- 관리자 화면 ---------- */
+.admin-page { max-width: 1320px; }
+.admin-hero { margin-bottom: 16px; }
+.admin-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin: 6px 0 2px; }
+.admin-head h2 { margin: 0; font-size: 22px; }
+.admin-head p { margin: 2px 0 0; font-size: 12.5px; }
+.admin-stats { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; margin: 14px 0 18px; }
+.admin-tabs { display: flex; gap: 6px; flex-wrap: wrap; margin: 6px 0 14px; }
+.admin-tab {
+  border: 1px solid var(--line); background: var(--surface-2); color: var(--muted);
+  border-radius: 10px; padding: 7px 13px; font-size: 12.5px; font-weight: 750; cursor: pointer;
+}
+.admin-tab.is-on { background: var(--surface); color: var(--ink); border-color: var(--line-strong); box-shadow: var(--shadow-sm); }
+.admin-card {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 16px;
+  padding: 14px 16px; margin-bottom: 14px; box-shadow: var(--shadow-sm);
+}
+.admin-card h3 { margin: 0 0 10px; font-size: 14.5px; font-weight: 820; }
+.admin-card-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; }
+.admin-card-head h3 { margin: 0; }
+.admin-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.admin-hint { margin: 8px 0 0; font-size: 11.5px; color: var(--muted); line-height: 1.55; }
+.admin-input {
+  border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink);
+  border-radius: 9px; padding: 7px 10px; font: inherit; font-size: 12.5px; min-width: 0;
+}
+.admin-table-wrap { overflow-x: auto; }
+.admin-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+.admin-table th, .admin-table td { border-bottom: 1px solid var(--line); padding: 8px 8px; text-align: left; vertical-align: top; }
+.admin-table th { color: var(--muted); font-size: 11px; font-weight: 800; white-space: nowrap; background: var(--surface-2); }
+.admin-table td small { display: block; font-size: 10.5px; color: var(--muted); }
+.admin-table .nowrap { white-space: nowrap; }
+.admin-table .admin-wide { min-width: 220px; }
+.admin-empty { text-align: center; color: var(--muted); padding: 18px 0; font-size: 12.5px; }
+.role-badge {
+  display: inline-block; font-size: 10px; font-weight: 850; color: var(--accent-2);
+  border: 1px solid color-mix(in srgb, var(--accent-2) 40%, var(--line)); border-radius: 999px; padding: 1px 7px;
+}
+.provider-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 7px; }
+.provider-list li { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 12.5px; border-bottom: 1px dashed var(--line); padding-bottom: 6px; }
+.provider-list b.is-on { color: var(--live); }
+.provider-list b.is-off { color: var(--muted); font-weight: 700; }
+.switch-row { display: flex; align-items: flex-start; gap: 10px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface-2); margin-bottom: 10px; cursor: pointer; }
+.switch-row input { width: 18px; height: 18px; margin-top: 2px; }
+.switch-row b { display: block; font-size: 13.5px; }
+.switch-row small { display: block; font-size: 11.5px; color: var(--muted); }
+.contact-list { display: grid; gap: 10px; }
+.contact-item { border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; background: var(--surface-2); }
+.contact-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 12.5px; }
+.contact-head .muted { margin-left: auto; font-size: 11px; }
+.contact-body { margin: 8px 0 0; font-size: 13px; white-space: pre-wrap; overflow-wrap: anywhere; }
+
+@media (max-width: 980px) {
+  .admin-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .admin-cols { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+  .admin-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .admin-link { right: 8px; bottom: 8px; }
+  .site-foot { padding-bottom: 48px; }
 }

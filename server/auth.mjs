@@ -108,6 +108,18 @@ export function storeOf(env) {
     async putText(key, value, opts) {
       await kv.put(key, String(value), opts);
     },
+    // 관리자 화면의 회원·응모 현황처럼 접두어로 키를 훑어야 할 때 (KV list API)
+    async list(prefix, limit = 1000) {
+      if (typeof kv.list !== 'function') return [];
+      const names = [];
+      let cursor;
+      do {
+        const page = await kv.list({ prefix, cursor, limit: Math.max(1, Math.min(1000, limit - names.length)) });
+        for (const key of page.keys || []) names.push(key.name);
+        cursor = page.list_complete ? undefined : page.cursor;
+      } while (cursor && names.length < limit);
+      return names;
+    },
   };
 }
 
@@ -134,9 +146,45 @@ export function validateRegistration(input = {}) {
   return { errors, loginId, password, name, email };
 }
 
-export function publicUser(user) {
+/* ---------- 관리자 ---------- */
+
+// 비밀번호 계정 'hijun67'은 이 사이트의 주인 계정이라 항상 관리자입니다.
+// 그 밖의 관리자는 Cloudflare 환경변수 ADMIN_LOGIN_IDS·ADMIN_EMAILS 로 지정하거나,
+// 관리자 화면에서 다른 회원의 role을 'admin'으로 올려 지정합니다(ADMIN_*/role 은 저장소에만 있음).
+export const PRIMARY_ADMIN_LOGIN = 'hijun67';
+
+function csvSet(value) {
+  return new Set(String(value || '').split(',').map((s) => s.trim().toLowerCase()).filter(Boolean));
+}
+
+export function adminLogins(env) {
+  const set = csvSet(env && env.ADMIN_LOGIN_IDS);
+  set.add(PRIMARY_ADMIN_LOGIN);
+  return set;
+}
+
+export function adminEmails(env) {
+  return csvSet(env && env.ADMIN_EMAILS);
+}
+
+export function isAdminUser(user, env) {
+  if (!user) return false;
+  if (user.role === 'admin') return true;
+  if (adminLogins(env).has(normalizeLogin(user.loginId))) return true;
+  if (user.email && adminEmails(env).has(String(user.email).toLowerCase())) return true;
+  return false;
+}
+
+export function publicUser(user, env) {
   if (!user) return null;
-  return { loginId: user.loginId, name: user.name || user.loginId, createdAt: user.createdAt };
+  return {
+    id: user.id,
+    loginId: user.loginId,
+    name: user.name || user.loginId,
+    provider: user.provider || 'local',
+    role: isAdminUser(user, env) ? 'admin' : 'member',
+    createdAt: user.createdAt,
+  };
 }
 
 export async function findUserByLogin(store, loginId) {
@@ -170,6 +218,93 @@ export async function createUser(store, { loginId, password, name, email }, secr
   await store.putText(`login:${login}`, id);
   if (user.email) await store.putText(`email:${user.email}`, id);
   return { user };
+}
+
+/* ---------- 소셜 로그인 회원 (자동 회원가입) ---------- */
+
+const SOCIAL_PROVIDERS = new Set(['google', 'naver', 'kakao']);
+
+export function socialLoginId(provider, sub, secret) {
+  // 소셜 계정의 로그인 아이디는 provider + sub 해시로만 만듭니다(원문 식별자를 아이디에 남기지 않음).
+  return hmacHex(secret, `sub:${provider}:${sub}`).then((h) => `s_${provider}_${h.slice(0, 16)}`);
+}
+
+/**
+ * 구글·네이버·카카오 로그인 콜백에서 부르는 회원 저장.
+ * - 처음 로그인하면 user:<id> 회원 레코드와 USER:<provider>:<sub> 프로필을 함께 만들어 회원가입 처리합니다.
+ * - 다시 로그인하면 같은 회원(id)으로 이름·이메일·사진만 갱신합니다.
+ */
+export async function upsertSocialUser(store, { provider, sub, name, email, picture }, secret) {
+  const p = String(provider || '').toLowerCase();
+  if (!SOCIAL_PROVIDERS.has(p)) throw new Error('unknown social provider');
+  const socialId = String(sub || '').trim();
+  if (!socialId) throw new Error('missing social subject');
+
+  const profileKey = `USER:${p}:${socialId}`;
+  const existingProfile = await store.get(profileKey);
+  const now = new Date().toISOString();
+  let user = existingProfile && existingProfile.id ? await store.get(`user:${existingProfile.id}`) : null;
+  const cleanName = String(name || '').trim().slice(0, 40);
+  const cleanEmail = String(email || '').trim().toLowerCase().slice(0, 120);
+  const cleanPicture = /^https?:\/\//.test(String(picture || '')) ? String(picture).slice(0, 500) : '';
+
+  if (!user) {
+    const id = randomId('u_');
+    user = {
+      id,
+      loginId: await socialLoginId(p, socialId, secret),
+      name: cleanName || `${p} 사용자`,
+      email: cleanEmail,
+      provider: p,
+      sub: socialId,
+      picture: cleanPicture,
+      social: true,
+      createdAt: now,
+    };
+  } else {
+    user = {
+      ...user,
+      name: cleanName || user.name,
+      email: cleanEmail || user.email || '',
+      picture: cleanPicture || user.picture || '',
+      updatedAt: now,
+    };
+  }
+  await store.put(`user:${user.id}`, user);
+
+  const profile = {
+    ...(existingProfile || {}),
+    id: user.id,
+    provider: p,
+    sub: socialId,
+    name: user.name,
+    email: user.email || '',
+    picture: user.picture || '',
+    role: (existingProfile && existingProfile.role) || user.role || 'member',
+    createdAt: (existingProfile && existingProfile.createdAt) || now,
+    updatedAt: now,
+  };
+  await store.put(profileKey, profile);
+  // 관리자 화면의 회원 목록·현황이 소셜 프로필에서 바로 읽히도록 user:<id> 레코드에도 role을 맞춥니다.
+  if (user.role !== profile.role) {
+    user = { ...user, role: profile.role };
+    await store.put(`user:${user.id}`, user);
+  }
+  return { user, profile, created: !existingProfile };
+}
+
+/** 관리자 화면에서 다른 회원의 관리자 권한을 켜고 끌 때 사용합니다. */
+export async function setUserRole(store, userId, role) {
+  const user = await store.get(`user:${userId}`);
+  if (!user) return null;
+  const next = { ...user, role: role === 'admin' ? 'admin' : 'member', updatedAt: new Date().toISOString() };
+  await store.put(`user:${userId}`, next);
+  if (next.provider && next.sub && next.provider !== 'local') {
+    const key = `USER:${next.provider}:${next.sub}`;
+    const profile = await store.get(key);
+    if (profile) await store.put(key, { ...profile, role: next.role, updatedAt: next.updatedAt });
+  }
+  return next;
 }
 
 export async function verifyPassword(user, password, secret) {

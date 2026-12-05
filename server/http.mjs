@@ -28,6 +28,19 @@ export function fail(status, code, message, extra = {}) {
   return json({ ok: false, error: code, message, ...extra }, status);
 }
 
+/** 모든 API 핸들러를 감싸 ApiError 를 그대로 JSON으로, 예상 못 한 오류는 503으로 돌려줍니다. */
+export function guard(handler) {
+  return async (ctx) => {
+    try {
+      return await handler(ctx);
+    } catch (err) {
+      if (err instanceof ApiError) return apiErrorResponse(err);
+      console.error('handler failed', err && err.message);
+      return fail(503, 'service_unavailable', '잠시 후 다시 시도해 주세요.');
+    }
+  };
+}
+
 export function apiErrorResponse(err) {
   if (err instanceof ApiError) return fail(err.status, err.code, err.message, err.extra);
   console.error('api error', err);

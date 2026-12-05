@@ -2,7 +2,7 @@
 // 테스트도 같은 함수를 호출하므로, 검증한 동작과 배포본의 동작이 같습니다.
 
 import {
-  ApiError, apiErrorResponse, clientIp, fail, isSameOrigin, json, readCookie, readJson,
+  ApiError, clientIp, guard, isSameOrigin, json, readCookie, readJson,
   sessionCookie, clearedSessionCookie,
 } from './http.mjs';
 import {
@@ -13,18 +13,6 @@ import {
 import {
   createForUser, deleteForUser, getForUser, imageForUser, listForUser, updateForUser,
 } from './submissions.mjs';
-
-function guard(handler) {
-  return async (ctx) => {
-    try {
-      return await handler(ctx);
-    } catch (err) {
-      if (err instanceof ApiError) return apiErrorResponse(err);
-      console.error('handler failed', err && err.message);
-      return fail(503, 'service_unavailable', '잠시 후 다시 시도해 주세요.');
-    }
-  };
-}
 
 function assertSameOrigin(request) {
   if (!isSameOrigin(request)) throw new ApiError(403, 'forbidden_origin', '허용되지 않은 요청입니다.');
@@ -52,7 +40,7 @@ export const register = guard(async (ctx) => {
     throw new ApiError(409, result.error, result.message);
   }
   const token = await createSession(store, result.user.id, secret);
-  return json({ ok: true, user: publicUser(result.user) }, 201, {
+  return json({ ok: true, user: publicUser(result.user, ctx.env) }, 201, {
     'set-cookie': sessionCookie(SESSION_COOKIE, token, sessionMaxAge()),
   });
 });
@@ -80,7 +68,7 @@ export const login = guard(async (ctx) => {
   }
   await clearLoginFailures(store, rate.key);
   const token = await createSession(store, user.id, secret);
-  return json({ ok: true, user: publicUser(user) }, 200, {
+  return json({ ok: true, user: publicUser(user, ctx.env) }, 200, {
     'set-cookie': sessionCookie(SESSION_COOKIE, token, sessionMaxAge()),
   });
 });
@@ -100,7 +88,7 @@ export const logout = guard(async (ctx) => {
 
 export const me = guard(async (ctx) => {
   const { user } = await requireUser(ctx);
-  return json({ ok: true, user: publicUser(user) });
+  return json({ ok: true, user: publicUser(user, ctx.env) });
 });
 
 /* ---------- /api/submissions ---------- */
