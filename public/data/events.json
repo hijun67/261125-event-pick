@@ -1,19 +1,19 @@
 {
- "updatedAt": "2026-12-05",
- "basisDate": "2026-12-05",
- "count": 148,
+ "updatedAt": "2026-12-06",
+ "basisDate": "2026-12-06",
+ "count": 146,
  "summary": {
-  "total": 148,
-  "soon": 14,
+  "total": 146,
+  "soon": 16,
   "gov": 7,
   "publicOrg": 10,
-  "corp": 131,
+  "corp": 129,
   "contest": 2,
   "byPrize": {
    "상품권·페이": 52,
    "기프티콘": 13,
    "현물·전자기기": 7,
-   "상금·시상": 4,
+   "상금·시상": 2,
    "기타": 72
   }
  },
@@ -49,7 +49,7 @@
    "winners": "100명",
    "entryType": "설문·투표",
    "prizeType": "상품권·페이",
-   "dday": 1,
+   "dday": 0,
    "status": "마감임박"
   },
   {
@@ -83,7 +83,7 @@
    "winners": "5명",
    "entryType": "퀴즈·퍼즐",
    "prizeType": "기프티콘",
-   "dday": 1,
+   "dday": 0,
    "status": "마감임박"
   },
   {
@@ -122,7 +122,7 @@
    "difficulty": "1분 간편",
    "entryType": "단순응모",
    "prizeType": "상품권·페이",
-   "dday": 1,
+   "dday": 0,
    "status": "마감임박"
   },
   {
@@ -162,7 +162,7 @@
    "sourceLabel": "재정경제부 보도자료·모두의 광장 설문(네이버 폼)",
    "entryType": "공모·제출",
    "prizeType": "기프티콘",
-   "dday": 1,
+   "dday": 0,
    "status": "마감임박"
   },
   {
@@ -192,14 +192,14 @@
     "서울시보건환경연구원 운영기획부"
    ],
    "note": "",
-   "verifiedAt": "2026-12-05",
+   "verifiedAt": "2026-12-06",
    "addedAt": "2026-11-26T13:31:26.406Z",
    "source": "자동수집",
    "sourceLabel": "내 손안에 서울 이벤트",
    "sourceId": "seoul-event",
    "entryType": "댓글·참여인증",
    "prizeType": "상품권·페이",
-   "dday": 1,
+   "dday": 0,
    "status": "마감임박"
   },
   {
@@ -224,14 +224,14 @@
     "배스킨라빈스"
    ],
    "note": "",
-   "verifiedAt": "2026-12-05",
+   "verifiedAt": "2026-12-06",
    "addedAt": "2026-12-04T03:33:46.441Z",
    "source": "자동수집",
    "sourceLabel": "배스킨라빈스 이벤트",
    "sourceId": "baskin-robbins",
    "entryType": "단순응모",
    "prizeType": "기타",
-   "dday": 1,
+   "dday": 0,
    "status": "마감임박"
   },
   {
@@ -257,14 +257,14 @@
     "한국관광공사"
    ],
    "note": "",
-   "verifiedAt": "2026-12-05",
+   "verifiedAt": "2026-12-06",
    "addedAt": "2026-11-26T13:31:35.006Z",
    "source": "자동수집",
    "sourceLabel": "관광e배움터 이벤트",
    "sourceId": "touredu-kto-event",
    "entryType": "댓글·참여인증",
    "prizeType": "기타",
-   "dday": 3,
+   "dday": 2,
    "status": "마감임박"
   },
   {
@@ -289,14 +289,14 @@
     "배스킨라빈스"
    ],
    "note": "",
-   "verifiedAt": "2026-12-05",
+   "verifiedAt": "2026-12-06",
    "addedAt": "2026-12-04T03:33:46.441Z",
    "source": "자동수집",
    "sourceLabel": "배스킨라빈스 이벤트",
    "sourceId": "baskin-robbins",
    "entryType": "단순응모",
    "prizeType": "기타",
-   "dday": 4,
+   "dday": 3,
    "status": "마감임박"
   },
   {
@@ -334,7 +334,7 @@
    "winners": "50명",
    "entryType": "댓글·참여인증",
    "prizeType": "현물·전자기기",
-   "dday": 5,
+   "dday": 4,
    "status": "마감임박"
   },
   {
@@ -361,14 +361,14 @@
     "서울특별시 체육정책과"
    ],
    "note": "",
-   "verifiedAt": "2026-12-05",
+   "verifiedAt": "2026-12-06",
    "addedAt": "2026-12-01T22:05:56.667Z",
    "source": "자동수집",
    "sourceLabel": "내 손안에 서울 공모전",
    "sourceId": "seoul-contest",
    "entryType": "공모·제출",
    "prizeType": "기타",
-   "dday": 5,
+   "dday": 4,
    "status": "마감임박"
   },
   {
@@ -393,14 +393,14 @@
     "통일부"
    ],
    "note": "",
-   "verifiedAt": "2026-12-05",
+   "verifiedAt": "2026-12-06",
    "addedAt": "2026-12-01T22:05:57.452Z",
    "source": "자동수집",
    "sourceLabel": "모두의 광장 설문 목록",
    "sourceId": "modu-square-survey",
    "entryType": "설문·투표",
    "prizeType": "상품권·페이",
-   "dday": 5,
+   "dday": 4,
    "status": "마감임박"
   },
   {
@@ -425,14 +425,14 @@
     "배스킨라빈스"
    ],
    "note": "",
-   "verifiedAt": "2026-12-05",
+   "verifiedAt": "2026-12-06",
    "addedAt": "2026-12-04T03:33:46.441Z",
    "source": "자동수집",
    "sourceLabel": "배스킨라빈스 이벤트",
    "sourceId": "baskin-robbins",
    "entryType": "단순응모",
    "prizeType": "기타",
-   "dday": 5,
+   "dday": 4,
    "status": "마감임박"
   },
   {
@@ -472,7 +472,7 @@
    "difficulty": "1분 간편",
    "entryType": "퀴즈·퍼즐",
    "prizeType": "상품권·페이",
-   "dday": 6,
+   "dday": 5,
    "status": "마감임박"
   },
   {
@@ -497,14 +497,14 @@
     "건강보험심사평가원"
    ],
    "note": "",
-   "verifiedAt": "2026-12-05",
+   "verifiedAt": "2026-12-06",
    "addedAt": "2026-12-02T22:15:19.737Z",
    "source": "자동수집",
    "sourceLabel": "모두의 광장 설문 목록",
    "sourceId": "modu-square-survey",
    "entryType": "퀴즈·퍼즐",
    "prizeType": "상품권·페이",
-   "dday": 6,
+   "dday": 5,
    "status": "마감임박"
   },
   {
@@ -541,8 +541,8 @@
    "source": "공식 확인",
    "entryType": "단순응모",
    "prizeType": "기프티콘",
-   "dday": 8,
-   "status": "진행중"
+   "dday": 7,
+   "status": "마감임박"
   },
   {
    "id": "auto-fa696eae5b",
@@ -561,7 +561,7 @@
     "한국관광공사"
    ],
    "note": "",
-   "verifiedAt": "2026-12-05",
+   "verifiedAt": "2026-12-06",
    "addedAt": "2026-11-24T23:57:43.668Z",
    "source": "자동수집",
    "sourceLabel": "관광e배움터 이벤트",
@@ -574,8 +574,8 @@
    "target": "",
    "entryType": "단순응모",
    "prizeType": "기타",
-   "dday": 8,
-   "status": "진행중"
+   "dday": 7,
+   "status": "마감임박"
   },
   {
    "id": "auto-25e4b714a0",
@@ -599,14 +599,14 @@
     "한국지능정보사회진흥원"
    ],
    "note": "",
-   "verifiedAt": "2026-12-05",
+   "verifiedAt": "2026-12-06",
    "addedAt": "2026-12-02T22:06:12.082Z",
    "source": "자동수집",
    "sourceLabel": "모두의 광장 설문 목록",
    "sourceId": "modu-square-survey",
    "entryType": "설문·투표",
    "prizeType": "기타",
-   "dday": 9,
+   "dday": 8,
    "status": "진행중"
   },
   {
@@ -643,7 +643,7 @@
    "source": "공식 확인",
    "entryType": "댓글·참여인증",
    "prizeType": "상품권·페이",
-   "dday": 10,
+   "dday": 9,
    "status": "진행중"
   },
   {
@@ -668,14 +668,14 @@
     "KB국민카드"
    ],
    "note": "",
-   "verifiedAt": "2026-12-05",
+   "verifiedAt": "2026-12-06",
    "addedAt": "2026-12-04T03:36:33.119Z",
    "source": "자동수집",
    "sourceLabel": "KB국민카드 진행 이벤트",
    "sourceId": "kb-card",
    "entryType": "단순응모",
    "prizeType": "상품권·페이",
-   "dday": 10,
+   "dday": 9,
    "status": "진행중"
   },
   {
@@ -700,14 +700,14 @@
     "배스킨라빈스"
    ],
    "note": "",
-   "verifiedAt": "2026-12-05",
+   "verifiedAt": "2026-12-06",
    "addedAt": "2026-12-04T22:06:56.292Z",
    "source": "자동수집",
    "sourceLabel": "배스킨라빈스 이벤트",
    "sourceId": "baskin-robbins",
    "entryType": "단순응모",
    "prizeType": "기타",
-   "dday": 10,
+   "dday": 9,
    "status": "진행중"
   },
   {
@@ -732,14 +732,14 @@
     "한국지능정보사회진흥원"
    ],
    "note": "",
-   "verifiedAt": "2026-12-05",
+   "verifiedAt": "2026-12-06",
    "addedAt": "2026-12-02T22:06:12.082Z",
    "source": "자동수집",
    "sourceLabel": "모두의 광장 설문 목록",
    "sourceId": "modu-square-survey",
    "entryType": "퀴즈·퍼즐",
    "prizeType": "기타",
-   "dday": 11,
+   "dday": 10,
    "status": "진행중"
   },
   {
@@ -764,14 +764,14 @@
     "배스킨라빈스"
    ],
    "note": "",
-   "verifiedAt": "2026-12-05",
+   "verifiedAt": "2026-12-06",
    "addedAt": "2026-12-04T03:33:46.441Z",
    "source": "자동수집",
    "sourceLabel": "배스킨라빈스 이벤트",
    "sourceId": "baskin-robbins",
    "entryType": "단순응모",
    "prizeType": "기타",
-   "dday": 11,
+   "dday": 10,
    "status": "진행중"
   },
   {
@@ -811,7 +811,7 @@
    "difficulty": "1분 간편",
    "entryType": "댓글·참여인증",
    "prizeType": "기타",
-   "dday": 13,
+   "dday": 12,
    "status": "진행중"
   },
   {
@@ -837,14 +837,14 @@
     "서울특별시 식품정책과"
    ],
    "note": "",
-   "verifiedAt": "2026-12-05",
+   "verifiedAt": "2026-12-06",
    "addedAt": "2026-11-26T13:32:23.711Z",
    "source": "자동수집",
    "sourceLabel": "내 손안에 서울 이벤트",
    "sourceId": "seoul-event",
    "entryType": "단순응모",
    "prizeType": "기타",
-   "dday": 13,
+   "dday": 12,
    "status": "진행중"
   },
   {
@@ -869,14 +869,14 @@
     "KB국민카드"
    ],
    "note": "",
-   "verifiedAt": "2026-12-05",
+   "verifiedAt": "2026-12-06",
    "addedAt": "2026-12-04T03:36:33.119Z",
    "source": "자동수집",
    "sourceLabel": "KB국민카드 진행 이벤트",
    "sourceId": "kb-card",
    "entryType": "단순응모",
    "prizeType": "기타",
-   "dday": 13,
+   "dday": 12,
    "status": "진행중"
   },
   {
@@ -901,14 +901,14 @@
     "알라딘"
    ],
    "note": "",
-   "verifiedAt": "2026-12-05",
+   "verifiedAt": "2026-12-06",
    "addedAt": "2026-12-04T03:33:46.886Z",
    "source": "자동수집",
    "sourceLabel": "알라딘 이벤트",
    "sourceId": "aladin-event",
    "entryType": "단순응모",
    "prizeType": "상품권·페이",
-   "dday": 13,
+   "dday": 12,
    "status": "진행중"
   },
   {
@@ -939,14 +939,14 @@
     "서울AI재단"
    ],
    "note": "",
-   "verifiedAt": "2026-12-05",
+   "verifiedAt": "2026-12-06",
    "addedAt": "2026-11-26T13:32:23.711Z",
    "source": "자동수집",
    "sourceLabel": "내 손안에 서울 이벤트",
    "sourceId": "seoul-event",
    "entryType": "단순응모",
    "prizeType": "기타",
-   "dday": 15,
+   "dday": 14,
    "status": "진행중"
   },
   {
@@ -971,14 +971,14 @@
     "KB국민카드"
    ],
    "note": "",
-   "verifiedAt": "2026-12-05",
+   "verifiedAt": "2026-12-06",
    "addedAt": "2026-12-04T03:36:33.119Z",
    "source": "자동수집",
    "sourceLabel": "KB국민카드 진행 이벤트",
    "sourceId": "kb-card",
    "entryType": "단순응모",
    "prizeType": "기타",
-   "dday": 15,
+   "dday": 14,
    "status": "진행중"
   },
   {
@@ -1003,14 +1003,14 @@
     "KB국민카드"
    ],
    "note": "",
-   "verifiedAt": "2026-12-05",
+   "verifiedAt": "2026-12-06",
    "addedAt": "2026-12-04T03:36:33.119Z",
    "source": "자동수집",
    "sourceLabel": "KB국민카드 진행 이벤트",
    "sourceId": "kb-card",
    "entryType": "단순응모",
    "prizeType": "기타",
-   "dday": 15,
+   "dday": 14,
    "status": "진행중"
   },
   {
@@ -1035,14 +1035,14 @@
     "알라딘"
    ],
    "note": "",
-   "verifiedAt": "2026-12-05",
+   "verifiedAt": "2026-12-06",
    "addedAt": "2026-12-04T03:33:46.886Z",
    "source": "자동수집",
    "sourceLabel": "알라딘 이벤트",
    "sourceId": "aladin-event",
    "entryType": "단순응모",
    "prizeType": "기타",
-   "dday": 15,
+   "dday": 14,
    "status": "진행중"
   },
   {
@@ -1076,7 +1076,7 @@
    "winners": "3명",
    "entryType": "퀴즈·퍼즐",
    "prizeType": "기프티콘",
-   "dday": 16,
+   "dday": 15,
    "status": "진행중"
   },
   {
@@ -1113,7 +1113,7 @@
    "source": "공식 확인",
    "entryType": "퀴즈·퍼즐",
    "prizeType": "상품권·페이",
-   "dday": 16,
+   "dday": 15,
    "status": "진행중"
   },
   {
@@ -1146,7 +1146,7 @@
    "sourceLabel": "부산시보 이벤트",
    "entryType": "퀴즈·퍼즐",
    "prizeType": "상품권·페이",
-   "dday": 19,
+   "dday": 18,
    "status": "진행중"
   },
   {
@@ -1186,7 +1186,7 @@
    "difficulty": "인증·공모",
    "entryType": "단순응모",
    "prizeType": "상품권·페이",
-   "dday": 20,
+   "dday": 19,
    "status": "진행중"
   },
   {
@@ -1211,14 +1211,14 @@
     "알라딘"
    ],
    "note": "",
-   "verifiedAt": "2026-12-05",
+   "verifiedAt": "2026-12-06",
    "addedAt": "2026-12-04T03:33:46.886Z",
    "source": "자동수집",
    "sourceLabel": "알라딘 이벤트",
    "sourceId": "aladin-event",
    "entryType": "단순응모",
    "prizeType": "기타",
-   "dday": 20,
+   "dday": 19,
    "status": "진행중"
   },
   {
@@ -1243,14 +1243,14 @@
     "배스킨라빈스"
    ],
    "note": "",
-   "verifiedAt": "2026-12-05",
+   "verifiedAt": "2026-12-06",
    "addedAt": "2026-12-04T03:33:46.441Z",
    "source": "자동수집",
    "sourceLabel": "배스킨라빈스 이벤트",
    "sourceId": "baskin-robbins",
    "entryType": "단순응모",
    "prizeType": "기타",
-   "dday": 21,
+   "dday": 20,
    "status": "진행중"
   },
   {
@@ -1275,14 +1275,14 @@
     "배스킨라빈스"
    ],
    "note": "",
-   "verifiedAt": "2026-12-05",
+   "verifiedAt": "2026-12-06",
    "addedAt": "2026-12-04T03:33:46.441Z",
    "source": "자동수집",
    "sourceLabel": "배스킨라빈스 이벤트",
    "sourceId": "baskin-robbins",
    "entryType": "단순응모",
    "prizeType": "기타",
-   "dday": 22,
+   "dday": 21,
    "status": "진행중"
   },
   {
@@ -1307,14 +1307,14 @@
     "알라딘"
    ],
    "note": "",
-   "verifiedAt": "2026-12-05",
+   "verifiedAt": "2026-12-06",
    "addedAt": "2026-12-04T03:33:46.886Z",
    "source": "자동수집",
    "sourceLabel": "알라딘 이벤트",
    "sourceId": "aladin-event",
    "entryType": "단순응모",
    "prizeType": "현물·전자기기",
-   "dday": 25,
+   "dday": 24,
    "status": "진행중"
   },
   {
@@ -1339,14 +1339,14 @@
     "알라딘"
    ],
    "note": "",
-   "verifiedAt": "2026-12-05",
+   "verifiedAt": "2026-12-06",
    "addedAt": "2026-12-04T03:33:46.886Z",
    "source": "자동수집",
    "sourceLabel": "알라딘 이벤트",
    "sourceId": "aladin-event",
    "entryType": "단순응모",
    "prizeType": "현물·전자기기",
-   "dday": 25,
+   "dday": 24,
    "status": "진행중"
   },
   {
@@ -1383,7 +1383,7 @@
    "source": "공식 확인",
    "entryType": "단순응모",
    "prizeType": "상품권·페이",
-   "dday": 26,
+   "dday": 25,
    "status": "진행중"
   },
   {
@@ -1424,7 +1424,7 @@
    "difficulty": "인증·공모",
    "entryType": "댓글·참여인증",
    "prizeType": "상품권·페이",
-   "dday": 26,
+   "dday": 25,
    "status": "진행중"
   },
   {
@@ -1464,7 +1464,7 @@
    "difficulty": "인증·공모",
    "entryType": "단순응모",
    "prizeType": "상금·시상",
-   "dday": 26,
+   "dday": 25,
    "status": "진행중"
   },
   {
@@ -1504,7 +1504,7 @@
    "difficulty": "1분 간편",
    "entryType": "댓글·참여인증",
    "prizeType": "상품권·페이",
-   "dday": 26,
+   "dday": 25,
    "status": "진행중"
   },
   {
@@ -1544,7 +1544,7 @@
    "difficulty": "인증·공모",
    "entryType": "단순응모",
    "prizeType": "현물·전자기기",
-   "dday": 26,
+   "dday": 25,
    "status": "진행중"
   },
   {
@@ -1584,7 +1584,7 @@
    "difficulty": "1분 간편",
    "entryType": "단순응모",
    "prizeType": "상품권·페이",
-   "dday": 26,
+   "dday": 25,
    "status": "진행중"
   },
   {
@@ -1624,7 +1624,7 @@
    "difficulty": "1분 간편",
    "entryType": "퀴즈·퍼즐",
    "prizeType": "상품권·페이",
-   "dday": 26,
+   "dday": 25,
    "status": "진행중"
   },
   {
@@ -1649,14 +1649,14 @@
     "현대카드"
    ],
    "note": "",
-   "verifiedAt": "2026-12-05",
+   "verifiedAt": "2026-12-06",
    "addedAt": "2026-12-04T03:33:43.632Z",
    "source": "자동수집",
    "sourceLabel": "현대카드 진행 중 이벤트",
    "sourceId": "hyundai-card",
    "entryType": "단순응모",
    "prizeType": "상품권·페이",
-   "dday": 26,
+   "dday": 25,
    "status": "진행중"
   },
   {
@@ -1681,14 +1681,14 @@
     "현대카드"
    ],
    "note": "",
-   "verifiedAt": "2026-12-05",
+   "verifiedAt": "2026-12-06",
    "addedAt": "2026-12-04T03:33:43.632Z",
    "source": "자동수집",
    "sourceLabel": "현대카드 진행 중 이벤트",
    "sourceId": "hyundai-card",
    "entryType": "단순응모",
    "prizeType": "기타",
-   "dday": 26,
+   "dday": 25,
    "status": "진행중"
   },
   {
@@ -1713,14 +1713,14 @@
     "현대카드"
    ],
    "note": "",
-   "verifiedAt": "2026-12-05",
+   "verifiedAt": "2026-12-06",
    "addedAt": "2026-12-04T03:33:43.632Z",
    "source": "자동수집",
    "sourceLabel": "현대카드 진행 중 이벤트",
    "sourceId": "hyundai-card",
    "entryType": "단순응모",
    "prizeType": "기프티콘",
-   "dday": 26,
+   "dday": 25,
    "status": "진행중"
   },
   {
@@ -1745,14 +1745,14 @@
     "현대카드"
    ],
    "note": "",
-   "verifiedAt": "2026-12-05",
+   "verifiedAt": "2026-12-06",
    "addedAt": "2026-12-04T03:33:43.632Z",
    "source": "자동수집",
    "sourceLabel": "현대카드 진행 중 이벤트",
    "sourceId": "hyundai-card",
    "entryType": "단순응모",
    "prizeType": "상품권·페이",
-   "dday": 26,
+   "dday": 25,
    "status": "진행중"
   },
   {
@@ -1777,14 +1777,14 @@
     "현대카드"
    ],
    "note": "",
-   "verifiedAt": "2026-12-05",
+   "verifiedAt": "2026-12-06",
    "addedAt": "2026-12-04T03:33:43.632Z",
    "source": "자동수집",
    "sourceLabel": "현대카드 진행 중 이벤트",
    "sourceId": "hyundai-card",
    "entryType": "단순응모",
    "prizeType": "기타",
-   "dday": 26,
+   "dday": 25,
    "status": "진행중"
   },
   {
@@ -1809,14 +1809,14 @@
     "현대카드"
    ],
    "note": "",
-   "verifiedAt": "2026-12-05",
+   "verifiedAt": "2026-12-06",
    "addedAt": "2026-12-04T03:33:43.632Z",
    "source": "자동수집",
    "sourceLabel": "현대카드 진행 중 이벤트",
    "sourceId": "hyundai-card",
    "entryType": "단순응모",
    "prizeType": "상품권·페이",
-   "dday": 26,
+   "dday": 25,
    "status": "진행중"
   },
   {
@@ -1841,14 +1841,14 @@
     "현대카드"
    ],
    "note": "",
-   "verifiedAt": "2026-12-05",
+   "verifiedAt": "2026-12-06",
    "addedAt": "2026-12-04T03:33:43.632Z",
    "source": "자동수집",
    "sourceLabel": "현대카드 진행 중 이벤트",
    "sourceId": "hyundai-card",
    "entryType": "단순응모",
    "prizeType": "상품권·페이",
-   "dday": 26,
+   "dday": 25,
    "status": "진행중"
   },
   {
@@ -1873,14 +1873,14 @@
     "현대카드"
    ],
    "note": "",
-   "verifiedAt": "2026-12-05",
+   "verifiedAt": "2026-12-06",
    "addedAt": "2026-12-04T03:33:43.632Z",
    "source": "자동수집",
    "sourceLabel": "현대카드 진행 중 이벤트",
    "sourceId": "hyundai-card",
    "entryType": "단순응모",
    "prizeType": "상품권·페이",
-   "dday": 26,
+   "dday": 25,
    "status": "진행중"
   },
   {
@@ -1905,14 +1905,14 @@
     "현대카드"
    ],
    "note": "",
-   "verifiedAt": "2026-12-05",
+   "verifiedAt": "2026-12-06",
    "addedAt": "2026-12-04T03:33:43.632Z",
    "source": "자동수집",
    "sourceLabel": "현대카드 진행 중 이벤트",
    "sourceId": "hyundai-card",
    "entryType": "단순응모",
    "prizeType": "기타",
-   "dday": 26,
+   "dday": 25,
    "status": "진행중"
   },
   {
@@ -1937,14 +1937,14 @@
     "현대카드"
    ],
    "note": "",
-   "verifiedAt": "2026-12-05",
+   "verifiedAt": "2026-12-06",
    "addedAt": "2026-12-04T03:33:43.632Z",
    "source": "자동수집",
    "sourceLabel": "현대카드 진행 중 이벤트",
    "sourceId": "hyundai-card",
    "entryType": "단순응모",
    "prizeType": "기타",
-   "dday": 26,
+   "dday": 25,
    "status": "진행중"
   },
   {
@@ -1969,14 +1969,14 @@
     "현대카드"
    ],
    "note": "",
-   "verifiedAt": "2026-12-05",
+   "verifiedAt": "2026-12-06",
    "addedAt": "2026-12-04T03:33:43.632Z",
    "source": "자동수집",
    "sourceLabel": "현대카드 진행 중 이벤트",
    "sourceId": "hyundai-card",
    "entryType": "단순응모",
    "prizeType": "상품권·페이",
-   "dday": 26,
+   "dday": 25,
    "status": "진행중"
   },
   {
@@ -2001,14 +2001,14 @@
     "현대카드"
    ],
    "note": "",
-   "verifiedAt": "2026-12-05",
+   "verifiedAt": "2026-12-06",
    "addedAt": "2026-12-04T03:33:43.632Z",
    "source": "자동수집",
    "sourceLabel": "현대카드 진행 중 이벤트",
    "sourceId": "hyundai-card",
    "entryType": "단순응모",
    "prizeType": "상품권·페이",
-   "dday": 26,
+   "dday": 25,
    "status": "진행중"
   },
   {
@@ -2033,14 +2033,14 @@
     "현대카드"
    ],
    "note": "",
-   "verifiedAt": "2026-12-05",
+   "verifiedAt": "2026-12-06",
    "addedAt": "2026-12-04T03:33:43.632Z",
    "source": "자동수집",
    "sourceLabel": "현대카드 진행 중 이벤트",
    "sourceId": "hyundai-card",
    "entryType": "단순응모",
    "prizeType": "상품권·페이",
-   "dday": 26,
+   "dday": 25,
    "status": "진행중"
   },
   {
@@ -2065,14 +2065,14 @@
     "현대카드"
    ],
    "note": "",
-   "verifiedAt": "2026-12-05",
+   "verifiedAt": "2026-12-06",
    "addedAt": "2026-12-04T03:33:43.632Z",
    "source": "자동수집",
    "sourceLabel": "현대카드 진행 중 이벤트",
    "sourceId": "hyundai-card",
    "entryType": "단순응모",
    "prizeType": "상품권·페이",
-   "dday": 26,
+   "dday": 25,
    "status": "진행중"
   },
   {
@@ -2097,14 +2097,14 @@
     "현대카드"
    ],
    "note": "",
-   "verifiedAt": "2026-12-05",
+   "verifiedAt": "2026-12-06",
    "addedAt": "2026-12-04T03:33:43.632Z",
    "source": "자동수집",
    "sourceLabel": "현대카드 진행 중 이벤트",
    "sourceId": "hyundai-card",
    "entryType": "댓글·참여인증",
    "prizeType": "기타",
-   "dday": 26,
+   "dday": 25,
    "status": "진행중"
   },
   {
@@ -2129,14 +2129,14 @@
     "현대카드"
    ],
    "note": "",
-   "verifiedAt": "2026-12-05",
+   "verifiedAt": "2026-12-06",
    "addedAt": "2026-12-04T03:33:43.632Z",
    "source": "자동수집",
    "sourceLabel": "현대카드 진행 중 이벤트",
    "sourceId": "hyundai-card",
    "entryType": "단순응모",
    "prizeType": "기프티콘",
-   "dday": 26,
+   "dday": 25,
    "status": "진행중"
   },
   {
@@ -2161,14 +2161,14 @@
     "현대카드"
    ],
    "note": "",
-   "verifiedAt": "2026-12-05",
+   "verifiedAt": "2026-12-06",
    "addedAt": "2026-12-04T03:33:43.632Z",
    "source": "자동수집",
    "sourceLabel": "현대카드 진행 중 이벤트",
    "sourceId": "hyundai-card",
    "entryType": "단순응모",
    "prizeType": "상품권·페이",
-   "dday": 26,
+   "dday": 25,
    "status": "진행중"
   },
   {
@@ -2193,14 +2193,14 @@
     "현대카드"
    ],
    "note": "",
-   "verifiedAt": "2026-12-05",
+   "verifiedAt": "2026-12-06",
    "addedAt": "2026-12-04T03:33:43.632Z",
    "source": "자동수집",
    "sourceLabel": "현대카드 진행 중 이벤트",
    "sourceId": "hyundai-card",
    "entryType": "단순응모",
    "prizeType": "상품권·페이",
-   "dday": 26,
+   "dday": 25,
    "status": "진행중"
   },
   {
@@ -2225,14 +2225,14 @@
     "현대카드"
    ],
    "note": "",
-   "verifiedAt": "2026-12-05",
+   "verifiedAt": "2026-12-06",
    "addedAt": "2026-12-04T03:33:43.632Z",
    "source": "자동수집",
    "sourceLabel": "현대카드 진행 중 이벤트",
    "sourceId": "hyundai-card",
    "entryType": "단순응모",
    "prizeType": "기타",
-   "dday": 26,
+   "dday": 25,
    "status": "진행중"
   },
   {
@@ -2257,14 +2257,14 @@
     "현대카드"
    ],
    "note": "",
-   "verifiedAt": "2026-12-05",
+   "verifiedAt": "2026-12-06",
    "addedAt": "2026-12-04T03:33:43.632Z",
    "source": "자동수집",
    "sourceLabel": "현대카드 진행 중 이벤트",
    "sourceId": "hyundai-card",
    "entryType": "단순응모",
    "prizeType": "기타",
-   "dday": 26,
+   "dday": 25,
    "status": "진행중"
   },
   {
@@ -2289,14 +2289,14 @@
     "현대카드"
    ],
    "note": "",
-   "verifiedAt": "2026-12-05",
+   "verifiedAt": "2026-12-06",
    "addedAt": "2026-12-04T03:33:43.632Z",
    "source": "자동수집",
    "sourceLabel": "현대카드 진행 중 이벤트",
    "sourceId": "hyundai-card",
    "entryType": "단순응모",
    "prizeType": "상품권·페이",
-   "dday": 26,
+   "dday": 25,
    "status": "진행중"
   },
   {
@@ -2321,14 +2321,14 @@
     "현대카드"
    ],
    "note": "",
-   "verifiedAt": "2026-12-05",
+   "verifiedAt": "2026-12-06",
    "addedAt": "2026-12-04T03:33:43.632Z",
    "source": "자동수집",
    "sourceLabel": "현대카드 진행 중 이벤트",
    "sourceId": "hyundai-card",
    "entryType": "단순응모",
    "prizeType": "상품권·페이",
-   "dday": 26,
+   "dday": 25,
    "status": "진행중"
   },
   {
@@ -2353,14 +2353,14 @@
     "현대카드"
    ],
    "note": "",
-   "verifiedAt": "2026-12-05",
+   "verifiedAt": "2026-12-06",
    "addedAt": "2026-12-04T03:33:43.632Z",
    "source": "자동수집",
    "sourceLabel": "현대카드 진행 중 이벤트",
    "sourceId": "hyundai-card",
    "entryType": "댓글·참여인증",
    "prizeType": "상품권·페이",
-   "dday": 26,
+   "dday": 25,
    "status": "진행중"
   },
   {
@@ -2385,14 +2385,14 @@
     "현대카드"
    ],
    "note": "",
-   "verifiedAt": "2026-12-05",
+   "verifiedAt": "2026-12-06",
    "addedAt": "2026-12-04T03:33:43.632Z",
    "source": "자동수집",
    "sourceLabel": "현대카드 진행 중 이벤트",
    "sourceId": "hyundai-card",
    "entryType": "단순응모",
    "prizeType": "상품권·페이",
-   "dday": 26,
+   "dday": 25,
    "status": "진행중"
   },
   {
@@ -2417,14 +2417,14 @@
     "현대카드"
    ],
    "note": "",
-   "verifiedAt": "2026-12-05",
+   "verifiedAt": "2026-12-06",
    "addedAt": "2026-12-04T03:33:43.632Z",
    "source": "자동수집",
    "sourceLabel": "현대카드 진행 중 이벤트",
    "sourceId": "hyundai-card",
    "entryType": "단순응모",
    "prizeType": "상품권·페이",
-   "dday": 26,
+   "dday": 25,
    "status": "진행중"
   },
   {
@@ -2449,14 +2449,14 @@
     "현대카드"
    ],
    "note": "",
-   "verifiedAt": "2026-12-05",
+   "verifiedAt": "2026-12-06",
    "addedAt": "2026-12-04T03:33:43.632Z",
    "source": "자동수집",
    "sourceLabel": "현대카드 진행 중 이벤트",
    "sourceId": "hyundai-card",
    "entryType": "단순응모",
    "prizeType": "상품권·페이",
-   "dday": 26,
+   "dday": 25,
    "status": "진행중"
   },
   {
@@ -2481,14 +2481,14 @@
     "현대카드"
    ],
    "note": "",
-   "verifiedAt": "2026-12-05",
+   "verifiedAt": "2026-12-06",
    "addedAt": "2026-12-04T03:33:43.632Z",
    "source": "자동수집",
    "sourceLabel": "현대카드 진행 중 이벤트",
    "sourceId": "hyundai-card",
    "entryType": "단순응모",
    "prizeType": "기타",
-   "dday": 26,
+   "dday": 25,
    "status": "진행중"
   },
   {
@@ -2513,14 +2513,14 @@
     "KB국민카드"
    ],
    "note": "",
-   "verifiedAt": "2026-12-05",
+   "verifiedAt": "2026-12-06",
    "addedAt": "2026-12-04T03:33:44.463Z",
    "source": "자동수집",
    "sourceLabel": "KB국민카드 진행 이벤트",
    "sourceId": "kb-card",
    "entryType": "단순응모",
    "prizeType": "기타",
-   "dday": 26,
+   "dday": 25,
    "status": "진행중"
   },
   {
@@ -2545,14 +2545,14 @@
     "KB국민카드"
    ],
    "note": "",
-   "verifiedAt": "2026-12-05",
+   "verifiedAt": "2026-12-06",
    "addedAt": "2026-12-04T03:33:44.463Z",
    "source": "자동수집",
    "sourceLabel": "KB국민카드 진행 이벤트",
    "sourceId": "kb-card",
    "entryType": "단순응모",
    "prizeType": "상품권·페이",
-   "dday": 26,
+   "dday": 25,
    "status": "진행중"
   },
   {
@@ -2577,14 +2577,14 @@
     "KB국민카드"
    ],
    "note": "",
-   "verifiedAt": "2026-12-05",
+   "verifiedAt": "2026-12-06",
    "addedAt": "2026-12-04T03:33:44.463Z",
    "source": "자동수집",
    "sourceLabel": "KB국민카드 진행 이벤트",
    "sourceId": "kb-card",
    "entryType": "단순응모",
    "prizeType": "상품권·페이",
-   "dday": 26,
+   "dday": 25,
    "status": "진행중"
   },
   {
@@ -2609,14 +2609,14 @@
     "KB국민카드"
    ],
    "note": "",
-   "verifiedAt": "2026-12-05",
+   "verifiedAt": "2026-12-06",
    "addedAt": "2026-12-04T03:33:44.463Z",
    "source": "자동수집",
    "sourceLabel": "KB국민카드 진행 이벤트",
    "sourceId": "kb-card",
    "entryType": "단순응모",
    "prizeType": "상품권·페이",
-   "dday": 26,
+   "dday": 25,
    "status": "진행중"
   },
   {
@@ -2641,14 +2641,14 @@
     "KB국민카드"
    ],
    "note": "",
-   "verifiedAt": "2026-12-05",
+   "verifiedAt": "2026-12-06",
    "addedAt": "2026-12-04T03:33:44.463Z",
    "source": "자동수집",
    "sourceLabel": "KB국민카드 진행 이벤트",
    "sourceId": "kb-card",
    "entryType": "단순응모",
    "prizeType": "기타",
-   "dday": 26,
+   "dday": 25,
    "status": "진행중"
   },
   {
@@ -2673,14 +2673,14 @@
     "KB국민카드"
    ],
    "note": "",
-   "verifiedAt": "2026-12-05",
+   "verifiedAt": "2026-12-06",
    "addedAt": "2026-12-04T03:33:44.463Z",
    "source": "자동수집",
    "sourceLabel": "KB국민카드 진행 이벤트",
    "sourceId": "kb-card",
    "entryType": "단순응모",
    "prizeType": "기타",
-   "dday": 26,
+   "dday": 25,
    "status": "진행중"
   },
   {
@@ -2705,14 +2705,14 @@
     "KB국민카드"
    ],
    "note": "",
-   "verifiedAt": "2026-12-05",
+   "verifiedAt": "2026-12-06",
    "addedAt": "2026-12-04T03:33:44.463Z",
    "source": "자동수집",
    "sourceLabel": "KB국민카드 진행 이벤트",
    "sourceId": "kb-card",
    "entryType": "단순응모",
    "prizeType": "기타",
-   "dday": 26,
+   "dday": 25,
    "status": "진행중"
   },
   {
@@ -2737,14 +2737,14 @@
     "KB국민카드"
    ],
    "note": "",
-   "verifiedAt": "2026-12-05",
+   "verifiedAt": "2026-12-06",
    "addedAt": "2026-12-04T03:33:44.463Z",
    "source": "자동수집",
    "sourceLabel": "KB국민카드 진행 이벤트",
    "sourceId": "kb-card",
    "entryType": "단순응모",
    "prizeType": "기타",
-   "dday": 26,
+   "dday": 25,
    "status": "진행중"
   },
   {
@@ -2769,14 +2769,14 @@
     "KB국민카드"
    ],
    "note": "",
-   "verifiedAt": "2026-12-05",
+   "verifiedAt": "2026-12-06",
    "addedAt": "2026-12-04T03:33:44.463Z",
    "source": "자동수집",
    "sourceLabel": "KB국민카드 진행 이벤트",
    "sourceId": "kb-card",
    "entryType": "단순응모",
    "prizeType": "기타",
-   "dday": 26,
+   "dday": 25,
    "status": "진행중"
   },
   {
@@ -2801,14 +2801,14 @@
     "KB국민카드"
    ],
    "note": "",
-   "verifiedAt": "2026-12-05",
+   "verifiedAt": "2026-12-06",
    "addedAt": "2026-12-04T03:33:44.463Z",
    "source": "자동수집",
    "sourceLabel": "KB국민카드 진행 이벤트",
    "sourceId": "kb-card",
    "entryType": "단순응모",
    "prizeType": "상품권·페이",
-   "dday": 26,
+   "dday": 25,
    "status": "진행중"
   },
   {
@@ -2833,14 +2833,14 @@
     "KB국민카드"
    ],
    "note": "",
-   "verifiedAt": "2026-12-05",
+   "verifiedAt": "2026-12-06",
    "addedAt": "2026-12-04T03:33:44.463Z",
    "source": "자동수집",
    "sourceLabel": "KB국민카드 진행 이벤트",
    "sourceId": "kb-card",
    "entryType": "단순응모",
    "prizeType": "기타",
-   "dday": 26,
+   "dday": 25,
    "status": "진행중"
   },
   {
@@ -2865,14 +2865,14 @@
     "KB국민카드"
    ],
    "note": "",
-   "verifiedAt": "2026-12-05",
+   "verifiedAt": "2026-12-06",
    "addedAt": "2026-12-04T03:33:44.463Z",
    "source": "자동수집",
    "sourceLabel": "KB국민카드 진행 이벤트",
    "sourceId": "kb-card",
    "entryType": "단순응모",
    "prizeType": "기타",
-   "dday": 26,
+   "dday": 25,
    "status": "진행중"
   },
   {
@@ -2897,14 +2897,14 @@
     "KB국민카드"
    ],
    "note": "",
-   "verifiedAt": "2026-12-05",
+   "verifiedAt": "2026-12-06",
    "addedAt": "2026-12-04T03:36:33.119Z",
    "source": "자동수집",
    "sourceLabel": "KB국민카드 진행 이벤트",
    "sourceId": "kb-card",
    "entryType": "단순응모",
    "prizeType": "기타",
-   "dday": 26,
+   "dday": 25,
    "status": "진행중"
   },
   {
@@ -2929,14 +2929,14 @@
     "KB국민카드"
    ],
    "note": "",
-   "verifiedAt": "2026-12-05",
+   "verifiedAt": "2026-12-06",
    "addedAt": "2026-12-04T03:36:33.119Z",
    "source": "자동수집",
    "sourceLabel": "KB국민카드 진행 이벤트",
    "sourceId": "kb-card",
    "entryType": "단순응모",
    "prizeType": "기타",
-   "dday": 26,
+   "dday": 25,
    "status": "진행중"
   },
   {
@@ -2961,14 +2961,14 @@
     "KB국민카드"
    ],
    "note": "",
-   "verifiedAt": "2026-12-05",
+   "verifiedAt": "2026-12-06",
    "addedAt": "2026-12-04T03:36:33.119Z",
    "source": "자동수집",
    "sourceLabel": "KB국민카드 진행 이벤트",
    "sourceId": "kb-card",
    "entryType": "단순응모",
    "prizeType": "상품권·페이",
-   "dday": 26,
+   "dday": 25,
    "status": "진행중"
   },
   {
@@ -2993,14 +2993,14 @@
     "KB국민카드"
    ],
    "note": "",
-   "verifiedAt": "2026-12-05",
+   "verifiedAt": "2026-12-06",
    "addedAt": "2026-12-04T03:36:33.119Z",
    "source": "자동수집",
    "sourceLabel": "KB국민카드 진행 이벤트",
    "sourceId": "kb-card",
    "entryType": "단순응모",
    "prizeType": "상품권·페이",
-   "dday": 26,
+   "dday": 25,
    "status": "진행중"
   },
   {
@@ -3025,14 +3025,14 @@
     "KB국민카드"
    ],
    "note": "",
-   "verifiedAt": "2026-12-05",
+   "verifiedAt": "2026-12-06",
    "addedAt": "2026-12-04T03:36:33.119Z",
    "source": "자동수집",
    "sourceLabel": "KB국민카드 진행 이벤트",
    "sourceId": "kb-card",
    "entryType": "단순응모",
    "prizeType": "기타",
-   "dday": 26,
+   "dday": 25,
    "status": "진행중"
   },
   {
@@ -3057,14 +3057,14 @@
     "KB국민카드"
    ],
    "note": "",
-   "verifiedAt": "2026-12-05",
+   "verifiedAt": "2026-12-06",
    "addedAt": "2026-12-04T03:36:33.119Z",
    "source": "자동수집",
    "sourceLabel": "KB국민카드 진행 이벤트",
    "sourceId": "kb-card",
    "entryType": "단순응모",
    "prizeType": "기타",
-   "dday": 26,
+   "dday": 25,
    "status": "진행중"
   },
   {
@@ -3089,14 +3089,14 @@
     "KB국민카드"
    ],
    "note": "",
-   "verifiedAt": "2026-12-05",
+   "verifiedAt": "2026-12-06",
    "addedAt": "2026-12-04T03:36:33.119Z",
    "source": "자동수집",
    "sourceLabel": "KB국민카드 진행 이벤트",
    "sourceId": "kb-card",
    "entryType": "단순응모",
    "prizeType": "현물·전자기기",
-   "dday": 26,
+   "dday": 25,
    "status": "진행중"
   },
   {
@@ -3121,14 +3121,14 @@
     "KB국민카드"
    ],
    "note": "",
-   "verifiedAt": "2026-12-05",
+   "verifiedAt": "2026-12-06",
    "addedAt": "2026-12-04T03:36:33.119Z",
    "source": "자동수집",
    "sourceLabel": "KB국민카드 진행 이벤트",
    "sourceId": "kb-card",
    "entryType": "단순응모",
    "prizeType": "기타",
-   "dday": 26,
+   "dday": 25,
    "status": "진행중"
   },
   {
@@ -3153,14 +3153,14 @@
     "KB국민카드"
    ],
    "note": "",
-   "verifiedAt": "2026-12-05",
+   "verifiedAt": "2026-12-06",
    "addedAt": "2026-12-04T03:36:33.119Z",
    "source": "자동수집",
    "sourceLabel": "KB국민카드 진행 이벤트",
    "sourceId": "kb-card",
    "entryType": "단순응모",
    "prizeType": "기타",
-   "dday": 26,
+   "dday": 25,
    "status": "진행중"
   },
   {
@@ -3185,14 +3185,14 @@
     "KB국민카드"
    ],
    "note": "",
-   "verifiedAt": "2026-12-05",
+   "verifiedAt": "2026-12-06",
    "addedAt": "2026-12-04T03:36:33.119Z",
    "source": "자동수집",
    "sourceLabel": "KB국민카드 진행 이벤트",
    "sourceId": "kb-card",
    "entryType": "단순응모",
    "prizeType": "기타",
-   "dday": 26,
+   "dday": 25,
    "status": "진행중"
   },
   {
@@ -3217,14 +3217,14 @@
     "KB국민카드"
    ],
    "note": "",
-   "verifiedAt": "2026-12-05",
+   "verifiedAt": "2026-12-06",
    "addedAt": "2026-12-04T03:36:33.119Z",
    "source": "자동수집",
    "sourceLabel": "KB국민카드 진행 이벤트",
    "sourceId": "kb-card",
    "entryType": "단순응모",
    "prizeType": "기타",
-   "dday": 26,
+   "dday": 25,
    "status": "진행중"
   },
   {
@@ -3249,14 +3249,14 @@
     "KB국민카드"
    ],
    "note": "",
-   "verifiedAt": "2026-12-05",
+   "verifiedAt": "2026-12-06",
    "addedAt": "2026-12-04T03:36:33.119Z",
    "source": "자동수집",
    "sourceLabel": "KB국민카드 진행 이벤트",
    "sourceId": "kb-card",
    "entryType": "단순응모",
    "prizeType": "기타",
-   "dday": 26,
+   "dday": 25,
    "status": "진행중"
   },
   {
@@ -3281,14 +3281,14 @@
     "KB국민카드"
    ],
    "note": "",
-   "verifiedAt": "2026-12-05",
+   "verifiedAt": "2026-12-06",
    "addedAt": "2026-12-04T03:36:33.119Z",
    "source": "자동수집",
    "sourceLabel": "KB국민카드 진행 이벤트",
    "sourceId": "kb-card",
    "entryType": "단순응모",
    "prizeType": "기타",
-   "dday": 26,
+   "dday": 25,
    "status": "진행중"
   },
   {
@@ -3313,14 +3313,14 @@
     "KB국민카드"
    ],
    "note": "",
-   "verifiedAt": "2026-12-05",
+   "verifiedAt": "2026-12-06",
    "addedAt": "2026-12-04T03:36:33.119Z",
    "source": "자동수집",
    "sourceLabel": "KB국민카드 진행 이벤트",
    "sourceId": "kb-card",
    "entryType": "단순응모",
    "prizeType": "기타",
-   "dday": 26,
+   "dday": 25,
    "status": "진행중"
   },
   {
@@ -3345,14 +3345,14 @@
     "KB국민카드"
    ],
    "note": "",
-   "verifiedAt": "2026-12-05",
+   "verifiedAt": "2026-12-06",
    "addedAt": "2026-12-04T03:36:33.119Z",
    "source": "자동수집",
    "sourceLabel": "KB국민카드 진행 이벤트",
    "sourceId": "kb-card",
    "entryType": "단순응모",
    "prizeType": "기프티콘",
-   "dday": 26,
+   "dday": 25,
    "status": "진행중"
   },
   {
@@ -3377,14 +3377,14 @@
     "KB국민카드"
    ],
    "note": "",
-   "verifiedAt": "2026-12-05",
+   "verifiedAt": "2026-12-06",
    "addedAt": "2026-12-04T03:36:33.119Z",
    "source": "자동수집",
    "sourceLabel": "KB국민카드 진행 이벤트",
    "sourceId": "kb-card",
    "entryType": "단순응모",
    "prizeType": "상품권·페이",
-   "dday": 26,
+   "dday": 25,
    "status": "진행중"
   },
   {
@@ -3409,14 +3409,14 @@
     "KB국민카드"
    ],
    "note": "",
-   "verifiedAt": "2026-12-05",
+   "verifiedAt": "2026-12-06",
    "addedAt": "2026-12-04T03:36:33.119Z",
    "source": "자동수집",
    "sourceLabel": "KB국민카드 진행 이벤트",
    "sourceId": "kb-card",
    "entryType": "단순응모",
    "prizeType": "상품권·페이",
-   "dday": 26,
+   "dday": 25,
    "status": "진행중"
   },
   {
@@ -3441,14 +3441,14 @@
     "KB국민카드"
    ],
    "note": "",
-   "verifiedAt": "2026-12-05",
+   "verifiedAt": "2026-12-06",
    "addedAt": "2026-12-04T03:36:33.119Z",
    "source": "자동수집",
    "sourceLabel": "KB국민카드 진행 이벤트",
    "sourceId": "kb-card",
    "entryType": "단순응모",
    "prizeType": "기타",
-   "dday": 26,
+   "dday": 25,
    "status": "진행중"
   },
   {
@@ -3473,14 +3473,14 @@
     "KB국민카드"
    ],
    "note": "",
-   "verifiedAt": "2026-12-05",
+   "verifiedAt": "2026-12-06",
    "addedAt": "2026-12-04T03:36:33.119Z",
    "source": "자동수집",
    "sourceLabel": "KB국민카드 진행 이벤트",
    "sourceId": "kb-card",
    "entryType": "단순응모",
    "prizeType": "상품권·페이",
-   "dday": 26,
+   "dday": 25,
    "status": "진행중"
   },
   {
@@ -3505,14 +3505,14 @@
     "KB국민카드"
    ],
    "note": "",
-   "verifiedAt": "2026-12-05",
+   "verifiedAt": "2026-12-06",
    "addedAt": "2026-12-04T03:36:33.119Z",
    "source": "자동수집",
    "sourceLabel": "KB국민카드 진행 이벤트",
    "sourceId": "kb-card",
    "entryType": "단순응모",
    "prizeType": "기타",
-   "dday": 26,
+   "dday": 25,
    "status": "진행중"
   },
   {
@@ -3537,14 +3537,14 @@
     "KB국민카드"
    ],
    "note": "",
-   "verifiedAt": "2026-12-05",
+   "verifiedAt": "2026-12-06",
    "addedAt": "2026-12-04T03:36:33.119Z",
    "source": "자동수집",
    "sourceLabel": "KB국민카드 진행 이벤트",
    "sourceId": "kb-card",
    "entryType": "단순응모",
    "prizeType": "상품권·페이",
-   "dday": 26,
+   "dday": 25,
    "status": "진행중"
   },
   {
@@ -3569,14 +3569,14 @@
     "KB국민카드"
    ],
    "note": "",
-   "verifiedAt": "2026-12-05",
+   "verifiedAt": "2026-12-06",
    "addedAt": "2026-12-04T03:36:33.119Z",
    "source": "자동수집",
    "sourceLabel": "KB국민카드 진행 이벤트",
    "sourceId": "kb-card",
    "entryType": "단순응모",
    "prizeType": "기타",
-   "dday": 26,
+   "dday": 25,
    "status": "진행중"
   },
   {
@@ -3601,14 +3601,14 @@
     "KB국민카드"
    ],
    "note": "",
-   "verifiedAt": "2026-12-05",
+   "verifiedAt": "2026-12-06",
    "addedAt": "2026-12-04T03:36:33.119Z",
    "source": "자동수집",
    "sourceLabel": "KB국민카드 진행 이벤트",
    "sourceId": "kb-card",
    "entryType": "단순응모",
    "prizeType": "기타",
-   "dday": 26,
+   "dday": 25,
    "status": "진행중"
   },
   {
@@ -3633,14 +3633,14 @@
     "KB국민카드"
    ],
    "note": "",
-   "verifiedAt": "2026-12-05",
+   "verifiedAt": "2026-12-06",
    "addedAt": "2026-12-04T03:36:33.119Z",
    "source": "자동수집",
    "sourceLabel": "KB국민카드 진행 이벤트",
    "sourceId": "kb-card",
    "entryType": "단순응모",
    "prizeType": "기타",
-   "dday": 26,
+   "dday": 25,
    "status": "진행중"
   },
   {
@@ -3665,14 +3665,14 @@
     "KB국민카드"
    ],
    "note": "",
-   "verifiedAt": "2026-12-05",
+   "verifiedAt": "2026-12-06",
    "addedAt": "2026-12-04T03:36:33.119Z",
    "source": "자동수집",
    "sourceLabel": "KB국민카드 진행 이벤트",
    "sourceId": "kb-card",
    "entryType": "단순응모",
    "prizeType": "상품권·페이",
-   "dday": 26,
+   "dday": 25,
    "status": "진행중"
   },
   {
@@ -3697,14 +3697,14 @@
     "KB국민카드"
    ],
    "note": "",
-   "verifiedAt": "2026-12-05",
+   "verifiedAt": "2026-12-06",
    "addedAt": "2026-12-04T03:36:33.119Z",
    "source": "자동수집",
    "sourceLabel": "KB국민카드 진행 이벤트",
    "sourceId": "kb-card",
    "entryType": "단순응모",
    "prizeType": "기타",
-   "dday": 26,
+   "dday": 25,
    "status": "진행중"
   },
   {
@@ -3729,14 +3729,14 @@
     "KB국민카드"
    ],
    "note": "",
-   "verifiedAt": "2026-12-05",
+   "verifiedAt": "2026-12-06",
    "addedAt": "2026-12-04T03:36:33.119Z",
    "source": "자동수집",
    "sourceLabel": "KB국민카드 진행 이벤트",
    "sourceId": "kb-card",
    "entryType": "단순응모",
    "prizeType": "기타",
-   "dday": 26,
+   "dday": 25,
    "status": "진행중"
   },
   {
@@ -3761,14 +3761,14 @@
     "KB국민카드"
    ],
    "note": "",
-   "verifiedAt": "2026-12-05",
+   "verifiedAt": "2026-12-06",
    "addedAt": "2026-12-04T03:36:33.119Z",
    "source": "자동수집",
    "sourceLabel": "KB국민카드 진행 이벤트",
    "sourceId": "kb-card",
    "entryType": "단순응모",
    "prizeType": "기타",
-   "dday": 26,
+   "dday": 25,
    "status": "진행중"
   },
   {
@@ -3793,14 +3793,14 @@
     "배스킨라빈스"
    ],
    "note": "",
-   "verifiedAt": "2026-12-05",
+   "verifiedAt": "2026-12-06",
    "addedAt": "2026-12-04T03:33:46.441Z",
    "source": "자동수집",
    "sourceLabel": "배스킨라빈스 이벤트",
    "sourceId": "baskin-robbins",
    "entryType": "단순응모",
    "prizeType": "상품권·페이",
-   "dday": 26,
+   "dday": 25,
    "status": "진행중"
   },
   {
@@ -3825,14 +3825,14 @@
     "배스킨라빈스"
    ],
    "note": "",
-   "verifiedAt": "2026-12-05",
+   "verifiedAt": "2026-12-06",
    "addedAt": "2026-12-04T03:33:46.441Z",
    "source": "자동수집",
    "sourceLabel": "배스킨라빈스 이벤트",
    "sourceId": "baskin-robbins",
    "entryType": "단순응모",
    "prizeType": "기타",
-   "dday": 26,
+   "dday": 25,
    "status": "진행중"
   },
   {
@@ -3857,14 +3857,14 @@
     "배스킨라빈스"
    ],
    "note": "",
-   "verifiedAt": "2026-12-05",
+   "verifiedAt": "2026-12-06",
    "addedAt": "2026-12-04T03:33:46.441Z",
    "source": "자동수집",
    "sourceLabel": "배스킨라빈스 이벤트",
    "sourceId": "baskin-robbins",
    "entryType": "단순응모",
    "prizeType": "기프티콘",
-   "dday": 26,
+   "dday": 25,
    "status": "진행중"
   },
   {
@@ -3889,14 +3889,14 @@
     "배스킨라빈스"
    ],
    "note": "",
-   "verifiedAt": "2026-12-05",
+   "verifiedAt": "2026-12-06",
    "addedAt": "2026-12-04T03:33:46.441Z",
    "source": "자동수집",
    "sourceLabel": "배스킨라빈스 이벤트",
    "sourceId": "baskin-robbins",
    "entryType": "단순응모",
    "prizeType": "기타",
-   "dday": 26,
+   "dday": 25,
    "status": "진행중"
   },
   {
@@ -3921,14 +3921,14 @@
     "배스킨라빈스"
    ],
    "note": "",
-   "verifiedAt": "2026-12-05",
+   "verifiedAt": "2026-12-06",
    "addedAt": "2026-12-04T03:33:46.441Z",
    "source": "자동수집",
    "sourceLabel": "배스킨라빈스 이벤트",
    "sourceId": "baskin-robbins",
    "entryType": "단순응모",
    "prizeType": "기타",
-   "dday": 26,
+   "dday": 25,
    "status": "진행중"
   },
   {
@@ -3953,14 +3953,14 @@
     "배스킨라빈스"
    ],
    "note": "",
-   "verifiedAt": "2026-12-05",
+   "verifiedAt": "2026-12-06",
    "addedAt": "2026-12-04T03:33:46.441Z",
    "source": "자동수집",
    "sourceLabel": "배스킨라빈스 이벤트",
    "sourceId": "baskin-robbins",
    "entryType": "단순응모",
    "prizeType": "기타",
-   "dday": 26,
+   "dday": 25,
    "status": "진행중"
   },
   {
@@ -3985,78 +3985,14 @@
     "배스킨라빈스"
    ],
    "note": "",
-   "verifiedAt": "2026-12-05",
+   "verifiedAt": "2026-12-06",
    "addedAt": "2026-12-04T03:33:46.441Z",
    "source": "자동수집",
    "sourceLabel": "배스킨라빈스 이벤트",
    "sourceId": "baskin-robbins",
    "entryType": "단순응모",
    "prizeType": "상품권·페이",
-   "dday": 26,
-   "status": "진행중"
-  },
-  {
-   "id": "auto-bbda4090b9",
-   "title": "[단독] 캔배지 세트(대상도서 포함 만화.라노벨 분야 1만 5천원 이상 구매 시)",
-   "organizer": "알라딘",
-   "category": "기업",
-   "type": "경품·이벤트",
-   "start": "2026-12-04",
-   "end": "2026-12-31",
-   "endTime": "",
-   "announceDate": "",
-   "announceNote": "",
-   "winners": "",
-   "prize": "원문 확인",
-   "howTo": "원문 확인",
-   "steps": [],
-   "cautions": "",
-   "target": "",
-   "url": "https://www.aladin.co.kr/events/wevent.aspx?EventId=319207",
-   "tags": [
-    "알라딘"
-   ],
-   "note": "",
-   "verifiedAt": "2026-12-05",
-   "addedAt": "2026-12-04T03:33:46.886Z",
-   "source": "자동수집",
-   "sourceLabel": "알라딘 이벤트",
-   "sourceId": "aladin-event",
-   "entryType": "단순응모",
-   "prizeType": "상금·시상",
-   "dday": 26,
-   "status": "진행중"
-  },
-  {
-   "id": "auto-cd9286c7c5",
-   "title": "[단독] 포토카드 + 카드홀더(대상도서 포함 만화 1만 5천원 이상 구매 시)",
-   "organizer": "알라딘",
-   "category": "기업",
-   "type": "경품·이벤트",
-   "start": "2026-12-04",
-   "end": "2026-12-31",
-   "endTime": "",
-   "announceDate": "",
-   "announceNote": "",
-   "winners": "",
-   "prize": "원문 확인",
-   "howTo": "원문 확인",
-   "steps": [],
-   "cautions": "",
-   "target": "",
-   "url": "https://www.aladin.co.kr/events/wevent.aspx?EventId=319208",
-   "tags": [
-    "알라딘"
-   ],
-   "note": "",
-   "verifiedAt": "2026-12-05",
-   "addedAt": "2026-12-04T03:33:46.886Z",
-   "source": "자동수집",
-   "sourceLabel": "알라딘 이벤트",
-   "sourceId": "aladin-event",
-   "entryType": "단순응모",
-   "prizeType": "상금·시상",
-   "dday": 26,
+   "dday": 25,
    "status": "진행중"
   },
   {
@@ -4081,14 +4017,14 @@
     "알라딘"
    ],
    "note": "",
-   "verifiedAt": "2026-12-05",
+   "verifiedAt": "2026-12-06",
    "addedAt": "2026-12-04T03:33:46.886Z",
    "source": "자동수집",
    "sourceLabel": "알라딘 이벤트",
    "sourceId": "aladin-event",
    "entryType": "단순응모",
    "prizeType": "기타",
-   "dday": 26,
+   "dday": 25,
    "status": "진행중"
   },
   {
@@ -4113,14 +4049,14 @@
     "알라딘"
    ],
    "note": "",
-   "verifiedAt": "2026-12-05",
+   "verifiedAt": "2026-12-06",
    "addedAt": "2026-12-04T03:33:46.886Z",
    "source": "자동수집",
    "sourceLabel": "알라딘 이벤트",
    "sourceId": "aladin-event",
    "entryType": "단순응모",
    "prizeType": "기타",
-   "dday": 26,
+   "dday": 25,
    "status": "진행중"
   },
   {
@@ -4145,14 +4081,14 @@
     "알라딘"
    ],
    "note": "",
-   "verifiedAt": "2026-12-05",
+   "verifiedAt": "2026-12-06",
    "addedAt": "2026-12-04T03:33:46.886Z",
    "source": "자동수집",
    "sourceLabel": "알라딘 이벤트",
    "sourceId": "aladin-event",
    "entryType": "단순응모",
    "prizeType": "기타",
-   "dday": 26,
+   "dday": 25,
    "status": "진행중"
   },
   {
@@ -4177,14 +4113,14 @@
     "알라딘"
    ],
    "note": "",
-   "verifiedAt": "2026-12-05",
+   "verifiedAt": "2026-12-06",
    "addedAt": "2026-12-04T03:33:46.886Z",
    "source": "자동수집",
    "sourceLabel": "알라딘 이벤트",
    "sourceId": "aladin-event",
    "entryType": "단순응모",
    "prizeType": "상금·시상",
-   "dday": 26,
+   "dday": 25,
    "status": "진행중"
   },
   {
@@ -4209,14 +4145,14 @@
     "농심"
    ],
    "note": "",
-   "verifiedAt": "2026-12-05",
+   "verifiedAt": "2026-12-06",
    "addedAt": "2026-12-04T03:34:48.239Z",
    "source": "자동수집",
    "sourceLabel": "농심 진행 중 이벤트",
    "sourceId": "nongshim-event",
    "entryType": "단순응모",
    "prizeType": "기타",
-   "dday": 26,
+   "dday": 25,
    "status": "진행중"
   },
   {
@@ -4241,14 +4177,14 @@
     "농심"
    ],
    "note": "",
-   "verifiedAt": "2026-12-05",
+   "verifiedAt": "2026-12-06",
    "addedAt": "2026-12-04T03:34:48.239Z",
    "source": "자동수집",
    "sourceLabel": "농심 진행 중 이벤트",
    "sourceId": "nongshim-event",
    "entryType": "단순응모",
    "prizeType": "기타",
-   "dday": 26,
+   "dday": 25,
    "status": "진행중"
   },
   {
@@ -4273,14 +4209,14 @@
     "농심"
    ],
    "note": "",
-   "verifiedAt": "2026-12-05",
+   "verifiedAt": "2026-12-06",
    "addedAt": "2026-12-04T03:34:48.239Z",
    "source": "자동수집",
    "sourceLabel": "농심 진행 중 이벤트",
    "sourceId": "nongshim-event",
    "entryType": "단순응모",
    "prizeType": "기타",
-   "dday": 26,
+   "dday": 25,
    "status": "진행중"
   },
   {
@@ -4305,14 +4241,14 @@
     "현대카드"
    ],
    "note": "",
-   "verifiedAt": "2026-12-05",
+   "verifiedAt": "2026-12-06",
    "addedAt": "2026-12-04T03:33:43.632Z",
    "source": "자동수집",
    "sourceLabel": "현대카드 진행 중 이벤트",
    "sourceId": "hyundai-card",
    "entryType": "단순응모",
    "prizeType": "기타",
-   "dday": 30,
+   "dday": 29,
    "status": "진행중"
   },
   {
@@ -4339,14 +4275,14 @@
     "서울공예박물관 전시기획과"
    ],
    "note": "",
-   "verifiedAt": "2026-12-05",
+   "verifiedAt": "2026-12-06",
    "addedAt": "2026-11-26T13:32:30.887Z",
    "source": "자동수집",
    "sourceLabel": "내 손안에 서울 공모전",
    "sourceId": "seoul-contest",
    "entryType": "공모·제출",
    "prizeType": "기타",
-   "dday": 36,
+   "dday": 35,
    "status": "진행중"
   },
   {
@@ -4371,14 +4307,14 @@
     "알라딘"
    ],
    "note": "",
-   "verifiedAt": "2026-12-05",
+   "verifiedAt": "2026-12-06",
    "addedAt": "2026-12-04T03:33:46.886Z",
    "source": "자동수집",
    "sourceLabel": "알라딘 이벤트",
    "sourceId": "aladin-event",
    "entryType": "단순응모",
    "prizeType": "기프티콘",
-   "dday": 53,
+   "dday": 52,
    "status": "진행중"
   },
   {
@@ -4415,7 +4351,7 @@
    "source": "공식 확인",
    "entryType": "단순응모",
    "prizeType": "기프티콘",
-   "dday": 57,
+   "dday": 56,
    "status": "진행중"
   },
   {
@@ -4440,14 +4376,14 @@
     "KB국민카드"
    ],
    "note": "",
-   "verifiedAt": "2026-12-05",
+   "verifiedAt": "2026-12-06",
    "addedAt": "2026-12-04T03:36:33.119Z",
    "source": "자동수집",
    "sourceLabel": "KB국민카드 진행 이벤트",
    "sourceId": "kb-card",
    "entryType": "단순응모",
    "prizeType": "상품권·페이",
-   "dday": 57,
+   "dday": 56,
    "status": "진행중"
   },
   {
@@ -4472,14 +4408,14 @@
     "농심"
    ],
    "note": "",
-   "verifiedAt": "2026-12-05",
+   "verifiedAt": "2026-12-06",
    "addedAt": "2026-12-04T03:34:48.239Z",
    "source": "자동수집",
    "sourceLabel": "농심 진행 중 이벤트",
    "sourceId": "nongshim-event",
    "entryType": "댓글·참여인증",
    "prizeType": "기타",
-   "dday": 57,
+   "dday": 56,
    "status": "진행중"
   },
   {
@@ -4504,14 +4440,14 @@
     "KB국민카드"
    ],
    "note": "",
-   "verifiedAt": "2026-12-05",
+   "verifiedAt": "2026-12-06",
    "addedAt": "2026-12-04T03:36:33.119Z",
    "source": "자동수집",
    "sourceLabel": "KB국민카드 진행 이벤트",
    "sourceId": "kb-card",
    "entryType": "단순응모",
    "prizeType": "상품권·페이",
-   "dday": 77,
+   "dday": 76,
    "status": "진행중"
   },
   {
@@ -4536,14 +4472,14 @@
     "배스킨라빈스"
    ],
    "note": "",
-   "verifiedAt": "2026-12-05",
+   "verifiedAt": "2026-12-06",
    "addedAt": "2026-12-04T03:33:46.441Z",
    "source": "자동수집",
    "sourceLabel": "배스킨라빈스 이벤트",
    "sourceId": "baskin-robbins",
    "entryType": "댓글·참여인증",
    "prizeType": "기프티콘",
-   "dday": 85,
+   "dday": 84,
    "status": "진행중"
   },
   {
@@ -4568,14 +4504,14 @@
     "배스킨라빈스"
    ],
    "note": "",
-   "verifiedAt": "2026-12-05",
+   "verifiedAt": "2026-12-06",
    "addedAt": "2026-12-04T03:33:46.441Z",
    "source": "자동수집",
    "sourceLabel": "배스킨라빈스 이벤트",
    "sourceId": "baskin-robbins",
    "entryType": "댓글·참여인증",
    "prizeType": "기프티콘",
-   "dday": 85,
+   "dday": 84,
    "status": "진행중"
   },
   {
@@ -4600,14 +4536,14 @@
     "알라딘"
    ],
    "note": "",
-   "verifiedAt": "2026-12-05",
+   "verifiedAt": "2026-12-06",
    "addedAt": "2026-12-04T03:33:46.886Z",
    "source": "자동수집",
    "sourceLabel": "알라딘 이벤트",
    "sourceId": "aladin-event",
    "entryType": "단순응모",
    "prizeType": "현물·전자기기",
-   "dday": 87,
+   "dday": 86,
    "status": "진행중"
   },
   {
@@ -4632,14 +4568,14 @@
     "KB국민카드"
    ],
    "note": "",
-   "verifiedAt": "2026-12-05",
+   "verifiedAt": "2026-12-06",
    "addedAt": "2026-12-04T03:36:33.119Z",
    "source": "자동수집",
    "sourceLabel": "KB국민카드 진행 이벤트",
    "sourceId": "kb-card",
    "entryType": "단순응모",
    "prizeType": "상품권·페이",
-   "dday": 116,
+   "dday": 115,
    "status": "진행중"
   },
   {
@@ -4664,14 +4600,14 @@
     "KB국민카드"
    ],
    "note": "",
-   "verifiedAt": "2026-12-05",
+   "verifiedAt": "2026-12-06",
    "addedAt": "2026-12-04T03:36:33.119Z",
    "source": "자동수집",
    "sourceLabel": "KB국민카드 진행 이벤트",
    "sourceId": "kb-card",
    "entryType": "단순응모",
    "prizeType": "기타",
-   "dday": 116,
+   "dday": 115,
    "status": "진행중"
   },
   {
@@ -4710,7 +4646,7 @@
    "difficulty": "퀴즈·설문",
    "entryType": "단순응모",
    "prizeType": "현물·전자기기",
-   "dday": 177,
+   "dday": 176,
    "status": "진행중"
   },
   {
@@ -4735,14 +4671,14 @@
     "롯데카드"
    ],
    "note": "",
-   "verifiedAt": "2026-12-05",
+   "verifiedAt": "2026-12-06",
    "addedAt": "2026-12-04T03:33:45.902Z",
    "source": "자동수집",
    "sourceLabel": "롯데카드 진행 이벤트",
    "sourceId": "lotte-card",
    "entryType": "단순응모",
    "prizeType": "기타",
-   "dday": 289,
+   "dday": 288,
    "status": "진행중"
   },
   {
@@ -4767,14 +4703,14 @@
     "롯데카드"
    ],
    "note": "",
-   "verifiedAt": "2026-12-05",
+   "verifiedAt": "2026-12-06",
    "addedAt": "2026-12-04T03:33:45.902Z",
    "source": "자동수집",
    "sourceLabel": "롯데카드 진행 이벤트",
    "sourceId": "lotte-card",
    "entryType": "단순응모",
    "prizeType": "기프티콘",
-   "dday": 299,
+   "dday": 298,
    "status": "진행중"
   },
   {
@@ -4799,14 +4735,14 @@
     "배스킨라빈스"
    ],
    "note": "",
-   "verifiedAt": "2026-12-05",
+   "verifiedAt": "2026-12-06",
    "addedAt": "2026-12-04T03:33:46.441Z",
    "source": "자동수집",
    "sourceLabel": "배스킨라빈스 이벤트",
    "sourceId": "baskin-robbins",
    "entryType": "단순응모",
    "prizeType": "상품권·페이",
-   "dday": 306,
+   "dday": 305,
    "status": "진행중"
   },
   {
@@ -4831,14 +4767,14 @@
     "롯데카드"
    ],
    "note": "",
-   "verifiedAt": "2026-12-05",
+   "verifiedAt": "2026-12-06",
    "addedAt": "2026-12-04T03:33:45.902Z",
    "source": "자동수집",
    "sourceLabel": "롯데카드 진행 이벤트",
    "sourceId": "lotte-card",
    "entryType": "단순응모",
    "prizeType": "기타",
-   "dday": 330,
+   "dday": 329,
    "status": "진행중"
   },
   {
@@ -4863,14 +4799,14 @@
     "롯데카드"
    ],
    "note": "",
-   "verifiedAt": "2026-12-05",
+   "verifiedAt": "2026-12-06",
    "addedAt": "2026-12-04T03:33:45.902Z",
    "source": "자동수집",
    "sourceLabel": "롯데카드 진행 이벤트",
    "sourceId": "lotte-card",
    "entryType": "단순응모",
    "prizeType": "기타",
-   "dday": 360,
+   "dday": 359,
    "status": "진행중"
   },
   {
@@ -4895,14 +4831,14 @@
     "롯데카드"
    ],
    "note": "",
-   "verifiedAt": "2026-12-05",
+   "verifiedAt": "2026-12-06",
    "addedAt": "2026-12-04T03:33:45.902Z",
    "source": "자동수집",
    "sourceLabel": "롯데카드 진행 이벤트",
    "sourceId": "lotte-card",
    "entryType": "단순응모",
    "prizeType": "상품권·페이",
-   "dday": 391,
+   "dday": 390,
    "status": "진행중"
   }
  ]
