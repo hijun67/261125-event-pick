@@ -537,7 +537,7 @@ ok('삭제 시 증빙 이미지도 KV에서 제거', ![...kv.map.keys()].some((k
 
 /* 5-5. 저장소에 개인정보·응모 데이터가 없는지 */
 const scanTargets = [
-  'src/index.html', 'src/app.js', 'src/mybox.html', 'src/mybox.js', 'src/admin.html', 'src/admin.js',
+  'src/index.html', 'src/app.js', 'src/auth-header.js', 'src/mybox.html', 'src/mybox.js', 'src/admin.html', 'src/admin.js',
   'src/privacy.html', 'src/terms.html', 'src/ads.js', 'src/site.js', 'src/ads.txt', 'src/lib.mjs', 'src/style.css',
   'scripts/build.mjs', 'scripts/collect.mjs', 'README.md',
   'server/http.mjs', 'server/auth.mjs', 'server/submissions.mjs', 'server/api.mjs', 'server/oauth.mjs', 'server/admin.mjs',
