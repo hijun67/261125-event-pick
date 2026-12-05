@@ -17,6 +17,10 @@
 |---|---|
 | ![내 응모함](docs/screenshots/mybox-desktop.png) | ![관리자 모바일](docs/screenshots/admin-mobile.png) |
 
+| 📬 뉴스레터(데스크톱) | 📬 뉴스레터(모바일) | 해지 확인 화면 |
+|---|---|---|
+| ![뉴스레터 데스크톱](docs/screenshots/newsletter-desktop.png) | ![뉴스레터 모바일](docs/screenshots/newsletter-mobile.png) | ![해지 확인](docs/screenshots/newsletter-unsubscribe.png) |
+
 ## v2.7에서 바뀐 것 — 이메일 구독함·관리자 구독자 목록 (2026-12-05)
 
 1. **📬 뉴스레터 구독 폼** — 목록(`/`)과 모든 상세 페이지(`/e/*`)의 하단(광고·푸터 위)에 “마감 임박 이벤트·새 경품 소식 받아보기” 구독 섹션을 넣었습니다. 이메일 입력 + **수신 동의 체크(필수, `/privacy` 링크)** + 구독 버튼 + 결과 문구(성공·중복·오류)로 이루어지고, 모바일 390px에서는 한 줄로 쌓입니다. 상단 헤더 `[로그인][회원가입]`, 푸터 구석 `/admin` 자물쇠, 광고 자리는 그대로입니다.
