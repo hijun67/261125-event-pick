@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {
   dday, statusOf, ddayLabel, fmtPeriod, fmtDate, escapeHtml, entryTypeOf, prizeTypeOf, winnersOf, announceOf, stepsOf, summarize,
-  channelOf, difficultyOf,
+  channelOf, difficultyOf, costOf, isFreeEntry,
 } from '../src/lib.mjs';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
@@ -115,6 +115,8 @@ fs.writeFileSync(path.join(PUB, 'data/events.json'), JSON.stringify({
     ...e,
     entryType: entryTypeOf(e),
     prizeType: prizeTypeOf(e),
+    freeEntry: isFreeEntry(e),
+    cost: costOf(e),
     winners: winnersOf(e),
     dday: dday(e.end, now),
     status: statusOf(e, now),

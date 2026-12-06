@@ -9,6 +9,7 @@ export const CHANNELS = ['웹사이트·폼', '유튜브', '인스타그램', '�
 export const SCALES = ['~30명', '31~99명', '100명+'];
 export const DIFFICULTIES = ['1분 간편', '퀴즈·설문', '인증·공모'];
 export const SORTS = { deadline: '마감임박순', recent: '최신등록순' };
+export const COSTS = ['free', 'paid'];
 
 const DAY = 24 * 60 * 60 * 1000;
 
@@ -97,6 +98,30 @@ export function winnersOf(ev = {}) {
   return m ? `${m[1]}명` : '';
 }
 
+/**
+ * 응모에 돈이 드는지 판정합니다. `free`는 구매·결제 없이 응모할 수 있는 추첨·퀴즈·설문·체험단이고,
+ * `paid`는 구매·결제·카드 발급·사전예약이 전제되거나 할인·적립 혜택만 있는 행사입니다.
+ * 자료에 `cost`가 있으면 그 값을 우선합니다(직접 확인한 예외).
+ */
+export function costOf(ev = {}) {
+  if (ev.cost === 'free' || ev.cost === 'paid') return ev.cost;
+  const title = String(ev.title || '');
+  const how = `${ev.howTo || ''} ${(ev.steps || []).join(' ')}`;
+  // 제목에 구매·결제·발급·할인 문구가 있으면 무료 응모가 아닙니다.
+  if (TITLE_PAID_RE.test(title)) return 'paid';
+  // 응모 방법이 구매·결제를 요구하는 경우.
+  if (HOW_PAID_RE.test(how)) return 'paid';
+  const free = FREE_HINT_RE.test(`${title} ${how}`);
+  // 금액이 제목의 주인공이면(예: '4개 10,000원!') 구매형 상품 행사입니다.
+  if (PRICE_IN_TITLE_RE.test(title) && !free) return 'paid';
+  return free ? 'free' : 'paid';
+}
+
+/** 구매·결제 없이 응모하는 추첨·퀴즈·설문·체험단인지. 작품 공모전은 '응모 형태 → 공모·제출'에서 봅니다. */
+export function isFreeEntry(ev = {}) {
+  return costOf(ev) === 'free' && ev.type !== '공모전';
+}
+
 /** 경품·당첨 인원 문구에서 총 당첨자 수를 읽습니다. '총 N명'이 있으면 그 값을, 없으면 표기된 인원을 모두 더합니다. */
 export function winnerCount(ev = {}) {
   const prize = String(ev.prize || '');
@@ -161,6 +186,12 @@ export function catClass(cat) {
 }
 
 /* ---------- 검색·필터 ---------- */
+// 구매·결제·발급이 전제된 행사(카드 발급·연회비 캐시백·할인·사전예약 등)를 무료 응모에서 빼기 위한 문구.
+const TITLE_PAID_RE = /(할인|캐시백|적립|무이자|할부|수수료|특가|구매|결제|개통|발급|납입|적금|사전\s*예약|예약\s*(?:하고|후|시|하면)|포인트\s*사용|판매|등록|[\d,]{1,7}\s*원\s*(?:OFF|할인)|[\d.]{1,5}\s*%\s*(?:할인|적립|혜택|OFF))/i;
+const HOW_PAID_RE = /(구매|결제|개통|발급|납입|적금|수수료|할부|무이자|캐시백|포인트\s*사용|판매\s*등록|사전\s*예약)/;
+const FREE_HINT_RE = /(무료|추첨|퀴즈|설문|조사|투표|댓글|응모|체험단|만족도|정답|럭키\s*드로우|룰렛|스탬프|수료|미션|참여|기대평|출석|초대)/;
+const PRICE_IN_TITLE_RE = /\d[\d,]{2,}\s*원|[\d,]+\s*만\s*원/;
+
 function haystack(ev) {
   return [ev.title, ev.organizer, ev.prize, ev.howTo, (ev.steps || []).join(' '), (ev.tags || []).join(' '), ev.category, ev.type, entryTypeOf(ev), prizeTypeOf(ev)]
     .join(' ')
@@ -171,12 +202,13 @@ export function filterEvents(events, filters = {}, now = new Date()) {
   const q = (filters.q || '').trim().toLowerCase();
   const {
     category = '전체', entry = '전체', prize = '전체', status = '전체',
-    channel = '전체', scale = '전체', difficulty = '전체',
+    channel = '전체', scale = '전체', difficulty = '전체', free = false,
   } = filters;
   const saved = filters.saved instanceof Set ? filters.saved : new Set(filters.saved || []);
   const done = filters.done instanceof Set ? filters.done : new Set(filters.done || []);
   return events.filter((ev) => {
     if (isExpired(ev, now)) return false;
+    if (free && !isFreeEntry(ev)) return false;
     if (category !== '전체' && ev.category !== category) return false;
     if (entry !== '전체' && entryTypeOf(ev) !== entry) return false;
     if (prize !== '전체' && prizeTypeOf(ev) !== prize) return false;
@@ -242,6 +274,7 @@ const chips = (ev, now) => {
   return `<div class="chips">
     <span class="chip ${catClass(ev.category)}">${escapeHtml(ev.category)}</span>
     <span class="chip chip-entry">${escapeHtml(et)}</span>
+    ${isFreeEntry(ev) ? '<span class="chip chip-free">무료 응모</span>' : ''}
     ${pt === '기타' ? '' : `<span class="chip chip-prize ${prizeTypeClass(pt)}">${escapeHtml(pt)}</span>`}
   </div>`;
 };

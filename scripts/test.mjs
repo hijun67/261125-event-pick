@@ -6,7 +6,7 @@ import { execFileSync } from 'node:child_process';
 import {
   dday, statusOf, ddayLabel, filterEvents, sortEvents, hotEvents, summarize, renderCard, renderRow, renderSpot, renderDetail,
   entryTypeOf, prizeTypeOf, winnersOf, announceOf, todayKST, escapeHtml, fmtDate, ENTRY_TYPES, PRIZE_TYPES,
-  channelOf, difficultyOf, scaleOf, winnerCount, icsFor, CHANNELS, SCALES, DIFFICULTIES,
+  channelOf, difficultyOf, scaleOf, winnerCount, icsFor, CHANNELS, SCALES, DIFFICULTIES, costOf, isFreeEntry,
 } from '../src/lib.mjs';
 import {
   parseSeoulEvent, parseMediahub, parseModu, parseTouredu, seoulJsonLd, enrichSeoul, tidySteps, looseDate, classify,
@@ -75,6 +75,8 @@ ok('단계별 응모 방법(2단계 이상) 항목 존재', data.filter((e) => (
 ok('유의사항이 있는 항목 존재', data.filter((e) => e.cautions).length >= 3, `${data.filter((e) => e.cautions).length}건`);
 ok('응모 형태 4종 이상 등장', new Set(data.map(entryTypeOf)).size >= 4, [...new Set(data.map(entryTypeOf))].join(', '));
 ok('경품 유형 4종 모두 등장', PRIZE_TYPES.every((t) => data.some((e) => prizeTypeOf(e) === t)), JSON.stringify(PRIZE_TYPES.map((t) => [t, data.filter((e) => prizeTypeOf(e) === t).length])));
+const freeCount = data.filter(isFreeEntry).length;
+ok('무료 추첨·응모 항목 10건 이상·전체의 40% 미만', freeCount >= 10 && freeCount < data.length * 0.4, `${freeCount}/${data.length}`);
 const corpEvents = data.filter((e) => e.category === '기업');
 // 기업 이벤트는 월 단위로 마감·신규가 반복되어(v2.1 때 19건 → 12월 초 12건) 고정 건수 불변식은 매일 깨집니다.
 // 비중과 최소선으로 봅니다: 기업 이벤트가 12건 이상이고 전체의 35% 이상이면 보드 구성이 무너지지 않은 것으로 봅니다.
@@ -270,6 +272,15 @@ ok('참여 난이도 판정', difficultyOf(sample[1]) === '인증·공모' && di
 ok('당첨 규모 필터: ~30명', filterEvents(sample, { scale: '~30명' }, fixed).map((e) => e.id).join('') === 'ac');
 ok('당첨 규모 계산', winnerCount({ prize: '총 150명 — 방청권 1인 1장 (추첨 140명)' }) === 150 && scaleOf({ prize: '3명' }) === '~30명' && scaleOf({ prize: '총 500명' }) === '100명+' && scaleOf({ prize: '상금 300만원' }) === '');
 ok('필터 조합: 기업+1분 간편', filterEvents(sample, { category: '기업', difficulty: '1분 간편' }, fixed).map((e) => e.id).join('') === 'c');
+/* 🎁 무료 추첨·응모만 — 구매·결제 없는 응모형만 남기는지 */
+ok('무료 응모 판정: 퀴즈·설문은 무료', costOf(sample[0]) === 'free' && costOf({ title: '만족도 조사', type: '경품·이벤트', howTo: '설문 응답' }) === 'free');
+ok('무료 응모 판정: 할인·캐시백은 제외', costOf({ title: '연회비 100% 캐시백 이벤트', type: '경품·이벤트' }) === 'paid' && costOf({ title: '케이크 사전예약 최대 42% 혜택!', type: '경품·이벤트' }) === 'paid');
+ok('무료 응모 판정: 구매·결제·개통은 제외', costOf({ title: '갤럭시 구매·개통 시 네이버페이 5만원 추첨', type: '경품·이벤트' }) === 'paid' && costOf({ title: '출석체크 이벤트', howTo: '앱에서 결제 후 응모' }) === 'paid');
+ok('무료 응모 판정: 금액이 제목이면 제외', costOf({ title: '아이스 모찌 4개 10,000원!', type: '경품·이벤트' }) === 'paid');
+ok('무료 응모 판정: 무료 추첨·댓글·스탬프는 포함', costOf({ title: '숨은그림 찾기', howTo: '정답 제출' }) === 'free' && costOf({ title: '구독하고 댓글남기고 선물GET' }) === 'free' && costOf({ title: '배움 스탬프 투어' }) === 'free');
+ok('무료 응모 판정: 자료의 cost 값 우선', costOf({ title: '연회비 캐시백 이벤트', cost: 'free' }) === 'free' && costOf({ title: '퀴즈 이벤트', cost: 'paid' }) === 'paid');
+ok('무료 응모 필터: 작품 공모전은 별도', isFreeEntry(sample[1]) === false && isFreeEntry(sample[0]) === true);
+ok('무료 응모 필터: 다른 조건과 조합', filterEvents(sample, { free: true }, fixed).map((e) => e.id).join('') === 'ac' && filterEvents(sample, { free: true, category: '기업' }, fixed).map((e) => e.id).join('') === 'c');
 ok('마감임박순 정렬', sortEvents(sample, 'deadline').map((e) => e.id).join('') === 'badc');
 ok('최신등록순 정렬', sortEvents(sample, 'recent').map((e) => e.id).join('') === 'cabd');
 ok('지난 이벤트는 목록에서 제외', filterEvents([{ ...sample[1], end: '2026-11-20' }], {}, fixed).length === 0);
@@ -286,6 +297,7 @@ const cardFav = renderCard(sample[0], { now: fixed, saved: new Set(['a']), done:
 ok('찜·참여 상태가 카드에 반영', /fav is-on/.test(cardFav) && /done is-on/.test(cardFav) && cardFav.includes('aria-pressed="true"'));
 const cardWin = renderCard(sample[2], { now: fixed });
 ok('카드에 당첨 인원 배지', cardWin.includes('class="winners"') && cardWin.includes('3명'));
+ok('무료 응모 카드에만 무료 배지', renderCard(sample[0], { now: fixed }).includes('chip-free') && !renderCard(sample[1], { now: fixed }).includes('chip-free'));
 const row = renderRow(sample[3], { now: fixed });
 ok('리스트 행: 제목·발표일 없음·원문', row.includes('class="row') && row.includes('건보 공모전') && row.includes('data-open="d"'));
 const spot = renderSpot(sample[1], fixed);
@@ -325,6 +337,9 @@ ok('목록에 응모 채널 필터 6개', (indexHtml.match(/data-group="channel"
 ok('목록에 당첨 규모 필터 4개', (indexHtml.match(/data-group="scale"[\s\S]*?<\/div>/)[0].match(/data-value=/g) || []).length === 4);
 ok('목록에 참여 난이도 필터 4개', (indexHtml.match(/data-group="difficulty"[\s\S]*?<\/div>/)[0].match(/data-value=/g) || []).length === 4);
 ok('목록에 토스트 알림 영역', indexHtml.includes('id="toast"'));
+ok('목록에 🎁 무료 추첨·응모 원클릭 필터', indexHtml.includes('id="quick-free"') && indexHtml.includes('무료 추첨·응모만') && indexHtml.includes('aria-pressed="false"'));
+ok('무료 필터 개수 표시 자리', indexHtml.includes('id="quick-free-count"') && indexHtml.includes('quick-note'));
+ok('무료 필터 스크립트·스타일 연결', fs.readFileSync(path.join(pub, 'app.js'), 'utf8').includes('quick-free') && fs.readFileSync(path.join(pub, 'lib.mjs'), 'utf8').includes('isFreeEntry') && fs.readFileSync(path.join(pub, 'style.css'), 'utf8').includes('.quick-chip'));
 ok('목록에 모바일 필터 접기 버튼', indexHtml.includes('id="filter-toggle"') && indexHtml.includes('id="filter-groups"') && indexHtml.includes('id="filter-badge"'));
 ok('목록에 정렬 선택', indexHtml.includes('id="sort"') && indexHtml.includes('마감임박순') && indexHtml.includes('최신등록순'));
 ok('목록에 보기 전환·테마 토글', indexHtml.includes('data-view="list"') && indexHtml.includes('id="theme-toggle"'));
@@ -341,6 +356,7 @@ ok('robots에 sitemap 주소', fs.readFileSync(path.join(pub, 'robots.txt'), 'ut
 
 const built = JSON.parse(fs.readFileSync(path.join(pub, 'data/events.json'), 'utf8'));
 ok('빌드 데이터에 dday·status·entryType·prizeType', built.events.every((e) => Number.isFinite(e.dday) && ['진행중', '마감임박'].includes(e.status) && e.entryType && e.prizeType));
+ok('빌드 데이터에 무료 응모 판정', built.events.every((e) => e.cost === 'free' || e.cost === 'paid') && built.events.some((e) => e.freeEntry === true) && built.events.some((e) => e.freeEntry === false), JSON.stringify(built.events.filter((e) => e.freeEntry).length));
 ok('빌드 데이터에 요약 지표', built.summary && built.summary.total === built.events.length && typeof built.summary.soon === 'number');
 const detailFiles = fs.readdirSync(path.join(pub, 'e'));
 ok('상세 페이지 수 일치', detailFiles.length === data.length, `${detailFiles.length}개`);

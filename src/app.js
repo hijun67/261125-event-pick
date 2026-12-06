@@ -1,13 +1,13 @@
 import {
   filterEvents, sortEvents, hotEvents, summarize, renderCard, renderRow, renderSpot, renderDetail,
-  icsFor, todayKST,
+  icsFor, todayKST, isFreeEntry,
 } from '/lib.mjs';
 import { mountAds } from '/ads.js';
 
 const LS = { theme: 'eventpick.theme.v1', view: 'eventpick.view.v1', saved: 'eventpick.saved.v1', done: 'eventpick.done.v1' };
 const state = {
   q: '', category: '전체', entry: '전체', channel: '전체', prize: '전체', scale: '전체', difficulty: '전체',
-  status: '전체', sort: 'deadline', view: 'card',
+  status: '전체', sort: 'deadline', view: 'card', free: false,
 };
 let events = [];
 let saved = new Set();
@@ -27,6 +27,8 @@ const toastEl = $('#toast');
 const filterToggle = $('#filter-toggle');
 const filterGroups = $('#filter-groups');
 const filterBadge = $('#filter-badge');
+const quickFree = $('#quick-free');
+const quickFreeCount = $('#quick-free-count');
 const FILTER_KEYS = ['category', 'entry', 'channel', 'prize', 'scale', 'difficulty', 'status'];
 
 /* ---------- 알림 ---------- */
@@ -152,8 +154,9 @@ function render() {
   }
   cardsEl.innerHTML = parts.join('');
   const mine = state.status === '내 찜·참여완료';
-  countEl.innerHTML = `전체 <b>${events.length}</b>건 중 <b>${filtered.length}</b>건 표시${mine ? ` · 찜 ${saved.size} · 참여완료 ${done.size}` : ''}`;
-  const activeFilters = FILTER_KEYS.filter((k) => state[k] !== '전체').length;
+  const freeNote = state.free ? ' · <span class="count-free">🎁 무료 추첨·응모만</span>' : '';
+  countEl.innerHTML = `전체 <b>${events.length}</b>건 중 <b>${filtered.length}</b>건 표시${mine ? ` · 찜 ${saved.size} · 참여완료 ${done.size}` : ''}${freeNote}`;
+  const activeFilters = FILTER_KEYS.filter((k) => state[k] !== '전체').length + (state.free ? 1 : 0);
   if (filterBadge) {
     filterBadge.textContent = String(activeFilters);
     filterBadge.hidden = activeFilters === 0;
@@ -238,8 +241,7 @@ function update(kind, value) {
   state[kind] = value;
   if (kind === 'q') clearQ.hidden = !value;
   render();
-}
-$('#q').addEventListener('input', (e) => update('q', e.target.value));
+}$('#q').addEventListener('input', (e) => update('q', e.target.value));
 clearQ.addEventListener('click', () => { $('#q').value = ''; update('q', ''); $('#q').focus(); });
 $('#sort').addEventListener('change', (e) => update('sort', e.target.value));
 
@@ -248,6 +250,22 @@ if (filterToggle) {
     const open = filterGroups.classList.toggle('is-open');
     filterToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
   });
+}
+
+/* 🎁 무료 추첨·응모만 — 구매·결제가 필요한 할인 행사를 빼고 응모형만 보는 원클릭 필터 */
+function setFree(on) {
+  state.free = Boolean(on);
+  if (quickFree) {
+    quickFree.classList.toggle('is-on', state.free);
+    quickFree.setAttribute('aria-pressed', state.free ? 'true' : 'false');
+  }
+  render();
+}
+if (quickFree) quickFree.addEventListener('click', () => setFree(!state.free));
+
+function renderQuickCount() {
+  if (!quickFreeCount) return;
+  quickFreeCount.textContent = String(events.filter((ev) => isFreeEntry(ev)).length);
 }
 
 document.querySelectorAll('.pills').forEach((group) => {
@@ -266,9 +284,10 @@ $('#reset').addEventListener('click', () => {
   document.querySelectorAll('.pills').forEach((group) => {
     group.querySelectorAll('.pill').forEach((b) => b.classList.toggle('is-on', b.dataset.value === '전체'));
   });
+  if (quickFree) { quickFree.classList.remove('is-on'); quickFree.setAttribute('aria-pressed', 'false'); }
   Object.assign(state, {
     q: '', category: '전체', entry: '전체', channel: '전체', prize: '전체', scale: '전체', difficulty: '전체',
-    status: '전체', sort: 'deadline',
+    status: '전체', sort: 'deadline', free: false,
   });
   render();
 });
@@ -280,6 +299,7 @@ async function boot() {
     if (!res.ok) throw new Error(String(res.status));
     const payload = await res.json();
     events = Array.isArray(payload) ? payload : payload.events;
+    renderQuickCount();
     render();
     const hash = decodeURIComponent(location.hash.replace('#', ''));
     if (hash) openDetail(hash);

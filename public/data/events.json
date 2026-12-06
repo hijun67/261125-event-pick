@@ -49,6 +49,8 @@
    "winners": "100명",
    "entryType": "설문·투표",
    "prizeType": "상품권·페이",
+   "freeEntry": true,
+   "cost": "free",
    "dday": 0,
    "status": "마감임박"
   },
@@ -83,6 +85,8 @@
    "winners": "5명",
    "entryType": "퀴즈·퍼즐",
    "prizeType": "기프티콘",
+   "freeEntry": true,
+   "cost": "free",
    "dday": 0,
    "status": "마감임박"
   },
@@ -122,6 +126,8 @@
    "difficulty": "1분 간편",
    "entryType": "단순응모",
    "prizeType": "상품권·페이",
+   "freeEntry": true,
+   "cost": "free",
    "dday": 0,
    "status": "마감임박"
   },
@@ -162,6 +168,8 @@
    "sourceLabel": "재정경제부 보도자료·모두의 광장 설문(네이버 폼)",
    "entryType": "공모·제출",
    "prizeType": "기프티콘",
+   "freeEntry": true,
+   "cost": "free",
    "dday": 0,
    "status": "마감임박"
   },
@@ -199,6 +207,8 @@
    "sourceId": "seoul-event",
    "entryType": "댓글·참여인증",
    "prizeType": "상품권·페이",
+   "freeEntry": true,
+   "cost": "free",
    "dday": 0,
    "status": "마감임박"
   },
@@ -231,6 +241,8 @@
    "sourceId": "baskin-robbins",
    "entryType": "단순응모",
    "prizeType": "기타",
+   "freeEntry": false,
+   "cost": "paid",
    "dday": 0,
    "status": "마감임박"
   },
@@ -264,6 +276,8 @@
    "sourceId": "touredu-kto-event",
    "entryType": "댓글·참여인증",
    "prizeType": "기타",
+   "freeEntry": true,
+   "cost": "free",
    "dday": 2,
    "status": "마감임박"
   },
@@ -296,6 +310,8 @@
    "sourceId": "baskin-robbins",
    "entryType": "단순응모",
    "prizeType": "기타",
+   "freeEntry": false,
+   "cost": "paid",
    "dday": 3,
    "status": "마감임박"
   },
@@ -334,6 +350,8 @@
    "winners": "50명",
    "entryType": "댓글·참여인증",
    "prizeType": "현물·전자기기",
+   "freeEntry": true,
+   "cost": "free",
    "dday": 4,
    "status": "마감임박"
   },
@@ -368,6 +386,8 @@
    "sourceId": "seoul-contest",
    "entryType": "공모·제출",
    "prizeType": "기타",
+   "freeEntry": false,
+   "cost": "free",
    "dday": 4,
    "status": "마감임박"
   },
@@ -400,6 +420,8 @@
    "sourceId": "modu-square-survey",
    "entryType": "설문·투표",
    "prizeType": "상품권·페이",
+   "freeEntry": true,
+   "cost": "free",
    "dday": 4,
    "status": "마감임박"
   },
@@ -432,6 +454,8 @@
    "sourceId": "baskin-robbins",
    "entryType": "단순응모",
    "prizeType": "기타",
+   "freeEntry": false,
+   "cost": "paid",
    "dday": 4,
    "status": "마감임박"
   },
@@ -472,6 +496,8 @@
    "difficulty": "1분 간편",
    "entryType": "퀴즈·퍼즐",
    "prizeType": "상품권·페이",
+   "freeEntry": true,
+   "cost": "free",
    "dday": 5,
    "status": "마감임박"
   },
@@ -504,6 +530,8 @@
    "sourceId": "modu-square-survey",
    "entryType": "퀴즈·퍼즐",
    "prizeType": "상품권·페이",
+   "freeEntry": true,
+   "cost": "free",
    "dday": 5,
    "status": "마감임박"
   },
@@ -541,6 +569,8 @@
    "source": "공식 확인",
    "entryType": "단순응모",
    "prizeType": "기프티콘",
+   "freeEntry": false,
+   "cost": "paid",
    "dday": 7,
    "status": "마감임박"
   },
@@ -574,6 +604,8 @@
    "target": "",
    "entryType": "단순응모",
    "prizeType": "기타",
+   "freeEntry": true,
+   "cost": "free",
    "dday": 7,
    "status": "마감임박"
   },
@@ -606,6 +638,8 @@
    "sourceId": "modu-square-survey",
    "entryType": "설문·투표",
    "prizeType": "기타",
+   "freeEntry": true,
+   "cost": "free",
    "dday": 8,
    "status": "진행중"
   },
@@ -643,6 +677,8 @@
    "source": "공식 확인",
    "entryType": "댓글·참여인증",
    "prizeType": "상품권·페이",
+   "freeEntry": true,
+   "cost": "free",
    "dday": 9,
    "status": "진행중"
   },
@@ -675,6 +711,8 @@
    "sourceId": "kb-card",
    "entryType": "단순응모",
    "prizeType": "상품권·페이",
+   "freeEntry": false,
+   "cost": "paid",
    "dday": 9,
    "status": "진행중"
   },
@@ -707,6 +745,8 @@
    "sourceId": "baskin-robbins",
    "entryType": "단순응모",
    "prizeType": "기타",
+   "freeEntry": false,
+   "cost": "paid",
    "dday": 9,
    "status": "진행중"
   },
@@ -739,6 +779,8 @@
    "sourceId": "modu-square-survey",
    "entryType": "퀴즈·퍼즐",
    "prizeType": "기타",
+   "freeEntry": true,
+   "cost": "free",
    "dday": 10,
    "status": "진행중"
   },
@@ -771,6 +813,8 @@
    "sourceId": "baskin-robbins",
    "entryType": "단순응모",
    "prizeType": "기타",
+   "freeEntry": false,
+   "cost": "paid",
    "dday": 10,
    "status": "진행중"
   },
@@ -811,6 +855,8 @@
    "difficulty": "1분 간편",
    "entryType": "댓글·참여인증",
    "prizeType": "기타",
+   "freeEntry": false,
+   "cost": "paid",
    "dday": 12,
    "status": "진행중"
   },
@@ -844,6 +890,8 @@
    "sourceId": "seoul-event",
    "entryType": "단순응모",
    "prizeType": "기타",
+   "freeEntry": true,
+   "cost": "free",
    "dday": 12,
    "status": "진행중"
   },
@@ -876,6 +924,8 @@
    "sourceId": "kb-card",
    "entryType": "단순응모",
    "prizeType": "기타",
+   "freeEntry": false,
+   "cost": "paid",
    "dday": 12,
    "status": "진행중"
   },
@@ -908,6 +958,8 @@
    "sourceId": "aladin-event",
    "entryType": "단순응모",
    "prizeType": "상품권·페이",
+   "freeEntry": true,
+   "cost": "free",
    "dday": 12,
    "status": "진행중"
   },
@@ -946,6 +998,8 @@
    "sourceId": "seoul-event",
    "entryType": "단순응모",
    "prizeType": "기타",
+   "freeEntry": true,
+   "cost": "free",
    "dday": 14,
    "status": "진행중"
   },
@@ -978,6 +1032,8 @@
    "sourceId": "kb-card",
    "entryType": "단순응모",
    "prizeType": "기타",
+   "freeEntry": false,
+   "cost": "paid",
    "dday": 14,
    "status": "진행중"
   },
@@ -1010,6 +1066,8 @@
    "sourceId": "kb-card",
    "entryType": "단순응모",
    "prizeType": "기타",
+   "freeEntry": false,
+   "cost": "paid",
    "dday": 14,
    "status": "진행중"
   },
@@ -1042,6 +1100,8 @@
    "sourceId": "aladin-event",
    "entryType": "단순응모",
    "prizeType": "기타",
+   "freeEntry": false,
+   "cost": "paid",
    "dday": 14,
    "status": "진행중"
   },
@@ -1076,6 +1136,8 @@
    "winners": "3명",
    "entryType": "퀴즈·퍼즐",
    "prizeType": "기프티콘",
+   "freeEntry": true,
+   "cost": "free",
    "dday": 15,
    "status": "진행중"
   },
@@ -1113,6 +1175,8 @@
    "source": "공식 확인",
    "entryType": "퀴즈·퍼즐",
    "prizeType": "상품권·페이",
+   "freeEntry": true,
+   "cost": "free",
    "dday": 15,
    "status": "진행중"
   },
@@ -1146,6 +1210,8 @@
    "sourceLabel": "부산시보 이벤트",
    "entryType": "퀴즈·퍼즐",
    "prizeType": "상품권·페이",
+   "freeEntry": true,
+   "cost": "free",
    "dday": 18,
    "status": "진행중"
   },
@@ -1186,6 +1252,8 @@
    "difficulty": "인증·공모",
    "entryType": "단순응모",
    "prizeType": "상품권·페이",
+   "freeEntry": false,
+   "cost": "paid",
    "dday": 19,
    "status": "진행중"
   },
@@ -1218,6 +1286,8 @@
    "sourceId": "aladin-event",
    "entryType": "단순응모",
    "prizeType": "기타",
+   "freeEntry": false,
+   "cost": "paid",
    "dday": 19,
    "status": "진행중"
   },
@@ -1250,6 +1320,8 @@
    "sourceId": "baskin-robbins",
    "entryType": "단순응모",
    "prizeType": "기타",
+   "freeEntry": false,
+   "cost": "paid",
    "dday": 20,
    "status": "진행중"
   },
@@ -1282,6 +1354,8 @@
    "sourceId": "baskin-robbins",
    "entryType": "단순응모",
    "prizeType": "기타",
+   "freeEntry": false,
+   "cost": "paid",
    "dday": 21,
    "status": "진행중"
   },
@@ -1314,6 +1388,8 @@
    "sourceId": "aladin-event",
    "entryType": "단순응모",
    "prizeType": "현물·전자기기",
+   "freeEntry": false,
+   "cost": "paid",
    "dday": 24,
    "status": "진행중"
   },
@@ -1346,6 +1422,8 @@
    "sourceId": "aladin-event",
    "entryType": "단순응모",
    "prizeType": "현물·전자기기",
+   "freeEntry": false,
+   "cost": "paid",
    "dday": 24,
    "status": "진행중"
   },
@@ -1383,6 +1461,8 @@
    "source": "공식 확인",
    "entryType": "단순응모",
    "prizeType": "상품권·페이",
+   "freeEntry": false,
+   "cost": "paid",
    "dday": 25,
    "status": "진행중"
   },
@@ -1424,6 +1504,8 @@
    "difficulty": "인증·공모",
    "entryType": "댓글·참여인증",
    "prizeType": "상품권·페이",
+   "freeEntry": true,
+   "cost": "free",
    "dday": 25,
    "status": "진행중"
   },
@@ -1464,6 +1546,8 @@
    "difficulty": "인증·공모",
    "entryType": "단순응모",
    "prizeType": "상금·시상",
+   "freeEntry": false,
+   "cost": "paid",
    "dday": 25,
    "status": "진행중"
   },
@@ -1504,6 +1588,8 @@
    "difficulty": "1분 간편",
    "entryType": "댓글·참여인증",
    "prizeType": "상품권·페이",
+   "freeEntry": true,
+   "cost": "free",
    "dday": 25,
    "status": "진행중"
   },
@@ -1544,6 +1630,8 @@
    "difficulty": "인증·공모",
    "entryType": "단순응모",
    "prizeType": "현물·전자기기",
+   "freeEntry": false,
+   "cost": "paid",
    "dday": 25,
    "status": "진행중"
   },
@@ -1584,6 +1672,8 @@
    "difficulty": "1분 간편",
    "entryType": "단순응모",
    "prizeType": "상품권·페이",
+   "freeEntry": true,
+   "cost": "free",
    "dday": 25,
    "status": "진행중"
   },
@@ -1624,6 +1714,8 @@
    "difficulty": "1분 간편",
    "entryType": "퀴즈·퍼즐",
    "prizeType": "상품권·페이",
+   "freeEntry": true,
+   "cost": "free",
    "dday": 25,
    "status": "진행중"
   },
@@ -1656,6 +1748,8 @@
    "sourceId": "hyundai-card",
    "entryType": "단순응모",
    "prizeType": "상품권·페이",
+   "freeEntry": false,
+   "cost": "paid",
    "dday": 25,
    "status": "진행중"
   },
@@ -1688,6 +1782,8 @@
    "sourceId": "hyundai-card",
    "entryType": "단순응모",
    "prizeType": "기타",
+   "freeEntry": false,
+   "cost": "paid",
    "dday": 25,
    "status": "진행중"
   },
@@ -1720,6 +1816,8 @@
    "sourceId": "hyundai-card",
    "entryType": "단순응모",
    "prizeType": "기프티콘",
+   "freeEntry": false,
+   "cost": "paid",
    "dday": 25,
    "status": "진행중"
   },
@@ -1752,6 +1850,8 @@
    "sourceId": "hyundai-card",
    "entryType": "단순응모",
    "prizeType": "상품권·페이",
+   "freeEntry": false,
+   "cost": "paid",
    "dday": 25,
    "status": "진행중"
   },
@@ -1784,6 +1884,8 @@
    "sourceId": "hyundai-card",
    "entryType": "단순응모",
    "prizeType": "기타",
+   "freeEntry": false,
+   "cost": "paid",
    "dday": 25,
    "status": "진행중"
   },
@@ -1816,6 +1918,8 @@
    "sourceId": "hyundai-card",
    "entryType": "단순응모",
    "prizeType": "상품권·페이",
+   "freeEntry": false,
+   "cost": "paid",
    "dday": 25,
    "status": "진행중"
   },
@@ -1848,6 +1952,8 @@
    "sourceId": "hyundai-card",
    "entryType": "단순응모",
    "prizeType": "상품권·페이",
+   "freeEntry": false,
+   "cost": "paid",
    "dday": 25,
    "status": "진행중"
   },
@@ -1880,6 +1986,8 @@
    "sourceId": "hyundai-card",
    "entryType": "단순응모",
    "prizeType": "상품권·페이",
+   "freeEntry": false,
+   "cost": "paid",
    "dday": 25,
    "status": "진행중"
   },
@@ -1912,6 +2020,8 @@
    "sourceId": "hyundai-card",
    "entryType": "단순응모",
    "prizeType": "기타",
+   "freeEntry": false,
+   "cost": "paid",
    "dday": 25,
    "status": "진행중"
   },
@@ -1944,6 +2054,8 @@
    "sourceId": "hyundai-card",
    "entryType": "단순응모",
    "prizeType": "기타",
+   "freeEntry": false,
+   "cost": "paid",
    "dday": 25,
    "status": "진행중"
   },
@@ -1976,6 +2088,8 @@
    "sourceId": "hyundai-card",
    "entryType": "단순응모",
    "prizeType": "상품권·페이",
+   "freeEntry": false,
+   "cost": "paid",
    "dday": 25,
    "status": "진행중"
   },
@@ -2008,6 +2122,8 @@
    "sourceId": "hyundai-card",
    "entryType": "단순응모",
    "prizeType": "상품권·페이",
+   "freeEntry": false,
+   "cost": "paid",
    "dday": 25,
    "status": "진행중"
   },
@@ -2040,6 +2156,8 @@
    "sourceId": "hyundai-card",
    "entryType": "단순응모",
    "prizeType": "상품권·페이",
+   "freeEntry": false,
+   "cost": "paid",
    "dday": 25,
    "status": "진행중"
   },
@@ -2072,6 +2190,8 @@
    "sourceId": "hyundai-card",
    "entryType": "단순응모",
    "prizeType": "상품권·페이",
+   "freeEntry": false,
+   "cost": "paid",
    "dday": 25,
    "status": "진행중"
   },
@@ -2104,6 +2224,8 @@
    "sourceId": "hyundai-card",
    "entryType": "댓글·참여인증",
    "prizeType": "기타",
+   "freeEntry": false,
+   "cost": "paid",
    "dday": 25,
    "status": "진행중"
   },
@@ -2136,6 +2258,8 @@
    "sourceId": "hyundai-card",
    "entryType": "단순응모",
    "prizeType": "기프티콘",
+   "freeEntry": false,
+   "cost": "paid",
    "dday": 25,
    "status": "진행중"
   },
@@ -2168,6 +2292,8 @@
    "sourceId": "hyundai-card",
    "entryType": "단순응모",
    "prizeType": "상품권·페이",
+   "freeEntry": false,
+   "cost": "paid",
    "dday": 25,
    "status": "진행중"
   },
@@ -2200,6 +2326,8 @@
    "sourceId": "hyundai-card",
    "entryType": "단순응모",
    "prizeType": "상품권·페이",
+   "freeEntry": false,
+   "cost": "paid",
    "dday": 25,
    "status": "진행중"
   },
@@ -2232,6 +2360,8 @@
    "sourceId": "hyundai-card",
    "entryType": "단순응모",
    "prizeType": "기타",
+   "freeEntry": false,
+   "cost": "paid",
    "dday": 25,
    "status": "진행중"
   },
@@ -2264,6 +2394,8 @@
    "sourceId": "hyundai-card",
    "entryType": "단순응모",
    "prizeType": "기타",
+   "freeEntry": false,
+   "cost": "paid",
    "dday": 25,
    "status": "진행중"
   },
@@ -2296,6 +2428,8 @@
    "sourceId": "hyundai-card",
    "entryType": "단순응모",
    "prizeType": "상품권·페이",
+   "freeEntry": false,
+   "cost": "paid",
    "dday": 25,
    "status": "진행중"
   },
@@ -2328,6 +2462,8 @@
    "sourceId": "hyundai-card",
    "entryType": "단순응모",
    "prizeType": "상품권·페이",
+   "freeEntry": false,
+   "cost": "paid",
    "dday": 25,
    "status": "진행중"
   },
@@ -2360,6 +2496,8 @@
    "sourceId": "hyundai-card",
    "entryType": "댓글·참여인증",
    "prizeType": "상품권·페이",
+   "freeEntry": false,
+   "cost": "paid",
    "dday": 25,
    "status": "진행중"
   },
@@ -2392,6 +2530,8 @@
    "sourceId": "hyundai-card",
    "entryType": "단순응모",
    "prizeType": "상품권·페이",
+   "freeEntry": false,
+   "cost": "paid",
    "dday": 25,
    "status": "진행중"
   },
@@ -2424,6 +2564,8 @@
    "sourceId": "hyundai-card",
    "entryType": "단순응모",
    "prizeType": "상품권·페이",
+   "freeEntry": false,
+   "cost": "paid",
    "dday": 25,
    "status": "진행중"
   },
@@ -2456,6 +2598,8 @@
    "sourceId": "hyundai-card",
    "entryType": "단순응모",
    "prizeType": "상품권·페이",
+   "freeEntry": false,
+   "cost": "paid",
    "dday": 25,
    "status": "진행중"
   },
@@ -2488,6 +2632,8 @@
    "sourceId": "hyundai-card",
    "entryType": "단순응모",
    "prizeType": "기타",
+   "freeEntry": false,
+   "cost": "paid",
    "dday": 25,
    "status": "진행중"
   },
@@ -2520,6 +2666,8 @@
    "sourceId": "kb-card",
    "entryType": "단순응모",
    "prizeType": "기타",
+   "freeEntry": false,
+   "cost": "paid",
    "dday": 25,
    "status": "진행중"
   },
@@ -2552,6 +2700,8 @@
    "sourceId": "kb-card",
    "entryType": "단순응모",
    "prizeType": "상품권·페이",
+   "freeEntry": false,
+   "cost": "paid",
    "dday": 25,
    "status": "진행중"
   },
@@ -2584,6 +2734,8 @@
    "sourceId": "kb-card",
    "entryType": "단순응모",
    "prizeType": "상품권·페이",
+   "freeEntry": false,
+   "cost": "paid",
    "dday": 25,
    "status": "진행중"
   },
@@ -2616,6 +2768,8 @@
    "sourceId": "kb-card",
    "entryType": "단순응모",
    "prizeType": "상품권·페이",
+   "freeEntry": false,
+   "cost": "paid",
    "dday": 25,
    "status": "진행중"
   },
@@ -2648,6 +2802,8 @@
    "sourceId": "kb-card",
    "entryType": "단순응모",
    "prizeType": "기타",
+   "freeEntry": false,
+   "cost": "paid",
    "dday": 25,
    "status": "진행중"
   },
@@ -2680,6 +2836,8 @@
    "sourceId": "kb-card",
    "entryType": "단순응모",
    "prizeType": "기타",
+   "freeEntry": false,
+   "cost": "paid",
    "dday": 25,
    "status": "진행중"
   },
@@ -2712,6 +2870,8 @@
    "sourceId": "kb-card",
    "entryType": "단순응모",
    "prizeType": "기타",
+   "freeEntry": false,
+   "cost": "paid",
    "dday": 25,
    "status": "진행중"
   },
@@ -2744,6 +2904,8 @@
    "sourceId": "kb-card",
    "entryType": "단순응모",
    "prizeType": "기타",
+   "freeEntry": false,
+   "cost": "paid",
    "dday": 25,
    "status": "진행중"
   },
@@ -2776,6 +2938,8 @@
    "sourceId": "kb-card",
    "entryType": "단순응모",
    "prizeType": "기타",
+   "freeEntry": false,
+   "cost": "paid",
    "dday": 25,
    "status": "진행중"
   },
@@ -2808,6 +2972,8 @@
    "sourceId": "kb-card",
    "entryType": "단순응모",
    "prizeType": "상품권·페이",
+   "freeEntry": false,
+   "cost": "paid",
    "dday": 25,
    "status": "진행중"
   },
@@ -2840,6 +3006,8 @@
    "sourceId": "kb-card",
    "entryType": "단순응모",
    "prizeType": "기타",
+   "freeEntry": false,
+   "cost": "paid",
    "dday": 25,
    "status": "진행중"
   },
@@ -2872,6 +3040,8 @@
    "sourceId": "kb-card",
    "entryType": "단순응모",
    "prizeType": "기타",
+   "freeEntry": false,
+   "cost": "paid",
    "dday": 25,
    "status": "진행중"
   },
@@ -2904,6 +3074,8 @@
    "sourceId": "kb-card",
    "entryType": "단순응모",
    "prizeType": "기타",
+   "freeEntry": false,
+   "cost": "paid",
    "dday": 25,
    "status": "진행중"
   },
@@ -2936,6 +3108,8 @@
    "sourceId": "kb-card",
    "entryType": "단순응모",
    "prizeType": "기타",
+   "freeEntry": false,
+   "cost": "paid",
    "dday": 25,
    "status": "진행중"
   },
@@ -2968,6 +3142,8 @@
    "sourceId": "kb-card",
    "entryType": "단순응모",
    "prizeType": "상품권·페이",
+   "freeEntry": false,
+   "cost": "paid",
    "dday": 25,
    "status": "진행중"
   },
@@ -3000,6 +3176,8 @@
    "sourceId": "kb-card",
    "entryType": "단순응모",
    "prizeType": "상품권·페이",
+   "freeEntry": false,
+   "cost": "paid",
    "dday": 25,
    "status": "진행중"
   },
@@ -3032,6 +3210,8 @@
    "sourceId": "kb-card",
    "entryType": "단순응모",
    "prizeType": "기타",
+   "freeEntry": false,
+   "cost": "paid",
    "dday": 25,
    "status": "진행중"
   },
@@ -3064,6 +3244,8 @@
    "sourceId": "kb-card",
    "entryType": "단순응모",
    "prizeType": "기타",
+   "freeEntry": false,
+   "cost": "paid",
    "dday": 25,
    "status": "진행중"
   },
@@ -3096,6 +3278,8 @@
    "sourceId": "kb-card",
    "entryType": "단순응모",
    "prizeType": "현물·전자기기",
+   "freeEntry": false,
+   "cost": "paid",
    "dday": 25,
    "status": "진행중"
   },
@@ -3128,6 +3312,8 @@
    "sourceId": "kb-card",
    "entryType": "단순응모",
    "prizeType": "기타",
+   "freeEntry": false,
+   "cost": "paid",
    "dday": 25,
    "status": "진행중"
   },
@@ -3160,6 +3346,8 @@
    "sourceId": "kb-card",
    "entryType": "단순응모",
    "prizeType": "기타",
+   "freeEntry": false,
+   "cost": "paid",
    "dday": 25,
    "status": "진행중"
   },
@@ -3192,6 +3380,8 @@
    "sourceId": "kb-card",
    "entryType": "단순응모",
    "prizeType": "기타",
+   "freeEntry": false,
+   "cost": "paid",
    "dday": 25,
    "status": "진행중"
   },
@@ -3224,6 +3414,8 @@
    "sourceId": "kb-card",
    "entryType": "단순응모",
    "prizeType": "기타",
+   "freeEntry": false,
+   "cost": "paid",
    "dday": 25,
    "status": "진행중"
   },
@@ -3256,6 +3448,8 @@
    "sourceId": "kb-card",
    "entryType": "단순응모",
    "prizeType": "기타",
+   "freeEntry": false,
+   "cost": "paid",
    "dday": 25,
    "status": "진행중"
   },
@@ -3288,6 +3482,8 @@
    "sourceId": "kb-card",
    "entryType": "단순응모",
    "prizeType": "기타",
+   "freeEntry": false,
+   "cost": "paid",
    "dday": 25,
    "status": "진행중"
   },
@@ -3320,6 +3516,8 @@
    "sourceId": "kb-card",
    "entryType": "단순응모",
    "prizeType": "기타",
+   "freeEntry": false,
+   "cost": "paid",
    "dday": 25,
    "status": "진행중"
   },
@@ -3352,6 +3550,8 @@
    "sourceId": "kb-card",
    "entryType": "단순응모",
    "prizeType": "기프티콘",
+   "freeEntry": false,
+   "cost": "paid",
    "dday": 25,
    "status": "진행중"
   },
@@ -3384,6 +3584,8 @@
    "sourceId": "kb-card",
    "entryType": "단순응모",
    "prizeType": "상품권·페이",
+   "freeEntry": false,
+   "cost": "paid",
    "dday": 25,
    "status": "진행중"
   },
@@ -3416,6 +3618,8 @@
    "sourceId": "kb-card",
    "entryType": "단순응모",
    "prizeType": "상품권·페이",
+   "freeEntry": false,
+   "cost": "paid",
    "dday": 25,
    "status": "진행중"
   },
@@ -3448,6 +3652,8 @@
    "sourceId": "kb-card",
    "entryType": "단순응모",
    "prizeType": "기타",
+   "freeEntry": false,
+   "cost": "paid",
    "dday": 25,
    "status": "진행중"
   },
@@ -3480,6 +3686,8 @@
    "sourceId": "kb-card",
    "entryType": "단순응모",
    "prizeType": "상품권·페이",
+   "freeEntry": false,
+   "cost": "paid",
    "dday": 25,
    "status": "진행중"
   },
@@ -3512,6 +3720,8 @@
    "sourceId": "kb-card",
    "entryType": "단순응모",
    "prizeType": "기타",
+   "freeEntry": false,
+   "cost": "paid",
    "dday": 25,
    "status": "진행중"
   },
@@ -3544,6 +3754,8 @@
    "sourceId": "kb-card",
    "entryType": "단순응모",
    "prizeType": "상품권·페이",
+   "freeEntry": false,
+   "cost": "paid",
    "dday": 25,
    "status": "진행중"
   },
@@ -3576,6 +3788,8 @@
    "sourceId": "kb-card",
    "entryType": "단순응모",
    "prizeType": "기타",
+   "freeEntry": false,
+   "cost": "paid",
    "dday": 25,
    "status": "진행중"
   },
@@ -3608,6 +3822,8 @@
    "sourceId": "kb-card",
    "entryType": "단순응모",
    "prizeType": "기타",
+   "freeEntry": false,
+   "cost": "paid",
    "dday": 25,
    "status": "진행중"
   },
@@ -3640,6 +3856,8 @@
    "sourceId": "kb-card",
    "entryType": "단순응모",
    "prizeType": "기타",
+   "freeEntry": false,
+   "cost": "paid",
    "dday": 25,
    "status": "진행중"
   },
@@ -3672,6 +3890,8 @@
    "sourceId": "kb-card",
    "entryType": "단순응모",
    "prizeType": "상품권·페이",
+   "freeEntry": false,
+   "cost": "paid",
    "dday": 25,
    "status": "진행중"
   },
@@ -3704,6 +3924,8 @@
    "sourceId": "kb-card",
    "entryType": "단순응모",
    "prizeType": "기타",
+   "freeEntry": false,
+   "cost": "paid",
    "dday": 25,
    "status": "진행중"
   },
@@ -3736,6 +3958,8 @@
    "sourceId": "kb-card",
    "entryType": "단순응모",
    "prizeType": "기타",
+   "freeEntry": false,
+   "cost": "paid",
    "dday": 25,
    "status": "진행중"
   },
@@ -3768,6 +3992,8 @@
    "sourceId": "kb-card",
    "entryType": "단순응모",
    "prizeType": "기타",
+   "freeEntry": false,
+   "cost": "paid",
    "dday": 25,
    "status": "진행중"
   },
@@ -3800,6 +4026,8 @@
    "sourceId": "baskin-robbins",
    "entryType": "단순응모",
    "prizeType": "상품권·페이",
+   "freeEntry": false,
+   "cost": "paid",
    "dday": 25,
    "status": "진행중"
   },
@@ -3832,6 +4060,8 @@
    "sourceId": "baskin-robbins",
    "entryType": "단순응모",
    "prizeType": "기타",
+   "freeEntry": false,
+   "cost": "paid",
    "dday": 25,
    "status": "진행중"
   },
@@ -3864,6 +4094,8 @@
    "sourceId": "baskin-robbins",
    "entryType": "단순응모",
    "prizeType": "기프티콘",
+   "freeEntry": false,
+   "cost": "paid",
    "dday": 25,
    "status": "진행중"
   },
@@ -3896,6 +4128,8 @@
    "sourceId": "baskin-robbins",
    "entryType": "단순응모",
    "prizeType": "기타",
+   "freeEntry": false,
+   "cost": "paid",
    "dday": 25,
    "status": "진행중"
   },
@@ -3928,6 +4162,8 @@
    "sourceId": "baskin-robbins",
    "entryType": "단순응모",
    "prizeType": "기타",
+   "freeEntry": false,
+   "cost": "paid",
    "dday": 25,
    "status": "진행중"
   },
@@ -3960,6 +4196,8 @@
    "sourceId": "baskin-robbins",
    "entryType": "단순응모",
    "prizeType": "기타",
+   "freeEntry": false,
+   "cost": "paid",
    "dday": 25,
    "status": "진행중"
   },
@@ -3992,6 +4230,8 @@
    "sourceId": "baskin-robbins",
    "entryType": "단순응모",
    "prizeType": "상품권·페이",
+   "freeEntry": false,
+   "cost": "paid",
    "dday": 25,
    "status": "진행중"
   },
@@ -4024,6 +4264,8 @@
    "sourceId": "aladin-event",
    "entryType": "단순응모",
    "prizeType": "기타",
+   "freeEntry": false,
+   "cost": "paid",
    "dday": 25,
    "status": "진행중"
   },
@@ -4056,6 +4298,8 @@
    "sourceId": "aladin-event",
    "entryType": "단순응모",
    "prizeType": "기타",
+   "freeEntry": false,
+   "cost": "paid",
    "dday": 25,
    "status": "진행중"
   },
@@ -4088,6 +4332,8 @@
    "sourceId": "aladin-event",
    "entryType": "단순응모",
    "prizeType": "기타",
+   "freeEntry": false,
+   "cost": "paid",
    "dday": 25,
    "status": "진행중"
   },
@@ -4120,6 +4366,8 @@
    "sourceId": "aladin-event",
    "entryType": "단순응모",
    "prizeType": "상금·시상",
+   "freeEntry": false,
+   "cost": "paid",
    "dday": 25,
    "status": "진행중"
   },
@@ -4152,6 +4400,8 @@
    "sourceId": "nongshim-event",
    "entryType": "단순응모",
    "prizeType": "기타",
+   "freeEntry": false,
+   "cost": "paid",
    "dday": 25,
    "status": "진행중"
   },
@@ -4184,6 +4434,8 @@
    "sourceId": "nongshim-event",
    "entryType": "단순응모",
    "prizeType": "기타",
+   "freeEntry": false,
+   "cost": "paid",
    "dday": 25,
    "status": "진행중"
   },
@@ -4216,6 +4468,8 @@
    "sourceId": "nongshim-event",
    "entryType": "단순응모",
    "prizeType": "기타",
+   "freeEntry": false,
+   "cost": "paid",
    "dday": 25,
    "status": "진행중"
   },
@@ -4248,6 +4502,8 @@
    "sourceId": "hyundai-card",
    "entryType": "단순응모",
    "prizeType": "기타",
+   "freeEntry": false,
+   "cost": "paid",
    "dday": 29,
    "status": "진행중"
   },
@@ -4282,6 +4538,8 @@
    "sourceId": "seoul-contest",
    "entryType": "공모·제출",
    "prizeType": "기타",
+   "freeEntry": false,
+   "cost": "free",
    "dday": 35,
    "status": "진행중"
   },
@@ -4314,6 +4572,8 @@
    "sourceId": "aladin-event",
    "entryType": "단순응모",
    "prizeType": "기프티콘",
+   "freeEntry": false,
+   "cost": "paid",
    "dday": 52,
    "status": "진행중"
   },
@@ -4351,6 +4611,8 @@
    "source": "공식 확인",
    "entryType": "단순응모",
    "prizeType": "기프티콘",
+   "freeEntry": false,
+   "cost": "paid",
    "dday": 56,
    "status": "진행중"
   },
@@ -4383,6 +4645,8 @@
    "sourceId": "kb-card",
    "entryType": "단순응모",
    "prizeType": "상품권·페이",
+   "freeEntry": false,
+   "cost": "paid",
    "dday": 56,
    "status": "진행중"
   },
@@ -4415,6 +4679,8 @@
    "sourceId": "nongshim-event",
    "entryType": "댓글·참여인증",
    "prizeType": "기타",
+   "freeEntry": false,
+   "cost": "paid",
    "dday": 56,
    "status": "진행중"
   },
@@ -4447,6 +4713,8 @@
    "sourceId": "kb-card",
    "entryType": "단순응모",
    "prizeType": "상품권·페이",
+   "freeEntry": false,
+   "cost": "paid",
    "dday": 76,
    "status": "진행중"
   },
@@ -4479,6 +4747,8 @@
    "sourceId": "baskin-robbins",
    "entryType": "댓글·참여인증",
    "prizeType": "기프티콘",
+   "freeEntry": false,
+   "cost": "paid",
    "dday": 84,
    "status": "진행중"
   },
@@ -4511,6 +4781,8 @@
    "sourceId": "baskin-robbins",
    "entryType": "댓글·참여인증",
    "prizeType": "기프티콘",
+   "freeEntry": false,
+   "cost": "paid",
    "dday": 84,
    "status": "진행중"
   },
@@ -4543,6 +4815,8 @@
    "sourceId": "aladin-event",
    "entryType": "단순응모",
    "prizeType": "현물·전자기기",
+   "freeEntry": false,
+   "cost": "paid",
    "dday": 86,
    "status": "진행중"
   },
@@ -4575,6 +4849,8 @@
    "sourceId": "kb-card",
    "entryType": "단순응모",
    "prizeType": "상품권·페이",
+   "freeEntry": false,
+   "cost": "paid",
    "dday": 115,
    "status": "진행중"
   },
@@ -4607,6 +4883,8 @@
    "sourceId": "kb-card",
    "entryType": "단순응모",
    "prizeType": "기타",
+   "freeEntry": false,
+   "cost": "paid",
    "dday": 115,
    "status": "진행중"
   },
@@ -4646,6 +4924,8 @@
    "difficulty": "퀴즈·설문",
    "entryType": "단순응모",
    "prizeType": "현물·전자기기",
+   "freeEntry": true,
+   "cost": "free",
    "dday": 176,
    "status": "진행중"
   },
@@ -4678,6 +4958,8 @@
    "sourceId": "lotte-card",
    "entryType": "단순응모",
    "prizeType": "기타",
+   "freeEntry": false,
+   "cost": "paid",
    "dday": 288,
    "status": "진행중"
   },
@@ -4710,6 +4992,8 @@
    "sourceId": "lotte-card",
    "entryType": "단순응모",
    "prizeType": "기프티콘",
+   "freeEntry": false,
+   "cost": "paid",
    "dday": 298,
    "status": "진행중"
   },
@@ -4742,6 +5026,8 @@
    "sourceId": "baskin-robbins",
    "entryType": "단순응모",
    "prizeType": "상품권·페이",
+   "freeEntry": false,
+   "cost": "paid",
    "dday": 305,
    "status": "진행중"
   },
@@ -4774,6 +5060,8 @@
    "sourceId": "lotte-card",
    "entryType": "단순응모",
    "prizeType": "기타",
+   "freeEntry": false,
+   "cost": "paid",
    "dday": 329,
    "status": "진행중"
   },
@@ -4806,6 +5094,8 @@
    "sourceId": "lotte-card",
    "entryType": "단순응모",
    "prizeType": "기타",
+   "freeEntry": false,
+   "cost": "paid",
    "dday": 359,
    "status": "진행중"
   },
@@ -4838,6 +5128,8 @@
    "sourceId": "lotte-card",
    "entryType": "단순응모",
    "prizeType": "상품권·페이",
+   "freeEntry": false,
+   "cost": "paid",
    "dday": 390,
    "status": "진행중"
   }
