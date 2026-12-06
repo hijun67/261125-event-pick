@@ -298,6 +298,7 @@ ok('찜·참여 상태가 카드에 반영', /fav is-on/.test(cardFav) && /done 
 const cardWin = renderCard(sample[2], { now: fixed });
 ok('카드에 당첨 인원 배지', cardWin.includes('class="winners"') && cardWin.includes('3명'));
 ok('무료 응모 카드에만 무료 배지', renderCard(sample[0], { now: fixed }).includes('chip-free') && !renderCard(sample[1], { now: fixed }).includes('chip-free'));
+ok('상세에도 무료 응모 배지', renderDetail(sample[0], { now: fixed }).includes('chip-free') && !renderDetail(sample[1], { now: fixed }).includes('chip-free'));
 const row = renderRow(sample[3], { now: fixed });
 ok('리스트 행: 제목·발표일 없음·원문', row.includes('class="row') && row.includes('건보 공모전') && row.includes('data-open="d"'));
 const spot = renderSpot(sample[1], fixed);

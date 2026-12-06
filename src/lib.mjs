@@ -355,6 +355,7 @@ export function renderDetail(ev, opts = {}) {
     <div class="chips">
       <span class="chip ${catClass(ev.category)}">${escapeHtml(ev.category)}</span>
       <span class="chip chip-entry">${escapeHtml(entryTypeOf(ev))}</span>
+      ${isFreeEntry(ev) ? '<span class="chip chip-free">무료 응모</span>' : ''}
       ${prizeTypeOf(ev) === '기타' ? '' : `<span class="chip chip-prize ${prizeTypeClass(prizeTypeOf(ev))}">${escapeHtml(prizeTypeOf(ev))}</span>`}
       ${ddayChip(ev, now)}
     </div>
