@@ -77,14 +77,30 @@ export function looseDate(str = '', yearHint = '') {
   return '';
 }
 
-async function get(url, extraHeaders) {
+async function get(url, extraHeaders, attempt = 1) {
   const ac = new AbortController();
   const timer = setTimeout(() => ac.abort(), TIMEOUT);
+  const retry = async (reason) => {
+    // 연결이 끊기거나 서버가 잠시 5xx·429를 돌려주는 일시 실패는 조금 쉬었다 다시 읽습니다
+    // (2026-12-06 부산시 이벤트 소스가 'fetch failed'로 한 번 실패한 뒤 정상 응답한 사례).
+    if (attempt >= 3) return null;
+    console.warn(`- ${url}: ${reason} — ${attempt}차 재시도`);
+    await new Promise((r) => setTimeout(r, 800 * attempt));
+    return get(url, extraHeaders, attempt + 1);
+  };
   try {
     const res = await fetch(url, { headers: { ...UA, ...(extraHeaders || {}) }, signal: ac.signal });
-    if (!res.ok) return { ok: false, status: res.status, html: '' };
+    if (!res.ok) {
+      if (res.status >= 500 || res.status === 429) {
+        const again = await retry(`HTTP ${res.status}`);
+        if (again) return again;
+      }
+      return { ok: false, status: res.status, html: '' };
+    }
     return { ok: true, status: res.status, html: await res.text() };
   } catch (err) {
+    const again = await retry(String(err));
+    if (again) return again;
     return { ok: false, status: 0, html: '', error: String(err) };
   } finally {
     clearTimeout(timer);
