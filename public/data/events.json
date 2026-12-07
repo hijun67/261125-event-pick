@@ -1,20 +1,20 @@
 {
- "updatedAt": "2026-12-07",
- "basisDate": "2026-12-07",
- "count": 141,
+ "updatedAt": "2026-12-08",
+ "basisDate": "2026-12-08",
+ "count": 142,
  "summary": {
-  "total": 141,
-  "soon": 11,
+  "total": 142,
+  "soon": 16,
   "gov": 6,
-  "publicOrg": 7,
+  "publicOrg": 8,
   "corp": 128,
   "contest": 2,
   "byPrize": {
    "상품권·페이": 49,
    "기프티콘": 11,
-   "현물·전자기기": 7,
-   "상금·시상": 2,
-   "기타": 72
+   "현물·전자기기": 5,
+   "상금·시상": 1,
+   "기타": 76
   }
  },
  "events": [
@@ -41,7 +41,7 @@
     "한국관광공사"
    ],
    "note": "",
-   "verifiedAt": "2026-12-07",
+   "verifiedAt": "2026-12-08",
    "addedAt": "2026-11-26T13:31:35.006Z",
    "source": "자동수집",
    "sourceLabel": "관광e배움터 이벤트",
@@ -50,7 +50,7 @@
    "prizeType": "기타",
    "freeEntry": true,
    "cost": "free",
-   "dday": 1,
+   "dday": 0,
    "status": "마감임박"
   },
   {
@@ -75,7 +75,7 @@
     "배스킨라빈스"
    ],
    "note": "",
-   "verifiedAt": "2026-12-07",
+   "verifiedAt": "2026-12-08",
    "addedAt": "2026-12-04T03:33:46.441Z",
    "source": "자동수집",
    "sourceLabel": "배스킨라빈스 이벤트",
@@ -84,7 +84,7 @@
    "prizeType": "기타",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 2,
+   "dday": 1,
    "status": "마감임박"
   },
   {
@@ -124,7 +124,7 @@
    "prizeType": "현물·전자기기",
    "freeEntry": true,
    "cost": "free",
-   "dday": 3,
+   "dday": 2,
    "status": "마감임박"
   },
   {
@@ -151,7 +151,7 @@
     "서울특별시 체육정책과"
    ],
    "note": "",
-   "verifiedAt": "2026-12-07",
+   "verifiedAt": "2026-12-08",
    "addedAt": "2026-12-01T22:05:56.667Z",
    "source": "자동수집",
    "sourceLabel": "내 손안에 서울 공모전",
@@ -160,7 +160,7 @@
    "prizeType": "기타",
    "freeEntry": false,
    "cost": "free",
-   "dday": 3,
+   "dday": 2,
    "status": "마감임박"
   },
   {
@@ -185,7 +185,7 @@
     "통일부"
    ],
    "note": "",
-   "verifiedAt": "2026-12-07",
+   "verifiedAt": "2026-12-08",
    "addedAt": "2026-12-01T22:05:57.452Z",
    "source": "자동수집",
    "sourceLabel": "모두의 광장 설문 목록",
@@ -194,7 +194,7 @@
    "prizeType": "상품권·페이",
    "freeEntry": true,
    "cost": "free",
-   "dday": 3,
+   "dday": 2,
    "status": "마감임박"
   },
   {
@@ -219,7 +219,7 @@
     "배스킨라빈스"
    ],
    "note": "",
-   "verifiedAt": "2026-12-07",
+   "verifiedAt": "2026-12-08",
    "addedAt": "2026-12-04T03:33:46.441Z",
    "source": "자동수집",
    "sourceLabel": "배스킨라빈스 이벤트",
@@ -228,7 +228,41 @@
    "prizeType": "기타",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 3,
+   "dday": 2,
+   "status": "마감임박"
+  },
+  {
+   "id": "auto-f55448c591",
+   "title": "진은영 시인 신간 알림 + 1천원 적립금 (추첨)",
+   "organizer": "알라딘",
+   "category": "기업",
+   "type": "경품·이벤트",
+   "start": "2026-12-07",
+   "end": "2026-12-10",
+   "endTime": "",
+   "announceDate": "",
+   "announceNote": "",
+   "winners": "",
+   "prize": "원문 확인",
+   "howTo": "원문 확인",
+   "steps": [],
+   "cautions": "",
+   "target": "",
+   "url": "https://www.aladin.co.kr/events/wevent.aspx?EventId=319332",
+   "tags": [
+    "알라딘"
+   ],
+   "note": "",
+   "verifiedAt": "2026-12-08",
+   "addedAt": "2026-12-07T22:06:21.399Z",
+   "source": "자동수집",
+   "sourceLabel": "알라딘 이벤트",
+   "sourceId": "aladin-event",
+   "entryType": "단순응모",
+   "prizeType": "기타",
+   "freeEntry": false,
+   "cost": "paid",
+   "dday": 2,
    "status": "마감임박"
   },
   {
@@ -270,7 +304,7 @@
    "prizeType": "상품권·페이",
    "freeEntry": true,
    "cost": "free",
-   "dday": 4,
+   "dday": 3,
    "status": "마감임박"
   },
   {
@@ -295,7 +329,7 @@
     "건강보험심사평가원"
    ],
    "note": "",
-   "verifiedAt": "2026-12-07",
+   "verifiedAt": "2026-12-08",
    "addedAt": "2026-12-02T22:15:19.737Z",
    "source": "자동수집",
    "sourceLabel": "모두의 광장 설문 목록",
@@ -304,7 +338,7 @@
    "prizeType": "상품권·페이",
    "freeEntry": true,
    "cost": "free",
-   "dday": 4,
+   "dday": 3,
    "status": "마감임박"
   },
   {
@@ -343,7 +377,7 @@
    "prizeType": "기프티콘",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 6,
+   "dday": 5,
    "status": "마감임박"
   },
   {
@@ -363,7 +397,7 @@
     "한국관광공사"
    ],
    "note": "",
-   "verifiedAt": "2026-12-07",
+   "verifiedAt": "2026-12-08",
    "addedAt": "2026-11-24T23:57:43.668Z",
    "source": "자동수집",
    "sourceLabel": "관광e배움터 이벤트",
@@ -378,7 +412,41 @@
    "prizeType": "기타",
    "freeEntry": true,
    "cost": "free",
-   "dday": 6,
+   "dday": 5,
+   "status": "마감임박"
+  },
+  {
+   "id": "auto-70056a24f7",
+   "title": "길리안 헤이즐넛 프랄린 포함 싱글레귤러 1+1",
+   "organizer": "배스킨라빈스",
+   "category": "기업",
+   "type": "경품·이벤트",
+   "start": "2026-12-07",
+   "end": "2026-12-13",
+   "endTime": "",
+   "announceDate": "",
+   "announceNote": "",
+   "winners": "",
+   "prize": "원문 확인",
+   "howTo": "원문 확인",
+   "steps": [],
+   "cautions": "",
+   "target": "",
+   "url": "https://www.baskinrobbins.co.kr/play/event/view.php?seq=671&category=ALL",
+   "tags": [
+    "배스킨라빈스"
+   ],
+   "note": "",
+   "verifiedAt": "2026-12-08",
+   "addedAt": "2026-12-07T22:06:21.136Z",
+   "source": "자동수집",
+   "sourceLabel": "배스킨라빈스 이벤트",
+   "sourceId": "baskin-robbins",
+   "entryType": "단순응모",
+   "prizeType": "기타",
+   "freeEntry": false,
+   "cost": "paid",
+   "dday": 5,
    "status": "마감임박"
   },
   {
@@ -403,7 +471,7 @@
     "한국지능정보사회진흥원"
    ],
    "note": "",
-   "verifiedAt": "2026-12-07",
+   "verifiedAt": "2026-12-08",
    "addedAt": "2026-12-02T22:06:12.082Z",
    "source": "자동수집",
    "sourceLabel": "모두의 광장 설문 목록",
@@ -412,7 +480,7 @@
    "prizeType": "기타",
    "freeEntry": true,
    "cost": "free",
-   "dday": 7,
+   "dday": 6,
    "status": "마감임박"
   },
   {
@@ -451,8 +519,8 @@
    "prizeType": "상품권·페이",
    "freeEntry": true,
    "cost": "free",
-   "dday": 8,
-   "status": "진행중"
+   "dday": 7,
+   "status": "마감임박"
   },
   {
    "id": "auto-64b8073143",
@@ -476,7 +544,7 @@
     "KB국민카드"
    ],
    "note": "",
-   "verifiedAt": "2026-12-07",
+   "verifiedAt": "2026-12-08",
    "addedAt": "2026-12-04T03:36:33.119Z",
    "source": "자동수집",
    "sourceLabel": "KB국민카드 진행 이벤트",
@@ -485,8 +553,8 @@
    "prizeType": "상품권·페이",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 8,
-   "status": "진행중"
+   "dday": 7,
+   "status": "마감임박"
   },
   {
    "id": "auto-871166d720",
@@ -510,7 +578,7 @@
     "배스킨라빈스"
    ],
    "note": "",
-   "verifiedAt": "2026-12-07",
+   "verifiedAt": "2026-12-08",
    "addedAt": "2026-12-04T22:06:56.292Z",
    "source": "자동수집",
    "sourceLabel": "배스킨라빈스 이벤트",
@@ -519,8 +587,8 @@
    "prizeType": "기타",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 8,
-   "status": "진행중"
+   "dday": 7,
+   "status": "마감임박"
   },
   {
    "id": "auto-0f7e87715d",
@@ -544,7 +612,7 @@
     "한국지능정보사회진흥원"
    ],
    "note": "",
-   "verifiedAt": "2026-12-07",
+   "verifiedAt": "2026-12-08",
    "addedAt": "2026-12-02T22:06:12.082Z",
    "source": "자동수집",
    "sourceLabel": "모두의 광장 설문 목록",
@@ -553,7 +621,7 @@
    "prizeType": "기타",
    "freeEntry": true,
    "cost": "free",
-   "dday": 9,
+   "dday": 8,
    "status": "진행중"
   },
   {
@@ -578,7 +646,7 @@
     "배스킨라빈스"
    ],
    "note": "",
-   "verifiedAt": "2026-12-07",
+   "verifiedAt": "2026-12-08",
    "addedAt": "2026-12-04T03:33:46.441Z",
    "source": "자동수집",
    "sourceLabel": "배스킨라빈스 이벤트",
@@ -587,7 +655,7 @@
    "prizeType": "기타",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 9,
+   "dday": 8,
    "status": "진행중"
   },
   {
@@ -629,7 +697,7 @@
    "prizeType": "기타",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 11,
+   "dday": 10,
    "status": "진행중"
   },
   {
@@ -655,7 +723,7 @@
     "서울특별시 식품정책과"
    ],
    "note": "",
-   "verifiedAt": "2026-12-07",
+   "verifiedAt": "2026-12-08",
    "addedAt": "2026-11-26T13:32:23.711Z",
    "source": "자동수집",
    "sourceLabel": "내 손안에 서울 이벤트",
@@ -664,7 +732,7 @@
    "prizeType": "기타",
    "freeEntry": true,
    "cost": "free",
-   "dday": 11,
+   "dday": 10,
    "status": "진행중"
   },
   {
@@ -689,7 +757,7 @@
     "KB국민카드"
    ],
    "note": "",
-   "verifiedAt": "2026-12-07",
+   "verifiedAt": "2026-12-08",
    "addedAt": "2026-12-04T03:36:33.119Z",
    "source": "자동수집",
    "sourceLabel": "KB국민카드 진행 이벤트",
@@ -698,7 +766,7 @@
    "prizeType": "기타",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 11,
+   "dday": 10,
    "status": "진행중"
   },
   {
@@ -723,7 +791,7 @@
     "알라딘"
    ],
    "note": "",
-   "verifiedAt": "2026-12-07",
+   "verifiedAt": "2026-12-08",
    "addedAt": "2026-12-04T03:33:46.886Z",
    "source": "자동수집",
    "sourceLabel": "알라딘 이벤트",
@@ -732,7 +800,7 @@
    "prizeType": "상품권·페이",
    "freeEntry": true,
    "cost": "free",
-   "dday": 11,
+   "dday": 10,
    "status": "진행중"
   },
   {
@@ -763,7 +831,7 @@
     "서울AI재단"
    ],
    "note": "",
-   "verifiedAt": "2026-12-07",
+   "verifiedAt": "2026-12-08",
    "addedAt": "2026-11-26T13:32:23.711Z",
    "source": "자동수집",
    "sourceLabel": "내 손안에 서울 이벤트",
@@ -772,7 +840,7 @@
    "prizeType": "기타",
    "freeEntry": true,
    "cost": "free",
-   "dday": 13,
+   "dday": 12,
    "status": "진행중"
   },
   {
@@ -797,7 +865,7 @@
     "KB국민카드"
    ],
    "note": "",
-   "verifiedAt": "2026-12-07",
+   "verifiedAt": "2026-12-08",
    "addedAt": "2026-12-04T03:36:33.119Z",
    "source": "자동수집",
    "sourceLabel": "KB국민카드 진행 이벤트",
@@ -806,7 +874,7 @@
    "prizeType": "기타",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 13,
+   "dday": 12,
    "status": "진행중"
   },
   {
@@ -831,7 +899,7 @@
     "KB국민카드"
    ],
    "note": "",
-   "verifiedAt": "2026-12-07",
+   "verifiedAt": "2026-12-08",
    "addedAt": "2026-12-04T03:36:33.119Z",
    "source": "자동수집",
    "sourceLabel": "KB국민카드 진행 이벤트",
@@ -840,41 +908,41 @@
    "prizeType": "기타",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 13,
+   "dday": 12,
    "status": "진행중"
   },
   {
-   "id": "auto-1dd0a4086b",
-   "title": "[북펀드] 샤이 윈터",
-   "organizer": "알라딘",
-   "category": "기업",
-   "type": "경품·이벤트",
-   "start": "2026-12-01",
+   "id": "auto-6cccaacae0",
+   "title": "우체국쇼핑 40주년 SNS 이벤트ㅣ 축하파티의 비밀퀴즈",
+   "organizer": "한국우편사업진흥원",
+   "category": "공공기관",
+   "type": "퀴즈",
+   "start": "2026-12-07",
    "end": "2026-12-20",
    "endTime": "",
    "announceDate": "",
    "announceNote": "",
    "winners": "",
-   "prize": "원문 확인",
-   "howTo": "원문 확인",
+   "prize": "원문 확인 (경품 유무는 설문마다 다름)",
+   "howTo": "모두의 광장에서 로그인 후 설문·투표 참여",
    "steps": [],
    "cautions": "",
    "target": "",
-   "url": "https://www.aladin.co.kr/events/wevent.aspx?EventId=319002",
+   "url": "https://modu.go.kr/front/qustnrNew/qustnrNewFrontView.do?menu_id=421&qustnr_id=a8d4cb77f0d147daa1d104cc8f253916&searchQustnrSttusCode=&search_sj_cn=&search_orgNm=&search_code=&search_txt=&qustnr_bgnde=&qustnr_endde=&date_range=&orderBy=&miv_pageNo=",
    "tags": [
-    "알라딘"
+    "한국우편사업진흥원"
    ],
    "note": "",
-   "verifiedAt": "2026-12-07",
-   "addedAt": "2026-12-04T03:33:46.886Z",
+   "verifiedAt": "2026-12-08",
+   "addedAt": "2026-12-07T22:06:07.926Z",
    "source": "자동수집",
-   "sourceLabel": "알라딘 이벤트",
-   "sourceId": "aladin-event",
-   "entryType": "단순응모",
+   "sourceLabel": "모두의 광장 설문 목록",
+   "sourceId": "modu-square-survey",
+   "entryType": "퀴즈·퍼즐",
    "prizeType": "기타",
-   "freeEntry": false,
-   "cost": "paid",
-   "dday": 13,
+   "freeEntry": true,
+   "cost": "free",
+   "dday": 12,
    "status": "진행중"
   },
   {
@@ -910,7 +978,7 @@
    "prizeType": "기프티콘",
    "freeEntry": true,
    "cost": "free",
-   "dday": 14,
+   "dday": 13,
    "status": "진행중"
   },
   {
@@ -949,7 +1017,41 @@
    "prizeType": "상품권·페이",
    "freeEntry": true,
    "cost": "free",
-   "dday": 14,
+   "dday": 13,
+   "status": "진행중"
+  },
+  {
+   "id": "auto-40f067f02c",
+   "title": "[북펀드] 케이스택",
+   "organizer": "알라딘",
+   "category": "기업",
+   "type": "경품·이벤트",
+   "start": "2026-12-07",
+   "end": "2026-12-21",
+   "endTime": "",
+   "announceDate": "",
+   "announceNote": "",
+   "winners": "",
+   "prize": "원문 확인",
+   "howTo": "원문 확인",
+   "steps": [],
+   "cautions": "",
+   "target": "",
+   "url": "https://www.aladin.co.kr/events/wevent.aspx?EventId=319050",
+   "tags": [
+    "알라딘"
+   ],
+   "note": "",
+   "verifiedAt": "2026-12-08",
+   "addedAt": "2026-12-07T22:06:21.399Z",
+   "source": "자동수집",
+   "sourceLabel": "알라딘 이벤트",
+   "sourceId": "aladin-event",
+   "entryType": "단순응모",
+   "prizeType": "기타",
+   "freeEntry": false,
+   "cost": "paid",
+   "dday": 13,
    "status": "진행중"
   },
   {
@@ -984,7 +1086,7 @@
    "prizeType": "상품권·페이",
    "freeEntry": true,
    "cost": "free",
-   "dday": 17,
+   "dday": 16,
    "status": "진행중"
   },
   {
@@ -1026,7 +1128,7 @@
    "prizeType": "상품권·페이",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 18,
+   "dday": 17,
    "status": "진행중"
   },
   {
@@ -1051,7 +1153,7 @@
     "알라딘"
    ],
    "note": "",
-   "verifiedAt": "2026-12-07",
+   "verifiedAt": "2026-12-08",
    "addedAt": "2026-12-04T03:33:46.886Z",
    "source": "자동수집",
    "sourceLabel": "알라딘 이벤트",
@@ -1060,7 +1162,7 @@
    "prizeType": "기타",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 18,
+   "dday": 17,
    "status": "진행중"
   },
   {
@@ -1085,7 +1187,7 @@
     "배스킨라빈스"
    ],
    "note": "",
-   "verifiedAt": "2026-12-07",
+   "verifiedAt": "2026-12-08",
    "addedAt": "2026-12-04T03:33:46.441Z",
    "source": "자동수집",
    "sourceLabel": "배스킨라빈스 이벤트",
@@ -1094,7 +1196,7 @@
    "prizeType": "기타",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 19,
+   "dday": 18,
    "status": "진행중"
   },
   {
@@ -1119,7 +1221,7 @@
     "배스킨라빈스"
    ],
    "note": "",
-   "verifiedAt": "2026-12-07",
+   "verifiedAt": "2026-12-08",
    "addedAt": "2026-12-04T03:33:46.441Z",
    "source": "자동수집",
    "sourceLabel": "배스킨라빈스 이벤트",
@@ -1128,17 +1230,17 @@
    "prizeType": "기타",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 20,
+   "dday": 19,
    "status": "진행중"
   },
   {
-   "id": "auto-ac00fe266b",
-   "title": "+ 오리지널컷 스티커 (초판 한정, 책과 랩핑)",
+   "id": "auto-2dd0998fbc",
+   "title": "[북펀드] 은근히 주목받는 매너 있는 어린이가 되는 법",
    "organizer": "알라딘",
    "category": "기업",
    "type": "경품·이벤트",
-   "start": "2026-12-01",
-   "end": "2026-12-30",
+   "start": "2026-12-07",
+   "end": "2026-12-27",
    "endTime": "",
    "announceDate": "",
    "announceNote": "",
@@ -1148,55 +1250,21 @@
    "steps": [],
    "cautions": "",
    "target": "",
-   "url": "https://www.aladin.co.kr/events/wevent.aspx?EventId=319011",
+   "url": "https://www.aladin.co.kr/events/wevent.aspx?EventId=319334",
    "tags": [
     "알라딘"
    ],
    "note": "",
-   "verifiedAt": "2026-12-07",
-   "addedAt": "2026-12-04T03:33:46.886Z",
+   "verifiedAt": "2026-12-08",
+   "addedAt": "2026-12-07T22:06:21.399Z",
    "source": "자동수집",
    "sourceLabel": "알라딘 이벤트",
    "sourceId": "aladin-event",
    "entryType": "단순응모",
-   "prizeType": "현물·전자기기",
+   "prizeType": "기타",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 23,
-   "status": "진행중"
-  },
-  {
-   "id": "auto-54fd24f33e",
-   "title": "+ 투명 일러스트 카드 (초판 한정, 책과 랩핑)",
-   "organizer": "알라딘",
-   "category": "기업",
-   "type": "경품·이벤트",
-   "start": "2026-12-01",
-   "end": "2026-12-30",
-   "endTime": "",
-   "announceDate": "",
-   "announceNote": "",
-   "winners": "",
-   "prize": "원문 확인",
-   "howTo": "원문 확인",
-   "steps": [],
-   "cautions": "",
-   "target": "",
-   "url": "https://www.aladin.co.kr/events/wevent.aspx?EventId=319014",
-   "tags": [
-    "알라딘"
-   ],
-   "note": "",
-   "verifiedAt": "2026-12-07",
-   "addedAt": "2026-12-04T03:33:46.886Z",
-   "source": "자동수집",
-   "sourceLabel": "알라딘 이벤트",
-   "sourceId": "aladin-event",
-   "entryType": "단순응모",
-   "prizeType": "현물·전자기기",
-   "freeEntry": false,
-   "cost": "paid",
-   "dday": 23,
+   "dday": 19,
    "status": "진행중"
   },
   {
@@ -1235,7 +1303,7 @@
    "prizeType": "상품권·페이",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 24,
+   "dday": 23,
    "status": "진행중"
   },
   {
@@ -1278,7 +1346,7 @@
    "prizeType": "상품권·페이",
    "freeEntry": true,
    "cost": "free",
-   "dday": 24,
+   "dday": 23,
    "status": "진행중"
   },
   {
@@ -1320,7 +1388,7 @@
    "prizeType": "상금·시상",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 24,
+   "dday": 23,
    "status": "진행중"
   },
   {
@@ -1362,7 +1430,7 @@
    "prizeType": "상품권·페이",
    "freeEntry": true,
    "cost": "free",
-   "dday": 24,
+   "dday": 23,
    "status": "진행중"
   },
   {
@@ -1404,7 +1472,7 @@
    "prizeType": "현물·전자기기",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 24,
+   "dday": 23,
    "status": "진행중"
   },
   {
@@ -1446,7 +1514,7 @@
    "prizeType": "상품권·페이",
    "freeEntry": true,
    "cost": "free",
-   "dday": 24,
+   "dday": 23,
    "status": "진행중"
   },
   {
@@ -1488,7 +1556,7 @@
    "prizeType": "상품권·페이",
    "freeEntry": true,
    "cost": "free",
-   "dday": 24,
+   "dday": 23,
    "status": "진행중"
   },
   {
@@ -1513,7 +1581,7 @@
     "현대카드"
    ],
    "note": "",
-   "verifiedAt": "2026-12-07",
+   "verifiedAt": "2026-12-08",
    "addedAt": "2026-12-04T03:33:43.632Z",
    "source": "자동수집",
    "sourceLabel": "현대카드 진행 중 이벤트",
@@ -1522,7 +1590,7 @@
    "prizeType": "상품권·페이",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 24,
+   "dday": 23,
    "status": "진행중"
   },
   {
@@ -1547,7 +1615,7 @@
     "현대카드"
    ],
    "note": "",
-   "verifiedAt": "2026-12-07",
+   "verifiedAt": "2026-12-08",
    "addedAt": "2026-12-04T03:33:43.632Z",
    "source": "자동수집",
    "sourceLabel": "현대카드 진행 중 이벤트",
@@ -1556,7 +1624,7 @@
    "prizeType": "기타",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 24,
+   "dday": 23,
    "status": "진행중"
   },
   {
@@ -1581,7 +1649,7 @@
     "현대카드"
    ],
    "note": "",
-   "verifiedAt": "2026-12-07",
+   "verifiedAt": "2026-12-08",
    "addedAt": "2026-12-04T03:33:43.632Z",
    "source": "자동수집",
    "sourceLabel": "현대카드 진행 중 이벤트",
@@ -1590,7 +1658,7 @@
    "prizeType": "기프티콘",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 24,
+   "dday": 23,
    "status": "진행중"
   },
   {
@@ -1615,7 +1683,7 @@
     "현대카드"
    ],
    "note": "",
-   "verifiedAt": "2026-12-07",
+   "verifiedAt": "2026-12-08",
    "addedAt": "2026-12-04T03:33:43.632Z",
    "source": "자동수집",
    "sourceLabel": "현대카드 진행 중 이벤트",
@@ -1624,7 +1692,7 @@
    "prizeType": "상품권·페이",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 24,
+   "dday": 23,
    "status": "진행중"
   },
   {
@@ -1649,7 +1717,7 @@
     "현대카드"
    ],
    "note": "",
-   "verifiedAt": "2026-12-07",
+   "verifiedAt": "2026-12-08",
    "addedAt": "2026-12-04T03:33:43.632Z",
    "source": "자동수집",
    "sourceLabel": "현대카드 진행 중 이벤트",
@@ -1658,7 +1726,7 @@
    "prizeType": "기타",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 24,
+   "dday": 23,
    "status": "진행중"
   },
   {
@@ -1683,7 +1751,7 @@
     "현대카드"
    ],
    "note": "",
-   "verifiedAt": "2026-12-07",
+   "verifiedAt": "2026-12-08",
    "addedAt": "2026-12-04T03:33:43.632Z",
    "source": "자동수집",
    "sourceLabel": "현대카드 진행 중 이벤트",
@@ -1692,7 +1760,7 @@
    "prizeType": "상품권·페이",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 24,
+   "dday": 23,
    "status": "진행중"
   },
   {
@@ -1717,7 +1785,7 @@
     "현대카드"
    ],
    "note": "",
-   "verifiedAt": "2026-12-07",
+   "verifiedAt": "2026-12-08",
    "addedAt": "2026-12-04T03:33:43.632Z",
    "source": "자동수집",
    "sourceLabel": "현대카드 진행 중 이벤트",
@@ -1726,7 +1794,7 @@
    "prizeType": "상품권·페이",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 24,
+   "dday": 23,
    "status": "진행중"
   },
   {
@@ -1751,7 +1819,7 @@
     "현대카드"
    ],
    "note": "",
-   "verifiedAt": "2026-12-07",
+   "verifiedAt": "2026-12-08",
    "addedAt": "2026-12-04T03:33:43.632Z",
    "source": "자동수집",
    "sourceLabel": "현대카드 진행 중 이벤트",
@@ -1760,7 +1828,7 @@
    "prizeType": "상품권·페이",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 24,
+   "dday": 23,
    "status": "진행중"
   },
   {
@@ -1785,7 +1853,7 @@
     "현대카드"
    ],
    "note": "",
-   "verifiedAt": "2026-12-07",
+   "verifiedAt": "2026-12-08",
    "addedAt": "2026-12-04T03:33:43.632Z",
    "source": "자동수집",
    "sourceLabel": "현대카드 진행 중 이벤트",
@@ -1794,7 +1862,7 @@
    "prizeType": "기타",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 24,
+   "dday": 23,
    "status": "진행중"
   },
   {
@@ -1819,7 +1887,7 @@
     "현대카드"
    ],
    "note": "",
-   "verifiedAt": "2026-12-07",
+   "verifiedAt": "2026-12-08",
    "addedAt": "2026-12-04T03:33:43.632Z",
    "source": "자동수집",
    "sourceLabel": "현대카드 진행 중 이벤트",
@@ -1828,7 +1896,7 @@
    "prizeType": "기타",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 24,
+   "dday": 23,
    "status": "진행중"
   },
   {
@@ -1853,7 +1921,7 @@
     "현대카드"
    ],
    "note": "",
-   "verifiedAt": "2026-12-07",
+   "verifiedAt": "2026-12-08",
    "addedAt": "2026-12-04T03:33:43.632Z",
    "source": "자동수집",
    "sourceLabel": "현대카드 진행 중 이벤트",
@@ -1862,7 +1930,7 @@
    "prizeType": "상품권·페이",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 24,
+   "dday": 23,
    "status": "진행중"
   },
   {
@@ -1887,7 +1955,7 @@
     "현대카드"
    ],
    "note": "",
-   "verifiedAt": "2026-12-07",
+   "verifiedAt": "2026-12-08",
    "addedAt": "2026-12-04T03:33:43.632Z",
    "source": "자동수집",
    "sourceLabel": "현대카드 진행 중 이벤트",
@@ -1896,7 +1964,7 @@
    "prizeType": "상품권·페이",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 24,
+   "dday": 23,
    "status": "진행중"
   },
   {
@@ -1921,7 +1989,7 @@
     "현대카드"
    ],
    "note": "",
-   "verifiedAt": "2026-12-07",
+   "verifiedAt": "2026-12-08",
    "addedAt": "2026-12-04T03:33:43.632Z",
    "source": "자동수집",
    "sourceLabel": "현대카드 진행 중 이벤트",
@@ -1930,7 +1998,7 @@
    "prizeType": "상품권·페이",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 24,
+   "dday": 23,
    "status": "진행중"
   },
   {
@@ -1955,7 +2023,7 @@
     "현대카드"
    ],
    "note": "",
-   "verifiedAt": "2026-12-07",
+   "verifiedAt": "2026-12-08",
    "addedAt": "2026-12-04T03:33:43.632Z",
    "source": "자동수집",
    "sourceLabel": "현대카드 진행 중 이벤트",
@@ -1964,7 +2032,7 @@
    "prizeType": "상품권·페이",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 24,
+   "dday": 23,
    "status": "진행중"
   },
   {
@@ -1989,7 +2057,7 @@
     "현대카드"
    ],
    "note": "",
-   "verifiedAt": "2026-12-07",
+   "verifiedAt": "2026-12-08",
    "addedAt": "2026-12-04T03:33:43.632Z",
    "source": "자동수집",
    "sourceLabel": "현대카드 진행 중 이벤트",
@@ -1998,7 +2066,7 @@
    "prizeType": "기타",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 24,
+   "dday": 23,
    "status": "진행중"
   },
   {
@@ -2023,7 +2091,7 @@
     "현대카드"
    ],
    "note": "",
-   "verifiedAt": "2026-12-07",
+   "verifiedAt": "2026-12-08",
    "addedAt": "2026-12-04T03:33:43.632Z",
    "source": "자동수집",
    "sourceLabel": "현대카드 진행 중 이벤트",
@@ -2032,7 +2100,7 @@
    "prizeType": "기프티콘",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 24,
+   "dday": 23,
    "status": "진행중"
   },
   {
@@ -2057,7 +2125,7 @@
     "현대카드"
    ],
    "note": "",
-   "verifiedAt": "2026-12-07",
+   "verifiedAt": "2026-12-08",
    "addedAt": "2026-12-04T03:33:43.632Z",
    "source": "자동수집",
    "sourceLabel": "현대카드 진행 중 이벤트",
@@ -2066,7 +2134,7 @@
    "prizeType": "상품권·페이",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 24,
+   "dday": 23,
    "status": "진행중"
   },
   {
@@ -2091,7 +2159,7 @@
     "현대카드"
    ],
    "note": "",
-   "verifiedAt": "2026-12-07",
+   "verifiedAt": "2026-12-08",
    "addedAt": "2026-12-04T03:33:43.632Z",
    "source": "자동수집",
    "sourceLabel": "현대카드 진행 중 이벤트",
@@ -2100,7 +2168,7 @@
    "prizeType": "상품권·페이",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 24,
+   "dday": 23,
    "status": "진행중"
   },
   {
@@ -2125,7 +2193,7 @@
     "현대카드"
    ],
    "note": "",
-   "verifiedAt": "2026-12-07",
+   "verifiedAt": "2026-12-08",
    "addedAt": "2026-12-04T03:33:43.632Z",
    "source": "자동수집",
    "sourceLabel": "현대카드 진행 중 이벤트",
@@ -2134,7 +2202,7 @@
    "prizeType": "기타",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 24,
+   "dday": 23,
    "status": "진행중"
   },
   {
@@ -2159,7 +2227,7 @@
     "현대카드"
    ],
    "note": "",
-   "verifiedAt": "2026-12-07",
+   "verifiedAt": "2026-12-08",
    "addedAt": "2026-12-04T03:33:43.632Z",
    "source": "자동수집",
    "sourceLabel": "현대카드 진행 중 이벤트",
@@ -2168,7 +2236,7 @@
    "prizeType": "기타",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 24,
+   "dday": 23,
    "status": "진행중"
   },
   {
@@ -2193,7 +2261,7 @@
     "현대카드"
    ],
    "note": "",
-   "verifiedAt": "2026-12-07",
+   "verifiedAt": "2026-12-08",
    "addedAt": "2026-12-04T03:33:43.632Z",
    "source": "자동수집",
    "sourceLabel": "현대카드 진행 중 이벤트",
@@ -2202,7 +2270,7 @@
    "prizeType": "상품권·페이",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 24,
+   "dday": 23,
    "status": "진행중"
   },
   {
@@ -2227,7 +2295,7 @@
     "현대카드"
    ],
    "note": "",
-   "verifiedAt": "2026-12-07",
+   "verifiedAt": "2026-12-08",
    "addedAt": "2026-12-04T03:33:43.632Z",
    "source": "자동수집",
    "sourceLabel": "현대카드 진행 중 이벤트",
@@ -2236,7 +2304,7 @@
    "prizeType": "상품권·페이",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 24,
+   "dday": 23,
    "status": "진행중"
   },
   {
@@ -2261,7 +2329,7 @@
     "현대카드"
    ],
    "note": "",
-   "verifiedAt": "2026-12-07",
+   "verifiedAt": "2026-12-08",
    "addedAt": "2026-12-04T03:33:43.632Z",
    "source": "자동수집",
    "sourceLabel": "현대카드 진행 중 이벤트",
@@ -2270,7 +2338,7 @@
    "prizeType": "상품권·페이",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 24,
+   "dday": 23,
    "status": "진행중"
   },
   {
@@ -2295,7 +2363,7 @@
     "현대카드"
    ],
    "note": "",
-   "verifiedAt": "2026-12-07",
+   "verifiedAt": "2026-12-08",
    "addedAt": "2026-12-04T03:33:43.632Z",
    "source": "자동수집",
    "sourceLabel": "현대카드 진행 중 이벤트",
@@ -2304,7 +2372,7 @@
    "prizeType": "상품권·페이",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 24,
+   "dday": 23,
    "status": "진행중"
   },
   {
@@ -2329,7 +2397,7 @@
     "현대카드"
    ],
    "note": "",
-   "verifiedAt": "2026-12-07",
+   "verifiedAt": "2026-12-08",
    "addedAt": "2026-12-04T03:33:43.632Z",
    "source": "자동수집",
    "sourceLabel": "현대카드 진행 중 이벤트",
@@ -2338,7 +2406,7 @@
    "prizeType": "상품권·페이",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 24,
+   "dday": 23,
    "status": "진행중"
   },
   {
@@ -2363,7 +2431,7 @@
     "현대카드"
    ],
    "note": "",
-   "verifiedAt": "2026-12-07",
+   "verifiedAt": "2026-12-08",
    "addedAt": "2026-12-04T03:33:43.632Z",
    "source": "자동수집",
    "sourceLabel": "현대카드 진행 중 이벤트",
@@ -2372,7 +2440,7 @@
    "prizeType": "상품권·페이",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 24,
+   "dday": 23,
    "status": "진행중"
   },
   {
@@ -2397,7 +2465,7 @@
     "현대카드"
    ],
    "note": "",
-   "verifiedAt": "2026-12-07",
+   "verifiedAt": "2026-12-08",
    "addedAt": "2026-12-04T03:33:43.632Z",
    "source": "자동수집",
    "sourceLabel": "현대카드 진행 중 이벤트",
@@ -2406,7 +2474,7 @@
    "prizeType": "기타",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 24,
+   "dday": 23,
    "status": "진행중"
   },
   {
@@ -2431,7 +2499,7 @@
     "KB국민카드"
    ],
    "note": "",
-   "verifiedAt": "2026-12-07",
+   "verifiedAt": "2026-12-08",
    "addedAt": "2026-12-04T03:33:44.463Z",
    "source": "자동수집",
    "sourceLabel": "KB국민카드 진행 이벤트",
@@ -2440,7 +2508,7 @@
    "prizeType": "기타",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 24,
+   "dday": 23,
    "status": "진행중"
   },
   {
@@ -2465,7 +2533,7 @@
     "KB국민카드"
    ],
    "note": "",
-   "verifiedAt": "2026-12-07",
+   "verifiedAt": "2026-12-08",
    "addedAt": "2026-12-04T03:33:44.463Z",
    "source": "자동수집",
    "sourceLabel": "KB국민카드 진행 이벤트",
@@ -2474,7 +2542,7 @@
    "prizeType": "상품권·페이",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 24,
+   "dday": 23,
    "status": "진행중"
   },
   {
@@ -2499,7 +2567,7 @@
     "KB국민카드"
    ],
    "note": "",
-   "verifiedAt": "2026-12-07",
+   "verifiedAt": "2026-12-08",
    "addedAt": "2026-12-04T03:33:44.463Z",
    "source": "자동수집",
    "sourceLabel": "KB국민카드 진행 이벤트",
@@ -2508,7 +2576,7 @@
    "prizeType": "상품권·페이",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 24,
+   "dday": 23,
    "status": "진행중"
   },
   {
@@ -2533,7 +2601,7 @@
     "KB국민카드"
    ],
    "note": "",
-   "verifiedAt": "2026-12-07",
+   "verifiedAt": "2026-12-08",
    "addedAt": "2026-12-04T03:33:44.463Z",
    "source": "자동수집",
    "sourceLabel": "KB국민카드 진행 이벤트",
@@ -2542,7 +2610,7 @@
    "prizeType": "상품권·페이",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 24,
+   "dday": 23,
    "status": "진행중"
   },
   {
@@ -2567,7 +2635,7 @@
     "KB국민카드"
    ],
    "note": "",
-   "verifiedAt": "2026-12-07",
+   "verifiedAt": "2026-12-08",
    "addedAt": "2026-12-04T03:33:44.463Z",
    "source": "자동수집",
    "sourceLabel": "KB국민카드 진행 이벤트",
@@ -2576,7 +2644,7 @@
    "prizeType": "기타",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 24,
+   "dday": 23,
    "status": "진행중"
   },
   {
@@ -2601,7 +2669,7 @@
     "KB국민카드"
    ],
    "note": "",
-   "verifiedAt": "2026-12-07",
+   "verifiedAt": "2026-12-08",
    "addedAt": "2026-12-04T03:33:44.463Z",
    "source": "자동수집",
    "sourceLabel": "KB국민카드 진행 이벤트",
@@ -2610,7 +2678,7 @@
    "prizeType": "기타",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 24,
+   "dday": 23,
    "status": "진행중"
   },
   {
@@ -2635,7 +2703,7 @@
     "KB국민카드"
    ],
    "note": "",
-   "verifiedAt": "2026-12-07",
+   "verifiedAt": "2026-12-08",
    "addedAt": "2026-12-04T03:33:44.463Z",
    "source": "자동수집",
    "sourceLabel": "KB국민카드 진행 이벤트",
@@ -2644,7 +2712,7 @@
    "prizeType": "기타",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 24,
+   "dday": 23,
    "status": "진행중"
   },
   {
@@ -2669,7 +2737,7 @@
     "KB국민카드"
    ],
    "note": "",
-   "verifiedAt": "2026-12-07",
+   "verifiedAt": "2026-12-08",
    "addedAt": "2026-12-04T03:33:44.463Z",
    "source": "자동수집",
    "sourceLabel": "KB국민카드 진행 이벤트",
@@ -2678,7 +2746,7 @@
    "prizeType": "기타",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 24,
+   "dday": 23,
    "status": "진행중"
   },
   {
@@ -2703,7 +2771,7 @@
     "KB국민카드"
    ],
    "note": "",
-   "verifiedAt": "2026-12-07",
+   "verifiedAt": "2026-12-08",
    "addedAt": "2026-12-04T03:33:44.463Z",
    "source": "자동수집",
    "sourceLabel": "KB국민카드 진행 이벤트",
@@ -2712,7 +2780,7 @@
    "prizeType": "기타",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 24,
+   "dday": 23,
    "status": "진행중"
   },
   {
@@ -2737,7 +2805,7 @@
     "KB국민카드"
    ],
    "note": "",
-   "verifiedAt": "2026-12-07",
+   "verifiedAt": "2026-12-08",
    "addedAt": "2026-12-04T03:33:44.463Z",
    "source": "자동수집",
    "sourceLabel": "KB국민카드 진행 이벤트",
@@ -2746,7 +2814,7 @@
    "prizeType": "상품권·페이",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 24,
+   "dday": 23,
    "status": "진행중"
   },
   {
@@ -2771,7 +2839,7 @@
     "KB국민카드"
    ],
    "note": "",
-   "verifiedAt": "2026-12-07",
+   "verifiedAt": "2026-12-08",
    "addedAt": "2026-12-04T03:33:44.463Z",
    "source": "자동수집",
    "sourceLabel": "KB국민카드 진행 이벤트",
@@ -2780,7 +2848,7 @@
    "prizeType": "기타",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 24,
+   "dday": 23,
    "status": "진행중"
   },
   {
@@ -2805,7 +2873,7 @@
     "KB국민카드"
    ],
    "note": "",
-   "verifiedAt": "2026-12-07",
+   "verifiedAt": "2026-12-08",
    "addedAt": "2026-12-04T03:33:44.463Z",
    "source": "자동수집",
    "sourceLabel": "KB국민카드 진행 이벤트",
@@ -2814,7 +2882,7 @@
    "prizeType": "기타",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 24,
+   "dday": 23,
    "status": "진행중"
   },
   {
@@ -2839,7 +2907,7 @@
     "KB국민카드"
    ],
    "note": "",
-   "verifiedAt": "2026-12-07",
+   "verifiedAt": "2026-12-08",
    "addedAt": "2026-12-04T03:36:33.119Z",
    "source": "자동수집",
    "sourceLabel": "KB국민카드 진행 이벤트",
@@ -2848,7 +2916,7 @@
    "prizeType": "기타",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 24,
+   "dday": 23,
    "status": "진행중"
   },
   {
@@ -2873,7 +2941,7 @@
     "KB국민카드"
    ],
    "note": "",
-   "verifiedAt": "2026-12-07",
+   "verifiedAt": "2026-12-08",
    "addedAt": "2026-12-04T03:36:33.119Z",
    "source": "자동수집",
    "sourceLabel": "KB국민카드 진행 이벤트",
@@ -2882,7 +2950,7 @@
    "prizeType": "기타",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 24,
+   "dday": 23,
    "status": "진행중"
   },
   {
@@ -2907,7 +2975,7 @@
     "KB국민카드"
    ],
    "note": "",
-   "verifiedAt": "2026-12-07",
+   "verifiedAt": "2026-12-08",
    "addedAt": "2026-12-04T03:36:33.119Z",
    "source": "자동수집",
    "sourceLabel": "KB국민카드 진행 이벤트",
@@ -2916,7 +2984,7 @@
    "prizeType": "상품권·페이",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 24,
+   "dday": 23,
    "status": "진행중"
   },
   {
@@ -2941,7 +3009,7 @@
     "KB국민카드"
    ],
    "note": "",
-   "verifiedAt": "2026-12-07",
+   "verifiedAt": "2026-12-08",
    "addedAt": "2026-12-04T03:36:33.119Z",
    "source": "자동수집",
    "sourceLabel": "KB국민카드 진행 이벤트",
@@ -2950,7 +3018,7 @@
    "prizeType": "상품권·페이",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 24,
+   "dday": 23,
    "status": "진행중"
   },
   {
@@ -2975,7 +3043,7 @@
     "KB국민카드"
    ],
    "note": "",
-   "verifiedAt": "2026-12-07",
+   "verifiedAt": "2026-12-08",
    "addedAt": "2026-12-04T03:36:33.119Z",
    "source": "자동수집",
    "sourceLabel": "KB국민카드 진행 이벤트",
@@ -2984,7 +3052,7 @@
    "prizeType": "기타",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 24,
+   "dday": 23,
    "status": "진행중"
   },
   {
@@ -3009,7 +3077,7 @@
     "KB국민카드"
    ],
    "note": "",
-   "verifiedAt": "2026-12-07",
+   "verifiedAt": "2026-12-08",
    "addedAt": "2026-12-04T03:36:33.119Z",
    "source": "자동수집",
    "sourceLabel": "KB국민카드 진행 이벤트",
@@ -3018,7 +3086,7 @@
    "prizeType": "기타",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 24,
+   "dday": 23,
    "status": "진행중"
   },
   {
@@ -3043,7 +3111,7 @@
     "KB국민카드"
    ],
    "note": "",
-   "verifiedAt": "2026-12-07",
+   "verifiedAt": "2026-12-08",
    "addedAt": "2026-12-04T03:36:33.119Z",
    "source": "자동수집",
    "sourceLabel": "KB국민카드 진행 이벤트",
@@ -3052,7 +3120,7 @@
    "prizeType": "현물·전자기기",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 24,
+   "dday": 23,
    "status": "진행중"
   },
   {
@@ -3077,7 +3145,7 @@
     "KB국민카드"
    ],
    "note": "",
-   "verifiedAt": "2026-12-07",
+   "verifiedAt": "2026-12-08",
    "addedAt": "2026-12-04T03:36:33.119Z",
    "source": "자동수집",
    "sourceLabel": "KB국민카드 진행 이벤트",
@@ -3086,7 +3154,7 @@
    "prizeType": "기타",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 24,
+   "dday": 23,
    "status": "진행중"
   },
   {
@@ -3111,7 +3179,7 @@
     "KB국민카드"
    ],
    "note": "",
-   "verifiedAt": "2026-12-07",
+   "verifiedAt": "2026-12-08",
    "addedAt": "2026-12-04T03:36:33.119Z",
    "source": "자동수집",
    "sourceLabel": "KB국민카드 진행 이벤트",
@@ -3120,7 +3188,7 @@
    "prizeType": "기타",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 24,
+   "dday": 23,
    "status": "진행중"
   },
   {
@@ -3145,7 +3213,7 @@
     "KB국민카드"
    ],
    "note": "",
-   "verifiedAt": "2026-12-07",
+   "verifiedAt": "2026-12-08",
    "addedAt": "2026-12-04T03:36:33.119Z",
    "source": "자동수집",
    "sourceLabel": "KB국민카드 진행 이벤트",
@@ -3154,7 +3222,7 @@
    "prizeType": "기타",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 24,
+   "dday": 23,
    "status": "진행중"
   },
   {
@@ -3179,7 +3247,7 @@
     "KB국민카드"
    ],
    "note": "",
-   "verifiedAt": "2026-12-07",
+   "verifiedAt": "2026-12-08",
    "addedAt": "2026-12-04T03:36:33.119Z",
    "source": "자동수집",
    "sourceLabel": "KB국민카드 진행 이벤트",
@@ -3188,7 +3256,7 @@
    "prizeType": "기타",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 24,
+   "dday": 23,
    "status": "진행중"
   },
   {
@@ -3213,7 +3281,7 @@
     "KB국민카드"
    ],
    "note": "",
-   "verifiedAt": "2026-12-07",
+   "verifiedAt": "2026-12-08",
    "addedAt": "2026-12-04T03:36:33.119Z",
    "source": "자동수집",
    "sourceLabel": "KB국민카드 진행 이벤트",
@@ -3222,7 +3290,7 @@
    "prizeType": "기타",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 24,
+   "dday": 23,
    "status": "진행중"
   },
   {
@@ -3247,7 +3315,7 @@
     "KB국민카드"
    ],
    "note": "",
-   "verifiedAt": "2026-12-07",
+   "verifiedAt": "2026-12-08",
    "addedAt": "2026-12-04T03:36:33.119Z",
    "source": "자동수집",
    "sourceLabel": "KB국민카드 진행 이벤트",
@@ -3256,7 +3324,7 @@
    "prizeType": "기타",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 24,
+   "dday": 23,
    "status": "진행중"
   },
   {
@@ -3281,7 +3349,7 @@
     "KB국민카드"
    ],
    "note": "",
-   "verifiedAt": "2026-12-07",
+   "verifiedAt": "2026-12-08",
    "addedAt": "2026-12-04T03:36:33.119Z",
    "source": "자동수집",
    "sourceLabel": "KB국민카드 진행 이벤트",
@@ -3290,7 +3358,7 @@
    "prizeType": "기타",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 24,
+   "dday": 23,
    "status": "진행중"
   },
   {
@@ -3315,7 +3383,7 @@
     "KB국민카드"
    ],
    "note": "",
-   "verifiedAt": "2026-12-07",
+   "verifiedAt": "2026-12-08",
    "addedAt": "2026-12-04T03:36:33.119Z",
    "source": "자동수집",
    "sourceLabel": "KB국민카드 진행 이벤트",
@@ -3324,7 +3392,7 @@
    "prizeType": "기프티콘",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 24,
+   "dday": 23,
    "status": "진행중"
   },
   {
@@ -3349,7 +3417,7 @@
     "KB국민카드"
    ],
    "note": "",
-   "verifiedAt": "2026-12-07",
+   "verifiedAt": "2026-12-08",
    "addedAt": "2026-12-04T03:36:33.119Z",
    "source": "자동수집",
    "sourceLabel": "KB국민카드 진행 이벤트",
@@ -3358,7 +3426,7 @@
    "prizeType": "상품권·페이",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 24,
+   "dday": 23,
    "status": "진행중"
   },
   {
@@ -3383,7 +3451,7 @@
     "KB국민카드"
    ],
    "note": "",
-   "verifiedAt": "2026-12-07",
+   "verifiedAt": "2026-12-08",
    "addedAt": "2026-12-04T03:36:33.119Z",
    "source": "자동수집",
    "sourceLabel": "KB국민카드 진행 이벤트",
@@ -3392,7 +3460,7 @@
    "prizeType": "상품권·페이",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 24,
+   "dday": 23,
    "status": "진행중"
   },
   {
@@ -3417,7 +3485,7 @@
     "KB국민카드"
    ],
    "note": "",
-   "verifiedAt": "2026-12-07",
+   "verifiedAt": "2026-12-08",
    "addedAt": "2026-12-04T03:36:33.119Z",
    "source": "자동수집",
    "sourceLabel": "KB국민카드 진행 이벤트",
@@ -3426,7 +3494,7 @@
    "prizeType": "기타",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 24,
+   "dday": 23,
    "status": "진행중"
   },
   {
@@ -3451,7 +3519,7 @@
     "KB국민카드"
    ],
    "note": "",
-   "verifiedAt": "2026-12-07",
+   "verifiedAt": "2026-12-08",
    "addedAt": "2026-12-04T03:36:33.119Z",
    "source": "자동수집",
    "sourceLabel": "KB국민카드 진행 이벤트",
@@ -3460,7 +3528,7 @@
    "prizeType": "상품권·페이",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 24,
+   "dday": 23,
    "status": "진행중"
   },
   {
@@ -3485,7 +3553,7 @@
     "KB국민카드"
    ],
    "note": "",
-   "verifiedAt": "2026-12-07",
+   "verifiedAt": "2026-12-08",
    "addedAt": "2026-12-04T03:36:33.119Z",
    "source": "자동수집",
    "sourceLabel": "KB국민카드 진행 이벤트",
@@ -3494,7 +3562,7 @@
    "prizeType": "기타",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 24,
+   "dday": 23,
    "status": "진행중"
   },
   {
@@ -3519,7 +3587,7 @@
     "KB국민카드"
    ],
    "note": "",
-   "verifiedAt": "2026-12-07",
+   "verifiedAt": "2026-12-08",
    "addedAt": "2026-12-04T03:36:33.119Z",
    "source": "자동수집",
    "sourceLabel": "KB국민카드 진행 이벤트",
@@ -3528,7 +3596,7 @@
    "prizeType": "상품권·페이",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 24,
+   "dday": 23,
    "status": "진행중"
   },
   {
@@ -3553,7 +3621,7 @@
     "KB국민카드"
    ],
    "note": "",
-   "verifiedAt": "2026-12-07",
+   "verifiedAt": "2026-12-08",
    "addedAt": "2026-12-04T03:36:33.119Z",
    "source": "자동수집",
    "sourceLabel": "KB국민카드 진행 이벤트",
@@ -3562,7 +3630,7 @@
    "prizeType": "기타",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 24,
+   "dday": 23,
    "status": "진행중"
   },
   {
@@ -3587,7 +3655,7 @@
     "KB국민카드"
    ],
    "note": "",
-   "verifiedAt": "2026-12-07",
+   "verifiedAt": "2026-12-08",
    "addedAt": "2026-12-04T03:36:33.119Z",
    "source": "자동수집",
    "sourceLabel": "KB국민카드 진행 이벤트",
@@ -3596,7 +3664,7 @@
    "prizeType": "기타",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 24,
+   "dday": 23,
    "status": "진행중"
   },
   {
@@ -3621,7 +3689,7 @@
     "KB국민카드"
    ],
    "note": "",
-   "verifiedAt": "2026-12-07",
+   "verifiedAt": "2026-12-08",
    "addedAt": "2026-12-04T03:36:33.119Z",
    "source": "자동수집",
    "sourceLabel": "KB국민카드 진행 이벤트",
@@ -3630,7 +3698,7 @@
    "prizeType": "기타",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 24,
+   "dday": 23,
    "status": "진행중"
   },
   {
@@ -3655,7 +3723,7 @@
     "KB국민카드"
    ],
    "note": "",
-   "verifiedAt": "2026-12-07",
+   "verifiedAt": "2026-12-08",
    "addedAt": "2026-12-04T03:36:33.119Z",
    "source": "자동수집",
    "sourceLabel": "KB국민카드 진행 이벤트",
@@ -3664,7 +3732,7 @@
    "prizeType": "상품권·페이",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 24,
+   "dday": 23,
    "status": "진행중"
   },
   {
@@ -3689,7 +3757,7 @@
     "KB국민카드"
    ],
    "note": "",
-   "verifiedAt": "2026-12-07",
+   "verifiedAt": "2026-12-08",
    "addedAt": "2026-12-04T03:36:33.119Z",
    "source": "자동수집",
    "sourceLabel": "KB국민카드 진행 이벤트",
@@ -3698,7 +3766,7 @@
    "prizeType": "기타",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 24,
+   "dday": 23,
    "status": "진행중"
   },
   {
@@ -3723,7 +3791,7 @@
     "KB국민카드"
    ],
    "note": "",
-   "verifiedAt": "2026-12-07",
+   "verifiedAt": "2026-12-08",
    "addedAt": "2026-12-04T03:36:33.119Z",
    "source": "자동수집",
    "sourceLabel": "KB국민카드 진행 이벤트",
@@ -3732,7 +3800,7 @@
    "prizeType": "기타",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 24,
+   "dday": 23,
    "status": "진행중"
   },
   {
@@ -3757,7 +3825,7 @@
     "KB국민카드"
    ],
    "note": "",
-   "verifiedAt": "2026-12-07",
+   "verifiedAt": "2026-12-08",
    "addedAt": "2026-12-04T03:36:33.119Z",
    "source": "자동수집",
    "sourceLabel": "KB국민카드 진행 이벤트",
@@ -3766,7 +3834,7 @@
    "prizeType": "기타",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 24,
+   "dday": 23,
    "status": "진행중"
   },
   {
@@ -3791,7 +3859,7 @@
     "배스킨라빈스"
    ],
    "note": "",
-   "verifiedAt": "2026-12-07",
+   "verifiedAt": "2026-12-08",
    "addedAt": "2026-12-04T03:33:46.441Z",
    "source": "자동수집",
    "sourceLabel": "배스킨라빈스 이벤트",
@@ -3800,7 +3868,7 @@
    "prizeType": "상품권·페이",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 24,
+   "dday": 23,
    "status": "진행중"
   },
   {
@@ -3825,7 +3893,7 @@
     "배스킨라빈스"
    ],
    "note": "",
-   "verifiedAt": "2026-12-07",
+   "verifiedAt": "2026-12-08",
    "addedAt": "2026-12-04T03:33:46.441Z",
    "source": "자동수집",
    "sourceLabel": "배스킨라빈스 이벤트",
@@ -3834,7 +3902,7 @@
    "prizeType": "기타",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 24,
+   "dday": 23,
    "status": "진행중"
   },
   {
@@ -3859,7 +3927,7 @@
     "배스킨라빈스"
    ],
    "note": "",
-   "verifiedAt": "2026-12-07",
+   "verifiedAt": "2026-12-08",
    "addedAt": "2026-12-04T03:33:46.441Z",
    "source": "자동수집",
    "sourceLabel": "배스킨라빈스 이벤트",
@@ -3868,7 +3936,7 @@
    "prizeType": "기프티콘",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 24,
+   "dday": 23,
    "status": "진행중"
   },
   {
@@ -3893,7 +3961,7 @@
     "배스킨라빈스"
    ],
    "note": "",
-   "verifiedAt": "2026-12-07",
+   "verifiedAt": "2026-12-08",
    "addedAt": "2026-12-04T03:33:46.441Z",
    "source": "자동수집",
    "sourceLabel": "배스킨라빈스 이벤트",
@@ -3902,7 +3970,7 @@
    "prizeType": "기타",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 24,
+   "dday": 23,
    "status": "진행중"
   },
   {
@@ -3927,7 +3995,7 @@
     "배스킨라빈스"
    ],
    "note": "",
-   "verifiedAt": "2026-12-07",
+   "verifiedAt": "2026-12-08",
    "addedAt": "2026-12-04T03:33:46.441Z",
    "source": "자동수집",
    "sourceLabel": "배스킨라빈스 이벤트",
@@ -3936,7 +4004,7 @@
    "prizeType": "기타",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 24,
+   "dday": 23,
    "status": "진행중"
   },
   {
@@ -3961,7 +4029,7 @@
     "배스킨라빈스"
    ],
    "note": "",
-   "verifiedAt": "2026-12-07",
+   "verifiedAt": "2026-12-08",
    "addedAt": "2026-12-04T03:33:46.441Z",
    "source": "자동수집",
    "sourceLabel": "배스킨라빈스 이벤트",
@@ -3970,7 +4038,7 @@
    "prizeType": "기타",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 24,
+   "dday": 23,
    "status": "진행중"
   },
   {
@@ -3995,7 +4063,7 @@
     "배스킨라빈스"
    ],
    "note": "",
-   "verifiedAt": "2026-12-07",
+   "verifiedAt": "2026-12-08",
    "addedAt": "2026-12-04T03:33:46.441Z",
    "source": "자동수집",
    "sourceLabel": "배스킨라빈스 이벤트",
@@ -4004,7 +4072,7 @@
    "prizeType": "상품권·페이",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 24,
+   "dday": 23,
    "status": "진행중"
   },
   {
@@ -4029,7 +4097,7 @@
     "알라딘"
    ],
    "note": "",
-   "verifiedAt": "2026-12-07",
+   "verifiedAt": "2026-12-08",
    "addedAt": "2026-12-04T03:33:46.886Z",
    "source": "자동수집",
    "sourceLabel": "알라딘 이벤트",
@@ -4038,7 +4106,7 @@
    "prizeType": "기타",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 24,
+   "dday": 23,
    "status": "진행중"
   },
   {
@@ -4063,7 +4131,7 @@
     "알라딘"
    ],
    "note": "",
-   "verifiedAt": "2026-12-07",
+   "verifiedAt": "2026-12-08",
    "addedAt": "2026-12-04T03:33:46.886Z",
    "source": "자동수집",
    "sourceLabel": "알라딘 이벤트",
@@ -4072,7 +4140,7 @@
    "prizeType": "기타",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 24,
+   "dday": 23,
    "status": "진행중"
   },
   {
@@ -4097,7 +4165,7 @@
     "알라딘"
    ],
    "note": "",
-   "verifiedAt": "2026-12-07",
+   "verifiedAt": "2026-12-08",
    "addedAt": "2026-12-04T03:33:46.886Z",
    "source": "자동수집",
    "sourceLabel": "알라딘 이벤트",
@@ -4106,41 +4174,7 @@
    "prizeType": "기타",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 24,
-   "status": "진행중"
-  },
-  {
-   "id": "auto-ed8f194aea",
-   "title": "[단독] 네컷사진 프레임 아크릴 스탠드(대상도서 구매 시)",
-   "organizer": "알라딘",
-   "category": "기업",
-   "type": "경품·이벤트",
-   "start": "2026-12-01",
-   "end": "2026-12-31",
-   "endTime": "",
-   "announceDate": "",
-   "announceNote": "",
-   "winners": "",
-   "prize": "원문 확인",
-   "howTo": "원문 확인",
-   "steps": [],
-   "cautions": "",
-   "target": "",
-   "url": "https://www.aladin.co.kr/events/wevent.aspx?EventId=319034",
-   "tags": [
-    "알라딘"
-   ],
-   "note": "",
-   "verifiedAt": "2026-12-07",
-   "addedAt": "2026-12-04T03:33:46.886Z",
-   "source": "자동수집",
-   "sourceLabel": "알라딘 이벤트",
-   "sourceId": "aladin-event",
-   "entryType": "단순응모",
-   "prizeType": "상금·시상",
-   "freeEntry": false,
-   "cost": "paid",
-   "dday": 24,
+   "dday": 23,
    "status": "진행중"
   },
   {
@@ -4165,7 +4199,7 @@
     "농심"
    ],
    "note": "",
-   "verifiedAt": "2026-12-07",
+   "verifiedAt": "2026-12-08",
    "addedAt": "2026-12-04T03:34:48.239Z",
    "source": "자동수집",
    "sourceLabel": "농심 진행 중 이벤트",
@@ -4174,7 +4208,7 @@
    "prizeType": "기타",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 24,
+   "dday": 23,
    "status": "진행중"
   },
   {
@@ -4199,7 +4233,7 @@
     "농심"
    ],
    "note": "",
-   "verifiedAt": "2026-12-07",
+   "verifiedAt": "2026-12-08",
    "addedAt": "2026-12-04T03:34:48.239Z",
    "source": "자동수집",
    "sourceLabel": "농심 진행 중 이벤트",
@@ -4208,7 +4242,7 @@
    "prizeType": "기타",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 24,
+   "dday": 23,
    "status": "진행중"
   },
   {
@@ -4233,7 +4267,7 @@
     "농심"
    ],
    "note": "",
-   "verifiedAt": "2026-12-07",
+   "verifiedAt": "2026-12-08",
    "addedAt": "2026-12-04T03:34:48.239Z",
    "source": "자동수집",
    "sourceLabel": "농심 진행 중 이벤트",
@@ -4242,7 +4276,7 @@
    "prizeType": "기타",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 24,
+   "dday": 23,
    "status": "진행중"
   },
   {
@@ -4267,7 +4301,7 @@
     "현대카드"
    ],
    "note": "",
-   "verifiedAt": "2026-12-07",
+   "verifiedAt": "2026-12-08",
    "addedAt": "2026-12-04T03:33:43.632Z",
    "source": "자동수집",
    "sourceLabel": "현대카드 진행 중 이벤트",
@@ -4276,7 +4310,7 @@
    "prizeType": "기타",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 28,
+   "dday": 27,
    "status": "진행중"
   },
   {
@@ -4303,7 +4337,7 @@
     "서울공예박물관 전시기획과"
    ],
    "note": "",
-   "verifiedAt": "2026-12-07",
+   "verifiedAt": "2026-12-08",
    "addedAt": "2026-11-26T13:32:30.887Z",
    "source": "자동수집",
    "sourceLabel": "내 손안에 서울 공모전",
@@ -4312,7 +4346,7 @@
    "prizeType": "기타",
    "freeEntry": false,
    "cost": "free",
-   "dday": 34,
+   "dday": 33,
    "status": "진행중"
   },
   {
@@ -4337,7 +4371,7 @@
     "알라딘"
    ],
    "note": "",
-   "verifiedAt": "2026-12-07",
+   "verifiedAt": "2026-12-08",
    "addedAt": "2026-12-06T22:04:10.920Z",
    "source": "자동수집",
    "sourceLabel": "알라딘 이벤트",
@@ -4346,7 +4380,7 @@
    "prizeType": "기타",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 44,
+   "dday": 43,
    "status": "진행중"
   },
   {
@@ -4371,7 +4405,7 @@
     "알라딘"
    ],
    "note": "",
-   "verifiedAt": "2026-12-07",
+   "verifiedAt": "2026-12-08",
    "addedAt": "2026-12-04T03:33:46.886Z",
    "source": "자동수집",
    "sourceLabel": "알라딘 이벤트",
@@ -4380,7 +4414,7 @@
    "prizeType": "기프티콘",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 51,
+   "dday": 50,
    "status": "진행중"
   },
   {
@@ -4419,7 +4453,7 @@
    "prizeType": "기프티콘",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 55,
+   "dday": 54,
    "status": "진행중"
   },
   {
@@ -4444,7 +4478,7 @@
     "KB국민카드"
    ],
    "note": "",
-   "verifiedAt": "2026-12-07",
+   "verifiedAt": "2026-12-08",
    "addedAt": "2026-12-04T03:36:33.119Z",
    "source": "자동수집",
    "sourceLabel": "KB국민카드 진행 이벤트",
@@ -4453,7 +4487,7 @@
    "prizeType": "상품권·페이",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 55,
+   "dday": 54,
    "status": "진행중"
   },
   {
@@ -4478,7 +4512,7 @@
     "농심"
    ],
    "note": "",
-   "verifiedAt": "2026-12-07",
+   "verifiedAt": "2026-12-08",
    "addedAt": "2026-12-04T03:34:48.239Z",
    "source": "자동수집",
    "sourceLabel": "농심 진행 중 이벤트",
@@ -4487,7 +4521,7 @@
    "prizeType": "기타",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 55,
+   "dday": 54,
    "status": "진행중"
   },
   {
@@ -4512,7 +4546,7 @@
     "KB국민카드"
    ],
    "note": "",
-   "verifiedAt": "2026-12-07",
+   "verifiedAt": "2026-12-08",
    "addedAt": "2026-12-04T03:36:33.119Z",
    "source": "자동수집",
    "sourceLabel": "KB국민카드 진행 이벤트",
@@ -4521,7 +4555,7 @@
    "prizeType": "상품권·페이",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 75,
+   "dday": 74,
    "status": "진행중"
   },
   {
@@ -4546,7 +4580,7 @@
     "배스킨라빈스"
    ],
    "note": "",
-   "verifiedAt": "2026-12-07",
+   "verifiedAt": "2026-12-08",
    "addedAt": "2026-12-04T03:33:46.441Z",
    "source": "자동수집",
    "sourceLabel": "배스킨라빈스 이벤트",
@@ -4555,7 +4589,7 @@
    "prizeType": "기프티콘",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 83,
+   "dday": 82,
    "status": "진행중"
   },
   {
@@ -4580,7 +4614,7 @@
     "배스킨라빈스"
    ],
    "note": "",
-   "verifiedAt": "2026-12-07",
+   "verifiedAt": "2026-12-08",
    "addedAt": "2026-12-04T03:33:46.441Z",
    "source": "자동수집",
    "sourceLabel": "배스킨라빈스 이벤트",
@@ -4589,7 +4623,7 @@
    "prizeType": "기프티콘",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 83,
+   "dday": 82,
    "status": "진행중"
   },
   {
@@ -4614,7 +4648,7 @@
     "알라딘"
    ],
    "note": "",
-   "verifiedAt": "2026-12-07",
+   "verifiedAt": "2026-12-08",
    "addedAt": "2026-12-04T03:33:46.886Z",
    "source": "자동수집",
    "sourceLabel": "알라딘 이벤트",
@@ -4623,7 +4657,7 @@
    "prizeType": "현물·전자기기",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 85,
+   "dday": 84,
    "status": "진행중"
   },
   {
@@ -4648,7 +4682,7 @@
     "KB국민카드"
    ],
    "note": "",
-   "verifiedAt": "2026-12-07",
+   "verifiedAt": "2026-12-08",
    "addedAt": "2026-12-04T03:36:33.119Z",
    "source": "자동수집",
    "sourceLabel": "KB국민카드 진행 이벤트",
@@ -4657,7 +4691,7 @@
    "prizeType": "상품권·페이",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 114,
+   "dday": 113,
    "status": "진행중"
   },
   {
@@ -4682,7 +4716,7 @@
     "KB국민카드"
    ],
    "note": "",
-   "verifiedAt": "2026-12-07",
+   "verifiedAt": "2026-12-08",
    "addedAt": "2026-12-04T03:36:33.119Z",
    "source": "자동수집",
    "sourceLabel": "KB국민카드 진행 이벤트",
@@ -4691,7 +4725,7 @@
    "prizeType": "기타",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 114,
+   "dday": 113,
    "status": "진행중"
   },
   {
@@ -4732,7 +4766,7 @@
    "prizeType": "현물·전자기기",
    "freeEntry": true,
    "cost": "free",
-   "dday": 175,
+   "dday": 174,
    "status": "진행중"
   },
   {
@@ -4757,7 +4791,7 @@
     "롯데카드"
    ],
    "note": "",
-   "verifiedAt": "2026-12-07",
+   "verifiedAt": "2026-12-08",
    "addedAt": "2026-12-04T03:33:45.902Z",
    "source": "자동수집",
    "sourceLabel": "롯데카드 진행 이벤트",
@@ -4766,7 +4800,7 @@
    "prizeType": "기타",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 287,
+   "dday": 286,
    "status": "진행중"
   },
   {
@@ -4791,7 +4825,7 @@
     "롯데카드"
    ],
    "note": "",
-   "verifiedAt": "2026-12-07",
+   "verifiedAt": "2026-12-08",
    "addedAt": "2026-12-04T03:33:45.902Z",
    "source": "자동수집",
    "sourceLabel": "롯데카드 진행 이벤트",
@@ -4800,7 +4834,7 @@
    "prizeType": "기프티콘",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 297,
+   "dday": 296,
    "status": "진행중"
   },
   {
@@ -4825,7 +4859,7 @@
     "배스킨라빈스"
    ],
    "note": "",
-   "verifiedAt": "2026-12-07",
+   "verifiedAt": "2026-12-08",
    "addedAt": "2026-12-04T03:33:46.441Z",
    "source": "자동수집",
    "sourceLabel": "배스킨라빈스 이벤트",
@@ -4834,7 +4868,7 @@
    "prizeType": "상품권·페이",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 304,
+   "dday": 303,
    "status": "진행중"
   },
   {
@@ -4859,7 +4893,7 @@
     "롯데카드"
    ],
    "note": "",
-   "verifiedAt": "2026-12-07",
+   "verifiedAt": "2026-12-08",
    "addedAt": "2026-12-04T03:33:45.902Z",
    "source": "자동수집",
    "sourceLabel": "롯데카드 진행 이벤트",
@@ -4868,7 +4902,7 @@
    "prizeType": "기타",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 328,
+   "dday": 327,
    "status": "진행중"
   },
   {
@@ -4893,7 +4927,7 @@
     "롯데카드"
    ],
    "note": "",
-   "verifiedAt": "2026-12-07",
+   "verifiedAt": "2026-12-08",
    "addedAt": "2026-12-04T03:33:45.902Z",
    "source": "자동수집",
    "sourceLabel": "롯데카드 진행 이벤트",
@@ -4902,7 +4936,7 @@
    "prizeType": "기타",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 358,
+   "dday": 357,
    "status": "진행중"
   },
   {
@@ -4927,7 +4961,7 @@
     "롯데카드"
    ],
    "note": "",
-   "verifiedAt": "2026-12-07",
+   "verifiedAt": "2026-12-08",
    "addedAt": "2026-12-04T03:33:45.902Z",
    "source": "자동수집",
    "sourceLabel": "롯데카드 진행 이벤트",
@@ -4936,7 +4970,7 @@
    "prizeType": "상품권·페이",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 389,
+   "dday": 388,
    "status": "진행중"
   }
  ]
