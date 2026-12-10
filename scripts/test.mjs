@@ -12,6 +12,7 @@ import {
   parseSeoulEvent, parseMediahub, parseModu, parseTouredu, seoulJsonLd, enrichSeoul, tidySteps, looseDate, classify,
   parseHyundaiCard, parseKbCard, parseLotteCard, parseBrEvent, parseAladinEvent, parseNongshimEvent,
   parseBusanEvent, parseGgContest, parseIncheonEvent, PARSERS,
+  parseTalkDaegu, parseTfoodNotice, parseKmaEvent, parseStampEvent, parseAcrcSurvey, parseGoodPriceNotice, periodFromText, enrichNotice,
 } from './collect.mjs';
 import {
   register as apiRegister, login as apiLogin, logout as apiLogout, me as apiMe, changePassword as apiChangePassword,
@@ -208,6 +209,57 @@ const incheonHtml = `<table><tbody>
 const ic = parseIncheonEvent(incheonHtml, { category: '정부·지자체' });
 ok('인천: 종료 제외 1건 파싱', ic.length === 1, String(ic.length));
 ok('인천: 기간·절대 URL', ic[0] && ic[0].end === '2026-12-20' && ic[0].url === 'https://www.incheon.go.kr/IC020701/view?eventSn=370&srchSttus=ING', JSON.stringify(ic[0] || {}));
+
+/* 2-2. 2026-12-10 추가한 소스 파서 */
+const daeguHtml = `<li><div class="prog_area"><span>진행중</span>2026.11.30~2026.12.13</div>
+<div class="box_share"><a onclick="fn_kakaotalk('VOTEMID_00004900','2026년 토크대구 이용자 만족도 조사','',1044);">카카오톡</a></div></li>
+<li><div class="prog_area"><span>종료</span>2026.11.20~2026.12.02</div>
+<div class="box_share"><a onclick="fn_kakaotalk('VOTEMID_00004880','대구광역시 폭염 대응 시민 의견조사','',1402);">카카오톡</a></div></li>`;
+const dg = parseTalkDaegu(daeguHtml, { category: '정부·지자체', menuId: '00000503', name: '대구광역시 토크대구 설문' });
+ok('토크대구: 진행중 1건만 파싱', dg.length === 1, String(dg.length));
+ok('토크대구: 제목·기간·상세 URL', dg[0] && dg[0].title === '2026년 토크대구 이용자 만족도 조사' && dg[0].start === '2026-11-30' && dg[0].end === '2026-12-13' && dg[0].url.includes('vote_id=VOTEMID_00004900'), JSON.stringify(dg[0] || {}));
+
+const tfoodHtml = `<tr class="list_new"><td class="center">4<input type="hidden" name="boardSeq0" id="boardSeq0" value="29966" /></td>
+<td><a href="#" onclick="javascript: detail('0'); return false;" >[이벤트] 식품이력퀴즈 이벤트, 이력제품 찾아보자!(~12/14)</a></td><td class="center">관리자</td><td class="center">2026-12-01</td></tr>
+<tr class="list_new"><td class="center">3<input type="hidden" name="boardSeq1" id="boardSeq1" value="29900" /></td>
+<td><a href="#" onclick="javascript: detail('1'); return false;" >[당첨자발표] 식품이력추적관리 퀴즈 이벤트</a></td><td class="center">관리자</td><td class="center">2026-09-18</td></tr>`;
+const tf = parseTfoodNotice(tfoodHtml, { category: '공공기관' });
+ok('식품안전정보원: 이벤트 글 1건만 파싱', tf.length === 1, String(tf.length));
+ok('식품안전정보원: 제목 정리·마감일·상세 URL', tf[0] && tf[0].title === '식품이력퀴즈 이벤트, 이력제품 찾아보자!' && tf[0].end === '2026-12-14' && tf[0].url.includes('boardSeq=29966'), JSON.stringify(tf[0] || {}));
+
+const kmaHtml = `<li><a href="/jbsci/kor/festival/event?viewMode=view&ca=&sel_search=&txt_search=&page=&idx=55" class="link"></a>
+<dl><dd><span class="ico_ing">진행중</span><span class="sbj">2026년 24절기 SNS이벤트, 스물한 번째 절기 대설</span>
+<span class="date"><strong>이벤트 기간</strong>2026/12/08~2026/12/21</span></dd></dl></li>`;
+const km = parseKmaEvent(kmaHtml, { category: '공공기관', organizer: '국립전북기상과학관', baseUrl: 'https://science.kma.go.kr' });
+ok('기상과학관: 1건 파싱', km.length === 1, String(km.length));
+ok('기상과학관: 기간·절대 URL', km[0] && km[0].end === '2026-12-21' && km[0].url.startsWith('https://science.kma.go.kr/jbsci/'), JSON.stringify(km[0] || {}));
+
+const stampHtml = `<li><button type="submit" form="portal-board-navigation" name="nav" value="post:2000403:1" class="portal-board-gallery-link" title="[당첨자 발표] 2027 정미년 연하우표 발행 이벤트"></button></li>
+<li><button type="submit" form="portal-board-navigation" name="nav" value="post:2000389:1" class="portal-board-gallery-link" title="[이벤트] 2027 정미년(丁未年) 우표 속 동물은?"></button></li>`;
+const st = parseStampEvent(stampHtml, { category: '공공기관' });
+ok('우표포털: 당첨자 발표 제외 1건', st.length === 1, String(st.length));
+ok('우표포털: 제목·상세 URL', st[0] && st[0].title === '2027 정미년(丁未年) 우표 속 동물은?' && st[0].url.includes('bbsno=2000389'), JSON.stringify(st[0] || {}));
+
+const acrcJson = { model: { surveyList: [
+  { qsnId: '202600006', status: '진행중', qsnYmd: '2026-12-08 ~ 2026-12-17', sbjt: '2026년 국민권익위원회 대표 홈페이지 이용자 만족도 조사' },
+  { qsnId: '202600005', status: '완료', qsnYmd: '2026-08-10 ~ 2026-08-14', sbjt: '지난 설문' },
+  { qsnId: '202600004', status: '진행중', qsnYmd: '2026-08-10 ~ 2026-08-14', sbjt: '(테스트) 테스트 설문' },
+] } };
+const ac = parseAcrcSurvey(acrcJson, { category: '정부·지자체' });
+ok('권익위 설문: 진행중·테스트 제외 1건', ac.length === 1, String(ac.length));
+ok('권익위 설문: 기간·상세 URL', ac[0] && ac[0].end === '2026-12-17' && ac[0].url.endsWith('qsnId=202600006'), JSON.stringify(ac[0] || {}));
+
+const gpHtml = `<tr><td><img src="/images/public/sub/notice_display.png" alt=""></td><td style="text-align:left;">
+<a href="/cmnt/boardInfo.do?bbsId=BBSCTT_00101&amp;bbscttSn=68" class="link" onclick="goInfo('68'); return false;">착한가격업소 및 홈페이지 이용자 만족도 설문조사 이벤트 안내 </a></td><td>관리자</td><td>2026-11-19</td><td>12,107</td></tr>
+<tr><td></td><td style="text-align:left;"><a href="/cmnt/boardInfo.do?bbsId=BBSCTT_00101&amp;bbscttSn=67" class="link">2026년 예산 공개 안내</a></td><td>관리자</td><td>2026-11-10</td><td>120</td></tr>`;
+const gp = parseGoodPriceNotice(gpHtml, { category: '정부·지자체' });
+ok('착한가격업소: 이벤트 글 1건만 파싱', gp.length === 1, String(gp.length));
+ok('착한가격업소: 제목·상세 URL', gp[0] && gp[0].url.includes('bbscttSn=68') && gp[0].organizer === '행정안전부', JSON.stringify(gp[0] || {}));
+
+ok('periodFromText: 라벨 있는 기간', JSON.stringify(periodFromText('○ 이벤트 기간 : 2026. 11. 19.(목) ~ 12. 16.(수)')) === JSON.stringify({ start: '2026-11-19', end: '2026-12-16' }));
+ok('periodFromText: 라벨 없는 기간', JSON.stringify(periodFromText('응모 2026.12.01(화)~2026.12.14(월) 마감')) === JSON.stringify({ start: '2026-12-01', end: '2026-12-14' }));
+const noti = enrichNotice({ title: 't', url: 'u', prize: '원문 확인', howTo: '기본', organizer: '식품안전정보원', category: '공공기관' }, '<p>🎁 경품 : 아이스 아메리카노 100명<br>당첨자 발표 : 2026.12.18</p><p>2026.12.01 ~ 2026.12.14</p>');
+ok('enrichNotice: 기간·경품·발표일', noti.end === '2026-12-14' && /아메리카노/.test(noti.prize) && noti.announceDate === '2026-12-18', JSON.stringify({ e: noti.end, p: noti.prize, a: noti.announceDate }));
 
 /* 상세(JSON-LD) 보강 */
 const ldHtml = `<script type="application/ld+json">${JSON.stringify({

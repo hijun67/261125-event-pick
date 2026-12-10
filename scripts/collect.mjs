@@ -454,8 +454,213 @@ export function parseIncheonEvent(html, source) {
   return out;
 }
 
+/* ---------- 대구광역시 토크대구 설문·투표 ---------- */
+// 목록은 서버가 그린 정적 HTML입니다. 항목마다 <div class="prog_area"><span>진행중</span> 기간</div> 뒤에
+// 공유 스크립트(fn_kakaotalk('VOTEMID_00004900','제목',…))가 붙어 있어 ID·제목을 함께 읽습니다.
+export function parseTalkDaegu(html, source) {
+  const out = [];
+  for (const part of html.split('<div class="prog_area">').slice(1)) {
+    const head = clean(part.slice(0, 400));
+    const state = (part.slice(0, 400).match(/<span>([^<]*)<\/span>/) || [])[1] || '';
+    const p = head.match(/(\d{4})\.(\d{2})\.(\d{2})\s*~\s*(\d{4})\.(\d{2})\.(\d{2})/);
+    const share = part.slice(0, 9000).match(/fn_kakaotalk\('([A-Z]+_\d+)','([^']{2,200})'/);
+    if (!p || !share) continue;
+    if (/종료|마감/.test(state)) continue;
+    const title = clean(share[2]);
+    if (!title) continue;
+    out.push({
+      title,
+      organizer: '대구광역시',
+      start: ymd(p[1], p[2], p[3]),
+      end: ymd(p[4], p[5], p[6]),
+      prize: '원문 확인 (참여자 추첨 경품 여부 is 설문 안내 확인)'.replace('is','은'),
+      howTo: `${source.name || '토크대구'}에서 로그인 후 설문·투표 참여`,
+      type: typeFromText(title),
+      category: source.category,
+      url: `https://talk.daegu.go.kr/index.do?menu_id=${source.menuId || '00000503'}&menu_link=/front/vote/voteDetailView.do&vote_id=${share[1]}`,
+      sourceLabel: source.name || '토크대구 설문',
+      tags: ['대구광역시'],
+    });
+  }
+  return out;
+}
+
+/* ---------- 상세 본문에서 기간·경품·발표일 읽기(공지·이벤트 게시판 공통) ---------- */
+export function periodFromText(text = '') {
+  const s = String(text).replace(/\s+/g, ' ');
+  const one = '(\\d{4})\\s*[.\\-/]\\s*(\\d{1,2})\\s*[.\\-/]\\s*(\\d{1,2})\\s*\\.?(?:\\s*\\([^)]{0,8}\\))?';
+  const re = new RegExp(`(?:이벤트|응모|접수|참여|행사|공모)\\s*기간\\s*[:：]?\\s*${one}\\s*[~～\\-–]\\s*(?:(\\d{4})\\s*[.\\-/]\\s*)?(\\d{1,2})\\s*[.\\-/]\\s*(\\d{1,2})`);
+  let m = s.match(re);
+  if (!m) {
+    m = s.match(new RegExp(`${one}\\s*[~～\\-–]\\s*(?:(\\d{4})\\s*[.\\-/]\\s*)?(\\d{1,2})\\s*[.\\-/]\\s*(\\d{1,2})`));
+  }
+  if (!m) return null;
+  return { start: ymd(m[1], m[2], m[3]), end: ymd(m[4] || m[1], m[5], m[6]) };
+}
+
+export function enrichNotice(raw = {}, html = '') {
+  const full = clean(html);
+  const p = periodFromText(full);
+  const yearHint = (p && p.end.slice(0, 4)) || (raw.end || '').slice(0, 4);
+  const prizeM = full.match(/경품\s*(?:내역|안내)?\s*[:：]\s*([^※○□]{2,80})/);
+  const announceM = full.match(/당첨(?:자)?\s*발표\s*[:：]?\s*([^※]{2,40})/);
+  // 단계는 '참여 방법' 문단 안에서만 읽습니다(본문의 보기 번호 ①②③를 단계로 오인하지 않도록).
+  const howBlock = (full.match(/(?:참여|응모)\s*방법\s*[:：]?\s*([\s\S]{0,400})/) || [])[1] || '';
+  const isStep = (t) => /[가-힣]{2,}/.test(t); // 보기 번호(숫자만)는 단계로 보지 않습니다.
+  let steps = circledSteps(howBlock).filter(isStep);
+  if (steps.length < 2) steps = stepLines(howBlock).filter(isStep);
+  return {
+    ...raw,
+    start: p ? p.start : raw.start,
+    end: p ? p.end : raw.end,
+    prize: prizeM ? cutAt(clean(prizeM[1])).slice(0, 90) : raw.prize,
+    announceDate: raw.announceDate || (announceM ? looseDate(announceM[1], yearHint) : ''),
+    steps: steps.length ? steps : raw.steps || [],
+    howTo: steps.length ? steps.map((s, i) => `${'①②③④⑤⑥'[i] || ''} ${s}`.trim()).join(' ') : raw.howTo,
+  };
+}
+
+/* ---------- 식품안전정보원 공지사항: 퀴즈·경품 이벤트 글 ---------- */
+export function parseTfoodNotice(html, source) {
+  const out = [];
+  for (const row of html.split('<tr class="list_new">').slice(1)) {
+    const seq = (row.match(/name="boardSeq\d+"[^>]*value="(\d+)"/) || [])[1];
+    const title = clean((row.match(/detail\('\d+'\);\s*return false;"\s*>([\s\S]*?)<\/a>/) || [])[1] || '');
+    const posted = (row.match(/<td class="center">(\d{4}-\d{2}-\d{2})<\/td>/) || [])[1] || '';
+    if (!seq || !title) continue;
+    if (!/이벤트|퀴즈|응모|경품|추첨|설문|공모/.test(title)) continue;
+    if (/(당첨자|당첨)\s*발표|선정\s*결과|결과\s*안내/.test(title)) continue;
+    const monthDay = title.match(/\(\s*~\s*(\d{1,2})\/(\d{1,2})\s*\)/);
+    const year = posted.slice(0, 4) || today.slice(0, 4);
+    out.push({
+      title: title.replace(/^(\[이벤트\]|\[공지\])\s*/, '').replace(/\(\s*~\s*\d{1,2}\/\d{1,2}\s*\)/, '').trim(),
+      organizer: '식품안전정보원',
+      start: posted,
+      end: monthDay ? ymd(year, monthDay[1], monthDay[2]) : '',
+      prize: '원문 확인',
+      howTo: '식품안전정보원 공지 본문의 응모 폼으로 참여',
+      type: typeFromText(title),
+      category: source.category,
+      url: `https://tfood.go.kr/tfweb/ncs/ncs104View.do?boardSeq=${seq}&menuCd=0001`,
+      sourceLabel: '식품안전정보원 공지',
+      tags: ['식품안전정보원', '퀴즈'],
+    });
+  }
+  return out;
+}
+
+/* ---------- 국립기상과학관(기상청) 이벤트 게시판 ---------- */
+export function parseKmaEvent(html, source) {
+  const out = [];
+  const base = source.baseUrl || 'https://science.kma.go.kr';
+  for (const part of html.split('<li>').slice(1)) {
+    const link = part.match(/href="([^"]*viewMode=view[^"]*idx=(\d+)[^"]*)"/);
+    const title = clean((part.match(/<span class="sbj">([\s\S]*?)<\/span>/) || [])[1] || '');
+    const p = clean((part.match(/<span class="date">([\s\S]*?)<\/span>/) || [])[1] || '').match(/(\d{4})\/(\d{2})\/(\d{2})\s*~\s*(\d{4})\/(\d{2})\/(\d{2})/);
+    if (!link || !title || !p) continue;
+    out.push({
+      title,
+      organizer: source.organizer || '국립기상과학관',
+      start: ymd(p[1], p[2], p[3]),
+      end: ymd(p[4], p[5], p[6]),
+      prize: '원문 확인',
+      howTo: '게시글의 참여 방법(팔로우·댓글·폼 제출) 확인',
+      type: typeFromText(title),
+      category: source.category,
+      url: base + link[1].replace(/&amp;/g, '&'),
+      sourceLabel: source.name || '국립기상과학관 이벤트',
+      tags: [source.organizer || '기상청'],
+    });
+  }
+  return out;
+}
+
+/* ---------- 한국우표포털(K-stamp) 이벤트 게시판 ---------- */
+export function parseStampEvent(html, source) {
+  const out = [];
+  for (const part of html.split('<li>').slice(1)) {
+    const btn = part.match(/value="post:(\d+):\d+"[\s\S]{0,200}?title="([^"]{2,200})"/);
+    if (!btn) continue;
+    const title = clean(btn[2]);
+    if (!/이벤트|퀴즈|응모|경품|추첨|설문/.test(title)) continue;
+    if (/당첨자\s*발표/.test(title)) continue;
+    out.push({
+      title: title.replace(/^\[이벤트\]\s*/, '').trim(),
+      organizer: '한국우정사업진흥원',
+      start: '',
+      end: '',
+      prize: '원문 확인',
+      howTo: '우표포털 이벤트 본문의 응모 방법 확인',
+      type: typeFromText(title),
+      category: source.category,
+      url: `https://stamp.epost.go.kr/portal/board/board.jsp?bbsno=${btn[1]}&id=spev0101`,
+      sourceLabel: '한국우표포털 이벤트',
+      tags: ['우정사업본부', '우표포털'],
+    });
+  }
+  return out;
+}
+
+/* ---------- 국민권익위원회 설문조사 목록(JSON) ---------- */
+export function parseAcrcSurvey(json, source) {
+  const out = [];
+  const list = (json && json.model && json.model.surveyList) || (json && json.surveyList) || [];
+  for (const s of list) {
+    if (!/진행/.test(String(s.status || ''))) continue;
+    const p = String(s.qsnYmd || '').match(/(\d{4})-(\d{2})-(\d{2})\s*~\s*(\d{4})-(\d{2})-(\d{2})/);
+    const title = clean(String(s.sbjt || ''));
+    if (!p || !title || /테스트/.test(title)) continue;
+    out.push({
+      title,
+      organizer: '국민권익위원회',
+      start: ymd(p[1], p[2], p[3]),
+      end: ymd(p[4], p[5], p[6]),
+      prize: '원문 확인 (설문 응답자 대상 경품 추첨 여부는 설문 첫 화면 안내)',
+      howTo: '국민권익위원회 설문 페이지에서 응답 제출(로그인 불필요)',
+      type: typeFromText(title),
+      category: source.category,
+      url: `https://www.acrc.go.kr/survey/surveyVote.es?qsnId=${s.qsnId}`,
+      sourceLabel: '국민권익위원회 설문조사',
+      tags: ['국민권익위원회', '설문'],
+    });
+  }
+  return out;
+}
+
+/* ---------- 행정안전부 착한가격업소 공지(이벤트 글) ---------- */
+export function parseGoodPriceNotice(html, source) {
+  const out = [];
+  for (const row of html.split('<tr>').slice(1)) {
+    const m = row.match(/boardInfo\.do\?bbsId=(BBSCTT_\d+)&(?:amp;)?bbscttSn=(\d+)"[^>]*>([\s\S]*?)<\/a>/);
+    if (!m) continue;
+    const title = clean(m[3]);
+    const posted = (row.match(/<td>(\d{4}-\d{2}-\d{2})<\/td>/) || [])[1] || '';
+    if (!title || !/이벤트|퀴즈|응모|경품|추첨|설문/.test(title)) continue;
+    out.push({
+      title: title.replace(/^\[이벤트\]\s*/, '').trim(),
+      organizer: '행정안전부',
+      start: posted,
+      end: '',
+      prize: '원문 확인',
+      howTo: '착한가격업소 누리집 공지의 설문 링크로 참여',
+      type: typeFromText(title),
+      category: source.category,
+      url: `https://www.goodprice.go.kr/cmnt/boardInfo.do?bbsId=${m[1]}&bbscttSn=${m[2]}`,
+      sourceLabel: '행정안전부 착한가격업소 공지',
+      tags: ['행정안전부', '착한가격업소'],
+    });
+  }
+  return out;
+}
+
 export const PARSERS = {
+  acrcSurvey: parseAcrcSurvey,
+  goodPriceNotice: parseGoodPriceNotice,
   seoulEvent: parseSeoulEvent,
+  talkDaegu: parseTalkDaegu,
+  tfoodNotice: parseTfoodNotice,
+  kmaEvent: parseKmaEvent,
+  stampEvent: parseStampEvent,
   mediahub: parseMediahub,
   modu: parseModu,
   touredu: parseTouredu,
@@ -506,7 +711,7 @@ export function tidySteps(text = '') {
   return out.slice(0, 6);
 }
 
-const cutAt = (s = '', marks = ['○', '□', '※', '문의', '이벤트 명', '이벤트 기간', '참여 기간', 'STEP']) => {
+const cutAt = (s = '', marks = ['○', '□', '※', '📌', '●', '■', '▶', '문의', '이벤트 명', '이벤트 기간', '참여 기간', '참여 방법', '참여방법', '[이벤트', 'STEP']) => {
   let t = s;
   for (const mk of marks) {
     const i = t.indexOf(mk);
@@ -672,7 +877,7 @@ async function main() {
       for (const item of limited) {
         const res = await get(item.url);
         if (res.ok) {
-          detailed.push(enrichSeoul(item, res.html));
+          detailed.push(source.enrich === 'notice' ? enrichNotice(item, res.html) : enrichSeoul(item, res.html));
         } else {
           detailed.push(item);
         }

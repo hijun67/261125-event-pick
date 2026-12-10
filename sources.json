@@ -1,6 +1,6 @@
 {
   "_설명": "자동 수집 대상은 주최 기관·기업이 직접 운영하는 공식 페이지만 씁니다. 중계·목록 사이트는 넣지 않습니다. `kind`에 맞는 파서가 목록을 읽고, `detail`이 true인 소스는 항목별 상세 페이지까지 읽어 발표일·당첨 인원·단계별 응모 방법을 채웁니다. `format`이 json이면 응답을 JSON으로 해석해 파서에 넘깁니다. 직접 확인해 넣은 항목(curated)은 자동 수집이 덮어쓰지 않습니다.",
-  "updatedAt": "2026-12-06",
+  "updatedAt": "2026-12-10",
   "sources": [
     {
       "id": "seoul-event",
@@ -107,10 +107,10 @@
       "url": "https://card.kbcard.com/BON/DVIEW/HBBMCXCRVNEC0001?isAjax=Y&isNoFrame=Y",
       "category": "기업",
       "type": "경품·이벤트",
-      "limit": 60,
-      "pages": 4,
+      "limit": 120,
+      "pages": 9,
       "pageParam": "pageCount",
-      "note": "KB국민카드 공식 홈페이지의 '진행 이벤트' 목록(비로그인 공개분). 한 쪽에 12건씩이고 pageCount로 쪽을 넘기므로 4쪽까지 읽습니다. 목록에서 제목·기간을 읽고 상세는 eventNum으로 연결합니다."
+      "note": "KB국민카드 공식 홈페이지의 '진행 이벤트' 목록(비로그인 공개분). 한 쪽에 12건씩이고 pageCount로 쪽을 넘깁니다. 2026-12-10 점검에서 9쪽까지 목록이 이어지는 것을 확인해 4쪽에서 9쪽으로 늘렸습니다(약 107건). 목록에서 제목·기간을 읽고 상세는 eventNum으로 연결합니다."
     },
     {
       "id": "lotte-card",
@@ -157,6 +157,87 @@
       "type": "경품·이벤트",
       "limit": 20,
       "note": "농심 공식 홈페이지가 진행 중 이벤트 목록을 그리는 JSON API. 이벤트명·기간·공식 이벤트 링크를 그대로 읽습니다."
+    },
+    {
+      "id": "talk-daegu-survey",
+      "name": "대구광역시 토크대구 설문",
+      "kind": "talkDaegu",
+      "url": "https://talk.daegu.go.kr/index.do?menu_id=00000503",
+      "menuId": "00000503",
+      "category": "정부·지자체",
+      "type": "경품·이벤트",
+      "limit": 30,
+      "note": "대구광역시 온라인 소통 플랫폼 '토크대구'의 설문 목록. 시민 만족도·의견 조사에 참여자 추첨 경품이 붙는 항목이 많고, 목록을 서버가 그려 주어 기간을 그대로 읽습니다. 진행중·종료 상태를 함께 보여 주므로 진행중만 담습니다."
+    },
+    {
+      "id": "talk-daegu-vote",
+      "name": "대구광역시 토크대구 투표",
+      "kind": "talkDaegu",
+      "url": "https://talk.daegu.go.kr/index.do?menu_id=00000502",
+      "menuId": "00000502",
+      "category": "정부·지자체",
+      "type": "경품·이벤트",
+      "limit": 20,
+      "note": "토크대구 투표 목록. 시정 정책 투표에 추첨 상품권을 거는 항목이 올라옵니다(예: 2026년 대구광역시 상시제안 심사 온라인 시민투표 50명 추첨). 설문과 같은 마크업이라 같은 파서를 씁니다."
+    },
+    {
+      "id": "tfood-notice",
+      "name": "식품안전정보원 공지 이벤트",
+      "kind": "tfoodNotice",
+      "url": "https://tfood.go.kr/tfweb/ncs/ncs104List.do?menuCd=0001",
+      "category": "공공기관",
+      "type": "퀴즈",
+      "detail": true,
+      "enrich": "notice",
+      "limit": 12,
+      "note": "식품의약품안전처 운영기관 식품안전정보원의 공지사항 중 이벤트·퀴즈 글. 목록에는 등록일만 있어 상세 본문에서 '이벤트 기간'과 '경품'을 읽습니다. 2026-12-10 확인분: 식품이력 퀴즈(2026.12.01~12.14, 아이스 아메리카노 100명)."
+    },
+    {
+      "id": "kma-jbsci-event",
+      "name": "국립전북기상과학관 이벤트",
+      "kind": "kmaEvent",
+      "url": "https://science.kma.go.kr/jbsci/kor/festival/event",
+      "organizer": "국립전북기상과학관",
+      "baseUrl": "https://science.kma.go.kr",
+      "category": "공공기관",
+      "type": "퀴즈",
+      "limit": 12,
+      "note": "기상청 국립전북기상과학관의 이벤트 게시판. 24절기 SNS 퀴즈처럼 인스타그램 댓글·네이버폼으로 참여하는 무료 추첨 이벤트가 절기마다 올라오고, 목록에 이벤트 기간이 그대로 있습니다(2026-12-10 확인분: 대설 2026.12.08~12.21, 음료 쿠폰 5명)."
+    },
+    {
+      "id": "stamp-event",
+      "name": "한국우표포털 이벤트",
+      "kind": "stampEvent",
+      "url": "https://stamp.epost.go.kr/portal/board/board.jsp?id=spev0101",
+      "category": "공공기관",
+      "type": "퀴즈",
+      "detail": true,
+      "enrich": "notice",
+      "limit": 10,
+      "note": "우정사업본부·한국우정사업진흥원이 운영하는 한국우표포털(K-stamp)의 이벤트 게시판. 연하우표·기념우표 발행 때마다 정답 퀴즈 추첨이 열립니다. 목록에는 등록일만 있어 상세 본문에서 응모 기간·경품을 읽습니다."
+    },
+    {
+      "id": "acrc-survey",
+      "name": "국민권익위원회 설문조사",
+      "kind": "acrcSurvey",
+      "format": "json",
+      "url": "https://www.acrc.go.kr/survey/surveyList.es",
+      "category": "정부·지자체",
+      "type": "경품·이벤트",
+      "limit": 30,
+      "note": "국민권익위원회가 직접 운영하는 설문조사 목록(JSON). 진행중 설문만 담고, 응답자 추첨 경품이 붙는 만족도 조사가 올라옵니다(2026-12-10 확인분: 대표 홈페이지 이용자 만족도 조사 2026.12.08~12.17, 모바일 상품권 50명)."
+    },
+    {
+      "id": "goodprice-notice",
+      "name": "행정안전부 착한가격업소 공지 이벤트",
+      "kind": "goodPriceNotice",
+      "url": "https://www.goodprice.go.kr/cmnt/boardList.do?bbsId=BBSCTT_00101",
+      "category": "정부·지자체",
+      "type": "경품·이벤트",
+      "detail": true,
+      "enrich": "notice",
+      "limit": 10,
+      "note": "행정안전부 착한가격업소 누리집 공지사항 중 설문·이벤트 글. 목록에는 작성일만 있어 상세 본문에서 이벤트 기간·경품을 읽습니다(2026-12-10 확인분: 이용자 만족도 설문조사 2026.11.19~12.16, 편의점 5천원 100명·아이스크림 1만원 3명)."
     }
   ]
 }
