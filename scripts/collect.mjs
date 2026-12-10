@@ -473,7 +473,7 @@ export function parseTalkDaegu(html, source) {
       organizer: '대구광역시',
       start: ymd(p[1], p[2], p[3]),
       end: ymd(p[4], p[5], p[6]),
-      prize: '원문 확인 (참여자 추첨 경품 여부 is 설문 안내 확인)'.replace('is','은'),
+      prize: '원문 확인 (참여자 추첨 경품 여부는 설문 안내 확인)',
       howTo: `${source.name || '토크대구'}에서 로그인 후 설문·투표 참여`,
       type: typeFromText(title),
       category: source.category,
