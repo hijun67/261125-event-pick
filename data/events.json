@@ -21,7 +21,7 @@
       "배스킨라빈스"
     ],
     "note": "",
-    "verifiedAt": "2026-12-11",
+    "verifiedAt": "2026-12-12",
     "addedAt": "2026-12-08T22:02:21.266Z",
     "source": "자동수집",
     "sourceLabel": "배스킨라빈스 이벤트",
@@ -77,7 +77,7 @@
       "한국관광공사"
     ],
     "note": "",
-    "verifiedAt": "2026-12-11",
+    "verifiedAt": "2026-12-12",
     "addedAt": "2026-11-24T23:57:43.668Z",
     "source": "자동수집",
     "sourceLabel": "관광e배움터 이벤트",
@@ -111,7 +111,7 @@
       "배스킨라빈스"
     ],
     "note": "",
-    "verifiedAt": "2026-12-11",
+    "verifiedAt": "2026-12-12",
     "addedAt": "2026-12-07T22:06:21.136Z",
     "source": "자동수집",
     "sourceLabel": "배스킨라빈스 이벤트",
@@ -139,7 +139,7 @@
       "알라딘"
     ],
     "note": "",
-    "verifiedAt": "2026-12-11",
+    "verifiedAt": "2026-12-12",
     "addedAt": "2026-12-10T11:43:11.791Z",
     "source": "자동수집",
     "sourceLabel": "알라딘 이벤트",
@@ -167,7 +167,7 @@
       "대구광역시"
     ],
     "note": "",
-    "verifiedAt": "2026-12-11",
+    "verifiedAt": "2026-12-12",
     "addedAt": "2026-12-10T11:43:13.753Z",
     "source": "자동수집",
     "sourceLabel": "대구광역시 토크대구 설문",
@@ -196,7 +196,7 @@
       "서울역사편찬원"
     ],
     "note": "",
-    "verifiedAt": "2026-12-11",
+    "verifiedAt": "2026-12-12",
     "addedAt": "2026-12-09T22:06:13.119Z",
     "source": "자동수집",
     "sourceLabel": "내 손안에 서울 이벤트",
@@ -224,7 +224,7 @@
       "한국장애인개발원"
     ],
     "note": "",
-    "verifiedAt": "2026-12-11",
+    "verifiedAt": "2026-12-12",
     "addedAt": "2026-12-08T22:02:08.588Z",
     "source": "자동수집",
     "sourceLabel": "모두의 광장 설문 목록",
@@ -252,7 +252,7 @@
       "한국지능정보사회진흥원"
     ],
     "note": "",
-    "verifiedAt": "2026-12-11",
+    "verifiedAt": "2026-12-12",
     "addedAt": "2026-12-02T22:06:12.082Z",
     "source": "자동수집",
     "sourceLabel": "모두의 광장 설문 목록",
@@ -281,7 +281,7 @@
       "퀴즈"
     ],
     "note": "",
-    "verifiedAt": "2026-12-11",
+    "verifiedAt": "2026-12-12",
     "addedAt": "2026-12-10T11:43:17.309Z",
     "source": "자동수집",
     "sourceLabel": "식품안전정보원 공지",
@@ -342,7 +342,7 @@
       "KB국민카드"
     ],
     "note": "",
-    "verifiedAt": "2026-12-11",
+    "verifiedAt": "2026-12-12",
     "addedAt": "2026-12-04T03:36:33.119Z",
     "source": "자동수집",
     "sourceLabel": "KB국민카드 진행 이벤트",
@@ -370,7 +370,7 @@
       "배스킨라빈스"
     ],
     "note": "",
-    "verifiedAt": "2026-12-11",
+    "verifiedAt": "2026-12-12",
     "addedAt": "2026-12-04T22:06:56.292Z",
     "source": "자동수집",
     "sourceLabel": "배스킨라빈스 이벤트",
@@ -398,7 +398,7 @@
       "알라딘"
     ],
     "note": "",
-    "verifiedAt": "2026-12-11",
+    "verifiedAt": "2026-12-12",
     "addedAt": "2026-12-08T22:02:21.532Z",
     "source": "자동수집",
     "sourceLabel": "알라딘 이벤트",
@@ -426,7 +426,7 @@
       "한국지능정보사회진흥원"
     ],
     "note": "",
-    "verifiedAt": "2026-12-11",
+    "verifiedAt": "2026-12-12",
     "addedAt": "2026-12-02T22:06:12.082Z",
     "source": "자동수집",
     "sourceLabel": "모두의 광장 설문 목록",
@@ -454,7 +454,7 @@
       "배스킨라빈스"
     ],
     "note": "",
-    "verifiedAt": "2026-12-11",
+    "verifiedAt": "2026-12-12",
     "addedAt": "2026-12-04T03:33:46.441Z",
     "source": "자동수집",
     "sourceLabel": "배스킨라빈스 이벤트",
@@ -482,7 +482,7 @@
       "대구광역시"
     ],
     "note": "",
-    "verifiedAt": "2026-12-11",
+    "verifiedAt": "2026-12-12",
     "addedAt": "2026-12-10T11:43:13.753Z",
     "source": "자동수집",
     "sourceLabel": "대구광역시 토크대구 설문",
@@ -511,7 +511,7 @@
       "착한가격업소"
     ],
     "note": "",
-    "verifiedAt": "2026-12-11",
+    "verifiedAt": "2026-12-12",
     "addedAt": "2026-12-10T11:47:26.023Z",
     "source": "자동수집",
     "sourceLabel": "행정안전부 착한가격업소 공지",
@@ -549,35 +549,6 @@
     "cautions": "",
     "target": "부산 시민",
     "winners": "300명"
-  },
-  {
-    "id": "auto-c3aeb06120",
-    "title": "2026년 국민권익위원회 대표 홈페이지 이용자 만족도 조사",
-    "organizer": "국민권익위원회",
-    "category": "정부·지자체",
-    "type": "경품·이벤트",
-    "start": "2026-12-08",
-    "end": "2026-12-17",
-    "endTime": "",
-    "announceDate": "",
-    "announceNote": "",
-    "winners": "",
-    "prize": "원문 확인 (설문 응답자 대상 경품 추첨 여부는 설문 첫 화면 안내)",
-    "howTo": "국민권익위원회 설문 페이지에서 응답 제출(로그인 불필요)",
-    "steps": [],
-    "cautions": "",
-    "target": "",
-    "url": "https://www.acrc.go.kr/survey/surveyVote.es?qsnId=202600006",
-    "tags": [
-      "국민권익위원회",
-      "설문"
-    ],
-    "note": "",
-    "verifiedAt": "2026-12-11",
-    "addedAt": "2026-12-10T11:47:18.626Z",
-    "source": "자동수집",
-    "sourceLabel": "국민권익위원회 설문조사",
-    "sourceId": "acrc-survey"
   },
   {
     "id": "skt-sbs-gayo-daejeon-2026",
@@ -638,7 +609,7 @@
       "서울특별시 식품정책과"
     ],
     "note": "",
-    "verifiedAt": "2026-12-11",
+    "verifiedAt": "2026-12-12",
     "addedAt": "2026-11-26T13:32:23.711Z",
     "source": "자동수집",
     "sourceLabel": "내 손안에 서울 이벤트",
@@ -666,7 +637,7 @@
       "KB국민카드"
     ],
     "note": "",
-    "verifiedAt": "2026-12-11",
+    "verifiedAt": "2026-12-12",
     "addedAt": "2026-12-04T03:36:33.119Z",
     "source": "자동수집",
     "sourceLabel": "KB국민카드 진행 이벤트",
@@ -694,7 +665,7 @@
       "KB국민카드"
     ],
     "note": "",
-    "verifiedAt": "2026-12-11",
+    "verifiedAt": "2026-12-12",
     "addedAt": "2026-12-10T11:43:09.557Z",
     "source": "자동수집",
     "sourceLabel": "KB국민카드 진행 이벤트",
@@ -722,7 +693,7 @@
       "대구광역시"
     ],
     "note": "",
-    "verifiedAt": "2026-12-11",
+    "verifiedAt": "2026-12-12",
     "addedAt": "2026-12-10T11:43:14.646Z",
     "source": "자동수집",
     "sourceLabel": "대구광역시 토크대구 투표",
@@ -822,7 +793,7 @@
       "서울AI재단"
     ],
     "note": "",
-    "verifiedAt": "2026-12-11",
+    "verifiedAt": "2026-12-12",
     "addedAt": "2026-11-26T13:32:23.711Z",
     "source": "자동수집",
     "sourceLabel": "내 손안에 서울 이벤트",
@@ -850,7 +821,7 @@
       "한국우편사업진흥원"
     ],
     "note": "",
-    "verifiedAt": "2026-12-11",
+    "verifiedAt": "2026-12-12",
     "addedAt": "2026-12-07T22:06:07.926Z",
     "source": "자동수집",
     "sourceLabel": "모두의 광장 설문 목록",
@@ -878,7 +849,7 @@
       "KB국민카드"
     ],
     "note": "",
-    "verifiedAt": "2026-12-11",
+    "verifiedAt": "2026-12-12",
     "addedAt": "2026-12-04T03:36:33.119Z",
     "source": "자동수집",
     "sourceLabel": "KB국민카드 진행 이벤트",
@@ -906,7 +877,7 @@
       "KB국민카드"
     ],
     "note": "",
-    "verifiedAt": "2026-12-11",
+    "verifiedAt": "2026-12-12",
     "addedAt": "2026-12-04T03:36:33.119Z",
     "source": "자동수집",
     "sourceLabel": "KB국민카드 진행 이벤트",
@@ -934,7 +905,7 @@
       "알라딘"
     ],
     "note": "",
-    "verifiedAt": "2026-12-11",
+    "verifiedAt": "2026-12-12",
     "addedAt": "2026-12-10T11:43:11.791Z",
     "source": "자동수집",
     "sourceLabel": "알라딘 이벤트",
@@ -1025,7 +996,7 @@
       "국립전북기상과학관"
     ],
     "note": "",
-    "verifiedAt": "2026-12-11",
+    "verifiedAt": "2026-12-12",
     "addedAt": "2026-12-10T11:43:17.926Z",
     "source": "자동수집",
     "sourceLabel": "국립전북기상과학관 이벤트",
@@ -1053,7 +1024,7 @@
       "알라딘"
     ],
     "note": "",
-    "verifiedAt": "2026-12-11",
+    "verifiedAt": "2026-12-12",
     "addedAt": "2026-12-09T22:06:40.814Z",
     "source": "자동수집",
     "sourceLabel": "알라딘 이벤트",
@@ -1146,7 +1117,7 @@
       "배스킨라빈스"
     ],
     "note": "",
-    "verifiedAt": "2026-12-11",
+    "verifiedAt": "2026-12-12",
     "addedAt": "2026-12-04T03:33:46.441Z",
     "source": "자동수집",
     "sourceLabel": "배스킨라빈스 이벤트",
@@ -1174,11 +1145,39 @@
       "배스킨라빈스"
     ],
     "note": "",
-    "verifiedAt": "2026-12-11",
+    "verifiedAt": "2026-12-12",
     "addedAt": "2026-12-04T03:33:46.441Z",
     "source": "자동수집",
     "sourceLabel": "배스킨라빈스 이벤트",
     "sourceId": "baskin-robbins"
+  },
+  {
+    "id": "auto-1cbf290cd0",
+    "title": "[북펀드] 섬마을 수의사 금동",
+    "organizer": "알라딘",
+    "category": "기업",
+    "type": "경품·이벤트",
+    "start": "2026-12-11",
+    "end": "2026-12-27",
+    "endTime": "",
+    "announceDate": "",
+    "announceNote": "",
+    "winners": "",
+    "prize": "원문 확인",
+    "howTo": "원문 확인",
+    "steps": [],
+    "cautions": "",
+    "target": "",
+    "url": "https://www.aladin.co.kr/events/wevent.aspx?EventId=319591",
+    "tags": [
+      "알라딘"
+    ],
+    "note": "",
+    "verifiedAt": "2026-12-12",
+    "addedAt": "2026-12-11T22:05:16.140Z",
+    "source": "자동수집",
+    "sourceLabel": "알라딘 이벤트",
+    "sourceId": "aladin-event"
   },
   {
     "id": "auto-9764adbdcc",
@@ -1202,7 +1201,7 @@
       "알라딘"
     ],
     "note": "",
-    "verifiedAt": "2026-12-11",
+    "verifiedAt": "2026-12-12",
     "addedAt": "2026-12-09T22:06:40.814Z",
     "source": "자동수집",
     "sourceLabel": "알라딘 이벤트",
@@ -1230,7 +1229,7 @@
       "KB국민카드"
     ],
     "note": "",
-    "verifiedAt": "2026-12-11",
+    "verifiedAt": "2026-12-12",
     "addedAt": "2026-12-10T11:44:05.483Z",
     "source": "자동수집",
     "sourceLabel": "KB국민카드 진행 이벤트",
@@ -1508,7 +1507,7 @@
       "현대카드"
     ],
     "note": "",
-    "verifiedAt": "2026-12-11",
+    "verifiedAt": "2026-12-12",
     "addedAt": "2026-12-04T03:33:43.632Z",
     "source": "자동수집",
     "sourceLabel": "현대카드 진행 중 이벤트",
@@ -1536,7 +1535,7 @@
       "현대카드"
     ],
     "note": "",
-    "verifiedAt": "2026-12-11",
+    "verifiedAt": "2026-12-12",
     "addedAt": "2026-12-04T03:33:43.632Z",
     "source": "자동수집",
     "sourceLabel": "현대카드 진행 중 이벤트",
@@ -1564,7 +1563,7 @@
       "현대카드"
     ],
     "note": "",
-    "verifiedAt": "2026-12-11",
+    "verifiedAt": "2026-12-12",
     "addedAt": "2026-12-04T03:33:43.632Z",
     "source": "자동수집",
     "sourceLabel": "현대카드 진행 중 이벤트",
@@ -1592,7 +1591,7 @@
       "현대카드"
     ],
     "note": "",
-    "verifiedAt": "2026-12-11",
+    "verifiedAt": "2026-12-12",
     "addedAt": "2026-12-04T03:33:43.632Z",
     "source": "자동수집",
     "sourceLabel": "현대카드 진행 중 이벤트",
@@ -1620,7 +1619,7 @@
       "현대카드"
     ],
     "note": "",
-    "verifiedAt": "2026-12-11",
+    "verifiedAt": "2026-12-12",
     "addedAt": "2026-12-04T03:33:43.632Z",
     "source": "자동수집",
     "sourceLabel": "현대카드 진행 중 이벤트",
@@ -1648,7 +1647,7 @@
       "현대카드"
     ],
     "note": "",
-    "verifiedAt": "2026-12-11",
+    "verifiedAt": "2026-12-12",
     "addedAt": "2026-12-04T03:33:43.632Z",
     "source": "자동수집",
     "sourceLabel": "현대카드 진행 중 이벤트",
@@ -1676,7 +1675,7 @@
       "현대카드"
     ],
     "note": "",
-    "verifiedAt": "2026-12-11",
+    "verifiedAt": "2026-12-12",
     "addedAt": "2026-12-04T03:33:43.632Z",
     "source": "자동수집",
     "sourceLabel": "현대카드 진행 중 이벤트",
@@ -1704,7 +1703,7 @@
       "현대카드"
     ],
     "note": "",
-    "verifiedAt": "2026-12-11",
+    "verifiedAt": "2026-12-12",
     "addedAt": "2026-12-04T03:33:43.632Z",
     "source": "자동수집",
     "sourceLabel": "현대카드 진행 중 이벤트",
@@ -1732,7 +1731,7 @@
       "현대카드"
     ],
     "note": "",
-    "verifiedAt": "2026-12-11",
+    "verifiedAt": "2026-12-12",
     "addedAt": "2026-12-04T03:33:43.632Z",
     "source": "자동수집",
     "sourceLabel": "현대카드 진행 중 이벤트",
@@ -1760,7 +1759,7 @@
       "현대카드"
     ],
     "note": "",
-    "verifiedAt": "2026-12-11",
+    "verifiedAt": "2026-12-12",
     "addedAt": "2026-12-04T03:33:43.632Z",
     "source": "자동수집",
     "sourceLabel": "현대카드 진행 중 이벤트",
@@ -1788,7 +1787,7 @@
       "현대카드"
     ],
     "note": "",
-    "verifiedAt": "2026-12-11",
+    "verifiedAt": "2026-12-12",
     "addedAt": "2026-12-04T03:33:43.632Z",
     "source": "자동수집",
     "sourceLabel": "현대카드 진행 중 이벤트",
@@ -1816,7 +1815,7 @@
       "현대카드"
     ],
     "note": "",
-    "verifiedAt": "2026-12-11",
+    "verifiedAt": "2026-12-12",
     "addedAt": "2026-12-04T03:33:43.632Z",
     "source": "자동수집",
     "sourceLabel": "현대카드 진행 중 이벤트",
@@ -1844,7 +1843,7 @@
       "현대카드"
     ],
     "note": "",
-    "verifiedAt": "2026-12-11",
+    "verifiedAt": "2026-12-12",
     "addedAt": "2026-12-04T03:33:43.632Z",
     "source": "자동수집",
     "sourceLabel": "현대카드 진행 중 이벤트",
@@ -1872,7 +1871,7 @@
       "현대카드"
     ],
     "note": "",
-    "verifiedAt": "2026-12-11",
+    "verifiedAt": "2026-12-12",
     "addedAt": "2026-12-04T03:33:43.632Z",
     "source": "자동수집",
     "sourceLabel": "현대카드 진행 중 이벤트",
@@ -1900,7 +1899,7 @@
       "현대카드"
     ],
     "note": "",
-    "verifiedAt": "2026-12-11",
+    "verifiedAt": "2026-12-12",
     "addedAt": "2026-12-04T03:33:43.632Z",
     "source": "자동수집",
     "sourceLabel": "현대카드 진행 중 이벤트",
@@ -1928,7 +1927,7 @@
       "현대카드"
     ],
     "note": "",
-    "verifiedAt": "2026-12-11",
+    "verifiedAt": "2026-12-12",
     "addedAt": "2026-12-04T03:33:43.632Z",
     "source": "자동수집",
     "sourceLabel": "현대카드 진행 중 이벤트",
@@ -1956,7 +1955,7 @@
       "현대카드"
     ],
     "note": "",
-    "verifiedAt": "2026-12-11",
+    "verifiedAt": "2026-12-12",
     "addedAt": "2026-12-04T03:33:43.632Z",
     "source": "자동수집",
     "sourceLabel": "현대카드 진행 중 이벤트",
@@ -1984,7 +1983,7 @@
       "현대카드"
     ],
     "note": "",
-    "verifiedAt": "2026-12-11",
+    "verifiedAt": "2026-12-12",
     "addedAt": "2026-12-04T03:33:43.632Z",
     "source": "자동수집",
     "sourceLabel": "현대카드 진행 중 이벤트",
@@ -2012,7 +2011,7 @@
       "현대카드"
     ],
     "note": "",
-    "verifiedAt": "2026-12-11",
+    "verifiedAt": "2026-12-12",
     "addedAt": "2026-12-04T03:33:43.632Z",
     "source": "자동수집",
     "sourceLabel": "현대카드 진행 중 이벤트",
@@ -2040,7 +2039,7 @@
       "현대카드"
     ],
     "note": "",
-    "verifiedAt": "2026-12-11",
+    "verifiedAt": "2026-12-12",
     "addedAt": "2026-12-04T03:33:43.632Z",
     "source": "자동수집",
     "sourceLabel": "현대카드 진행 중 이벤트",
@@ -2068,7 +2067,7 @@
       "현대카드"
     ],
     "note": "",
-    "verifiedAt": "2026-12-11",
+    "verifiedAt": "2026-12-12",
     "addedAt": "2026-12-09T22:06:34.179Z",
     "source": "자동수집",
     "sourceLabel": "현대카드 진행 중 이벤트",
@@ -2096,7 +2095,7 @@
       "현대카드"
     ],
     "note": "",
-    "verifiedAt": "2026-12-11",
+    "verifiedAt": "2026-12-12",
     "addedAt": "2026-12-04T03:33:43.632Z",
     "source": "자동수집",
     "sourceLabel": "현대카드 진행 중 이벤트",
@@ -2124,7 +2123,7 @@
       "현대카드"
     ],
     "note": "",
-    "verifiedAt": "2026-12-11",
+    "verifiedAt": "2026-12-12",
     "addedAt": "2026-12-04T03:33:43.632Z",
     "source": "자동수집",
     "sourceLabel": "현대카드 진행 중 이벤트",
@@ -2152,7 +2151,7 @@
       "현대카드"
     ],
     "note": "",
-    "verifiedAt": "2026-12-11",
+    "verifiedAt": "2026-12-12",
     "addedAt": "2026-12-04T03:33:43.632Z",
     "source": "자동수집",
     "sourceLabel": "현대카드 진행 중 이벤트",
@@ -2180,7 +2179,7 @@
       "현대카드"
     ],
     "note": "",
-    "verifiedAt": "2026-12-11",
+    "verifiedAt": "2026-12-12",
     "addedAt": "2026-12-04T03:33:43.632Z",
     "source": "자동수집",
     "sourceLabel": "현대카드 진행 중 이벤트",
@@ -2208,7 +2207,7 @@
       "현대카드"
     ],
     "note": "",
-    "verifiedAt": "2026-12-11",
+    "verifiedAt": "2026-12-12",
     "addedAt": "2026-12-04T03:33:43.632Z",
     "source": "자동수집",
     "sourceLabel": "현대카드 진행 중 이벤트",
@@ -2236,7 +2235,7 @@
       "KB국민카드"
     ],
     "note": "",
-    "verifiedAt": "2026-12-11",
+    "verifiedAt": "2026-12-12",
     "addedAt": "2026-12-04T03:33:44.463Z",
     "source": "자동수집",
     "sourceLabel": "KB국민카드 진행 이벤트",
@@ -2264,7 +2263,7 @@
       "KB국민카드"
     ],
     "note": "",
-    "verifiedAt": "2026-12-11",
+    "verifiedAt": "2026-12-12",
     "addedAt": "2026-12-04T03:33:44.463Z",
     "source": "자동수집",
     "sourceLabel": "KB국민카드 진행 이벤트",
@@ -2292,7 +2291,7 @@
       "KB국민카드"
     ],
     "note": "",
-    "verifiedAt": "2026-12-11",
+    "verifiedAt": "2026-12-12",
     "addedAt": "2026-12-04T03:33:44.463Z",
     "source": "자동수집",
     "sourceLabel": "KB국민카드 진행 이벤트",
@@ -2320,7 +2319,7 @@
       "KB국민카드"
     ],
     "note": "",
-    "verifiedAt": "2026-12-11",
+    "verifiedAt": "2026-12-12",
     "addedAt": "2026-12-04T03:33:44.463Z",
     "source": "자동수집",
     "sourceLabel": "KB국민카드 진행 이벤트",
@@ -2348,7 +2347,7 @@
       "KB국민카드"
     ],
     "note": "",
-    "verifiedAt": "2026-12-11",
+    "verifiedAt": "2026-12-12",
     "addedAt": "2026-12-04T03:33:44.463Z",
     "source": "자동수집",
     "sourceLabel": "KB국민카드 진행 이벤트",
@@ -2376,7 +2375,7 @@
       "KB국민카드"
     ],
     "note": "",
-    "verifiedAt": "2026-12-11",
+    "verifiedAt": "2026-12-12",
     "addedAt": "2026-12-04T03:33:44.463Z",
     "source": "자동수집",
     "sourceLabel": "KB국민카드 진행 이벤트",
@@ -2404,7 +2403,7 @@
       "KB국민카드"
     ],
     "note": "",
-    "verifiedAt": "2026-12-11",
+    "verifiedAt": "2026-12-12",
     "addedAt": "2026-12-04T03:33:44.463Z",
     "source": "자동수집",
     "sourceLabel": "KB국민카드 진행 이벤트",
@@ -2432,7 +2431,7 @@
       "KB국민카드"
     ],
     "note": "",
-    "verifiedAt": "2026-12-11",
+    "verifiedAt": "2026-12-12",
     "addedAt": "2026-12-04T03:33:44.463Z",
     "source": "자동수집",
     "sourceLabel": "KB국민카드 진행 이벤트",
@@ -2460,7 +2459,7 @@
       "KB국민카드"
     ],
     "note": "",
-    "verifiedAt": "2026-12-11",
+    "verifiedAt": "2026-12-12",
     "addedAt": "2026-12-04T03:33:44.463Z",
     "source": "자동수집",
     "sourceLabel": "KB국민카드 진행 이벤트",
@@ -2488,7 +2487,7 @@
       "KB국민카드"
     ],
     "note": "",
-    "verifiedAt": "2026-12-11",
+    "verifiedAt": "2026-12-12",
     "addedAt": "2026-12-04T03:33:44.463Z",
     "source": "자동수집",
     "sourceLabel": "KB국민카드 진행 이벤트",
@@ -2516,7 +2515,7 @@
       "KB국민카드"
     ],
     "note": "",
-    "verifiedAt": "2026-12-11",
+    "verifiedAt": "2026-12-12",
     "addedAt": "2026-12-04T03:33:44.463Z",
     "source": "자동수집",
     "sourceLabel": "KB국민카드 진행 이벤트",
@@ -2544,7 +2543,7 @@
       "KB국민카드"
     ],
     "note": "",
-    "verifiedAt": "2026-12-11",
+    "verifiedAt": "2026-12-12",
     "addedAt": "2026-12-04T03:33:44.463Z",
     "source": "자동수집",
     "sourceLabel": "KB국민카드 진행 이벤트",
@@ -2572,7 +2571,7 @@
       "KB국민카드"
     ],
     "note": "",
-    "verifiedAt": "2026-12-11",
+    "verifiedAt": "2026-12-12",
     "addedAt": "2026-12-04T03:36:33.119Z",
     "source": "자동수집",
     "sourceLabel": "KB국민카드 진행 이벤트",
@@ -2600,7 +2599,7 @@
       "KB국민카드"
     ],
     "note": "",
-    "verifiedAt": "2026-12-11",
+    "verifiedAt": "2026-12-12",
     "addedAt": "2026-12-04T03:36:33.119Z",
     "source": "자동수집",
     "sourceLabel": "KB국민카드 진행 이벤트",
@@ -2628,7 +2627,7 @@
       "KB국민카드"
     ],
     "note": "",
-    "verifiedAt": "2026-12-11",
+    "verifiedAt": "2026-12-12",
     "addedAt": "2026-12-04T03:36:33.119Z",
     "source": "자동수집",
     "sourceLabel": "KB국민카드 진행 이벤트",
@@ -2656,7 +2655,7 @@
       "KB국민카드"
     ],
     "note": "",
-    "verifiedAt": "2026-12-11",
+    "verifiedAt": "2026-12-12",
     "addedAt": "2026-12-04T03:36:33.119Z",
     "source": "자동수집",
     "sourceLabel": "KB국민카드 진행 이벤트",
@@ -2684,7 +2683,7 @@
       "KB국민카드"
     ],
     "note": "",
-    "verifiedAt": "2026-12-11",
+    "verifiedAt": "2026-12-12",
     "addedAt": "2026-12-04T03:36:33.119Z",
     "source": "자동수집",
     "sourceLabel": "KB국민카드 진행 이벤트",
@@ -2712,7 +2711,7 @@
       "KB국민카드"
     ],
     "note": "",
-    "verifiedAt": "2026-12-11",
+    "verifiedAt": "2026-12-12",
     "addedAt": "2026-12-04T03:36:33.119Z",
     "source": "자동수집",
     "sourceLabel": "KB국민카드 진행 이벤트",
@@ -2740,7 +2739,7 @@
       "KB국민카드"
     ],
     "note": "",
-    "verifiedAt": "2026-12-11",
+    "verifiedAt": "2026-12-12",
     "addedAt": "2026-12-04T03:36:33.119Z",
     "source": "자동수집",
     "sourceLabel": "KB국민카드 진행 이벤트",
@@ -2768,7 +2767,7 @@
       "KB국민카드"
     ],
     "note": "",
-    "verifiedAt": "2026-12-11",
+    "verifiedAt": "2026-12-12",
     "addedAt": "2026-12-04T03:36:33.119Z",
     "source": "자동수집",
     "sourceLabel": "KB국민카드 진행 이벤트",
@@ -2796,7 +2795,7 @@
       "KB국민카드"
     ],
     "note": "",
-    "verifiedAt": "2026-12-11",
+    "verifiedAt": "2026-12-12",
     "addedAt": "2026-12-04T03:36:33.119Z",
     "source": "자동수집",
     "sourceLabel": "KB국민카드 진행 이벤트",
@@ -2824,7 +2823,7 @@
       "KB국민카드"
     ],
     "note": "",
-    "verifiedAt": "2026-12-11",
+    "verifiedAt": "2026-12-12",
     "addedAt": "2026-12-04T03:36:33.119Z",
     "source": "자동수집",
     "sourceLabel": "KB국민카드 진행 이벤트",
@@ -2852,7 +2851,7 @@
       "KB국민카드"
     ],
     "note": "",
-    "verifiedAt": "2026-12-11",
+    "verifiedAt": "2026-12-12",
     "addedAt": "2026-12-04T03:36:33.119Z",
     "source": "자동수집",
     "sourceLabel": "KB국민카드 진행 이벤트",
@@ -2880,7 +2879,7 @@
       "KB국민카드"
     ],
     "note": "",
-    "verifiedAt": "2026-12-11",
+    "verifiedAt": "2026-12-12",
     "addedAt": "2026-12-04T03:36:33.119Z",
     "source": "자동수집",
     "sourceLabel": "KB국민카드 진행 이벤트",
@@ -2908,7 +2907,7 @@
       "KB국민카드"
     ],
     "note": "",
-    "verifiedAt": "2026-12-11",
+    "verifiedAt": "2026-12-12",
     "addedAt": "2026-12-04T03:36:33.119Z",
     "source": "자동수집",
     "sourceLabel": "KB국민카드 진행 이벤트",
@@ -2936,7 +2935,7 @@
       "KB국민카드"
     ],
     "note": "",
-    "verifiedAt": "2026-12-11",
+    "verifiedAt": "2026-12-12",
     "addedAt": "2026-12-04T03:36:33.119Z",
     "source": "자동수집",
     "sourceLabel": "KB국민카드 진행 이벤트",
@@ -2964,7 +2963,7 @@
       "KB국민카드"
     ],
     "note": "",
-    "verifiedAt": "2026-12-11",
+    "verifiedAt": "2026-12-12",
     "addedAt": "2026-12-04T03:36:33.119Z",
     "source": "자동수집",
     "sourceLabel": "KB국민카드 진행 이벤트",
@@ -2992,7 +2991,7 @@
       "KB국민카드"
     ],
     "note": "",
-    "verifiedAt": "2026-12-11",
+    "verifiedAt": "2026-12-12",
     "addedAt": "2026-12-04T03:36:33.119Z",
     "source": "자동수집",
     "sourceLabel": "KB국민카드 진행 이벤트",
@@ -3020,7 +3019,7 @@
       "KB국민카드"
     ],
     "note": "",
-    "verifiedAt": "2026-12-11",
+    "verifiedAt": "2026-12-12",
     "addedAt": "2026-12-04T03:36:33.119Z",
     "source": "자동수집",
     "sourceLabel": "KB국민카드 진행 이벤트",
@@ -3048,7 +3047,7 @@
       "KB국민카드"
     ],
     "note": "",
-    "verifiedAt": "2026-12-11",
+    "verifiedAt": "2026-12-12",
     "addedAt": "2026-12-04T03:36:33.119Z",
     "source": "자동수집",
     "sourceLabel": "KB국민카드 진행 이벤트",
@@ -3076,7 +3075,7 @@
       "KB국민카드"
     ],
     "note": "",
-    "verifiedAt": "2026-12-11",
+    "verifiedAt": "2026-12-12",
     "addedAt": "2026-12-04T03:36:33.119Z",
     "source": "자동수집",
     "sourceLabel": "KB국민카드 진행 이벤트",
@@ -3104,7 +3103,7 @@
       "KB국민카드"
     ],
     "note": "",
-    "verifiedAt": "2026-12-11",
+    "verifiedAt": "2026-12-12",
     "addedAt": "2026-12-04T03:36:33.119Z",
     "source": "자동수집",
     "sourceLabel": "KB국민카드 진행 이벤트",
@@ -3132,7 +3131,7 @@
       "KB국민카드"
     ],
     "note": "",
-    "verifiedAt": "2026-12-11",
+    "verifiedAt": "2026-12-12",
     "addedAt": "2026-12-04T03:36:33.119Z",
     "source": "자동수집",
     "sourceLabel": "KB국민카드 진행 이벤트",
@@ -3160,7 +3159,7 @@
       "KB국민카드"
     ],
     "note": "",
-    "verifiedAt": "2026-12-11",
+    "verifiedAt": "2026-12-12",
     "addedAt": "2026-12-04T03:36:33.119Z",
     "source": "자동수집",
     "sourceLabel": "KB국민카드 진행 이벤트",
@@ -3188,7 +3187,7 @@
       "KB국민카드"
     ],
     "note": "",
-    "verifiedAt": "2026-12-11",
+    "verifiedAt": "2026-12-12",
     "addedAt": "2026-12-04T03:36:33.119Z",
     "source": "자동수집",
     "sourceLabel": "KB국민카드 진행 이벤트",
@@ -3216,7 +3215,7 @@
       "KB국민카드"
     ],
     "note": "",
-    "verifiedAt": "2026-12-11",
+    "verifiedAt": "2026-12-12",
     "addedAt": "2026-12-04T03:36:33.119Z",
     "source": "자동수집",
     "sourceLabel": "KB국민카드 진행 이벤트",
@@ -3244,7 +3243,7 @@
       "KB국민카드"
     ],
     "note": "",
-    "verifiedAt": "2026-12-11",
+    "verifiedAt": "2026-12-12",
     "addedAt": "2026-12-04T03:36:33.119Z",
     "source": "자동수집",
     "sourceLabel": "KB국민카드 진행 이벤트",
@@ -3272,7 +3271,7 @@
       "KB국민카드"
     ],
     "note": "",
-    "verifiedAt": "2026-12-11",
+    "verifiedAt": "2026-12-12",
     "addedAt": "2026-12-04T03:36:33.119Z",
     "source": "자동수집",
     "sourceLabel": "KB국민카드 진행 이벤트",
@@ -3300,7 +3299,7 @@
       "KB국민카드"
     ],
     "note": "",
-    "verifiedAt": "2026-12-11",
+    "verifiedAt": "2026-12-12",
     "addedAt": "2026-12-04T03:36:33.119Z",
     "source": "자동수집",
     "sourceLabel": "KB국민카드 진행 이벤트",
@@ -3328,7 +3327,7 @@
       "KB국민카드"
     ],
     "note": "",
-    "verifiedAt": "2026-12-11",
+    "verifiedAt": "2026-12-12",
     "addedAt": "2026-12-04T03:36:33.119Z",
     "source": "자동수집",
     "sourceLabel": "KB국민카드 진행 이벤트",
@@ -3356,7 +3355,7 @@
       "KB국민카드"
     ],
     "note": "",
-    "verifiedAt": "2026-12-11",
+    "verifiedAt": "2026-12-12",
     "addedAt": "2026-12-10T11:43:09.557Z",
     "source": "자동수집",
     "sourceLabel": "KB국민카드 진행 이벤트",
@@ -3384,7 +3383,7 @@
       "KB국민카드"
     ],
     "note": "",
-    "verifiedAt": "2026-12-11",
+    "verifiedAt": "2026-12-12",
     "addedAt": "2026-12-10T11:43:09.557Z",
     "source": "자동수집",
     "sourceLabel": "KB국민카드 진행 이벤트",
@@ -3412,7 +3411,7 @@
       "KB국민카드"
     ],
     "note": "",
-    "verifiedAt": "2026-12-11",
+    "verifiedAt": "2026-12-12",
     "addedAt": "2026-12-10T11:43:09.557Z",
     "source": "자동수집",
     "sourceLabel": "KB국민카드 진행 이벤트",
@@ -3440,7 +3439,7 @@
       "KB국민카드"
     ],
     "note": "",
-    "verifiedAt": "2026-12-11",
+    "verifiedAt": "2026-12-12",
     "addedAt": "2026-12-10T11:43:09.557Z",
     "source": "자동수집",
     "sourceLabel": "KB국민카드 진행 이벤트",
@@ -3468,7 +3467,7 @@
       "KB국민카드"
     ],
     "note": "",
-    "verifiedAt": "2026-12-11",
+    "verifiedAt": "2026-12-12",
     "addedAt": "2026-12-10T11:43:09.557Z",
     "source": "자동수집",
     "sourceLabel": "KB국민카드 진행 이벤트",
@@ -3496,7 +3495,7 @@
       "KB국민카드"
     ],
     "note": "",
-    "verifiedAt": "2026-12-11",
+    "verifiedAt": "2026-12-12",
     "addedAt": "2026-12-10T11:43:09.557Z",
     "source": "자동수집",
     "sourceLabel": "KB국민카드 진행 이벤트",
@@ -3524,7 +3523,7 @@
       "KB국민카드"
     ],
     "note": "",
-    "verifiedAt": "2026-12-11",
+    "verifiedAt": "2026-12-12",
     "addedAt": "2026-12-10T11:43:09.557Z",
     "source": "자동수집",
     "sourceLabel": "KB국민카드 진행 이벤트",
@@ -3552,7 +3551,7 @@
       "KB국민카드"
     ],
     "note": "",
-    "verifiedAt": "2026-12-11",
+    "verifiedAt": "2026-12-12",
     "addedAt": "2026-12-10T11:43:09.557Z",
     "source": "자동수집",
     "sourceLabel": "KB국민카드 진행 이벤트",
@@ -3580,7 +3579,7 @@
       "KB국민카드"
     ],
     "note": "",
-    "verifiedAt": "2026-12-11",
+    "verifiedAt": "2026-12-12",
     "addedAt": "2026-12-10T11:43:09.557Z",
     "source": "자동수집",
     "sourceLabel": "KB국민카드 진행 이벤트",
@@ -3608,7 +3607,7 @@
       "KB국민카드"
     ],
     "note": "",
-    "verifiedAt": "2026-12-11",
+    "verifiedAt": "2026-12-12",
     "addedAt": "2026-12-10T11:43:09.557Z",
     "source": "자동수집",
     "sourceLabel": "KB국민카드 진행 이벤트",
@@ -3636,7 +3635,7 @@
       "KB국민카드"
     ],
     "note": "",
-    "verifiedAt": "2026-12-11",
+    "verifiedAt": "2026-12-12",
     "addedAt": "2026-12-10T11:44:05.482Z",
     "source": "자동수집",
     "sourceLabel": "KB국민카드 진행 이벤트",
@@ -3664,7 +3663,7 @@
       "KB국민카드"
     ],
     "note": "",
-    "verifiedAt": "2026-12-11",
+    "verifiedAt": "2026-12-12",
     "addedAt": "2026-12-10T11:44:05.482Z",
     "source": "자동수집",
     "sourceLabel": "KB국민카드 진행 이벤트",
@@ -3692,7 +3691,7 @@
       "KB국민카드"
     ],
     "note": "",
-    "verifiedAt": "2026-12-11",
+    "verifiedAt": "2026-12-12",
     "addedAt": "2026-12-10T11:44:05.482Z",
     "source": "자동수집",
     "sourceLabel": "KB국민카드 진행 이벤트",
@@ -3720,7 +3719,7 @@
       "KB국민카드"
     ],
     "note": "",
-    "verifiedAt": "2026-12-11",
+    "verifiedAt": "2026-12-12",
     "addedAt": "2026-12-10T11:44:05.482Z",
     "source": "자동수집",
     "sourceLabel": "KB국민카드 진행 이벤트",
@@ -3748,7 +3747,7 @@
       "KB국민카드"
     ],
     "note": "",
-    "verifiedAt": "2026-12-11",
+    "verifiedAt": "2026-12-12",
     "addedAt": "2026-12-10T11:44:05.482Z",
     "source": "자동수집",
     "sourceLabel": "KB국민카드 진행 이벤트",
@@ -3776,7 +3775,7 @@
       "KB국민카드"
     ],
     "note": "",
-    "verifiedAt": "2026-12-11",
+    "verifiedAt": "2026-12-12",
     "addedAt": "2026-12-10T11:44:05.482Z",
     "source": "자동수집",
     "sourceLabel": "KB국민카드 진행 이벤트",
@@ -3804,7 +3803,7 @@
       "KB국민카드"
     ],
     "note": "",
-    "verifiedAt": "2026-12-11",
+    "verifiedAt": "2026-12-12",
     "addedAt": "2026-12-10T11:44:05.482Z",
     "source": "자동수집",
     "sourceLabel": "KB국민카드 진행 이벤트",
@@ -3832,7 +3831,7 @@
       "KB국민카드"
     ],
     "note": "",
-    "verifiedAt": "2026-12-11",
+    "verifiedAt": "2026-12-12",
     "addedAt": "2026-12-10T11:44:05.483Z",
     "source": "자동수집",
     "sourceLabel": "KB국민카드 진행 이벤트",
@@ -3860,7 +3859,7 @@
       "KB국민카드"
     ],
     "note": "",
-    "verifiedAt": "2026-12-11",
+    "verifiedAt": "2026-12-12",
     "addedAt": "2026-12-10T11:44:05.483Z",
     "source": "자동수집",
     "sourceLabel": "KB국민카드 진행 이벤트",
@@ -3888,7 +3887,7 @@
       "KB국민카드"
     ],
     "note": "",
-    "verifiedAt": "2026-12-11",
+    "verifiedAt": "2026-12-12",
     "addedAt": "2026-12-10T11:44:05.483Z",
     "source": "자동수집",
     "sourceLabel": "KB국민카드 진행 이벤트",
@@ -3916,7 +3915,7 @@
       "KB국민카드"
     ],
     "note": "",
-    "verifiedAt": "2026-12-11",
+    "verifiedAt": "2026-12-12",
     "addedAt": "2026-12-10T11:44:05.483Z",
     "source": "자동수집",
     "sourceLabel": "KB국민카드 진행 이벤트",
@@ -3944,7 +3943,7 @@
       "KB국민카드"
     ],
     "note": "",
-    "verifiedAt": "2026-12-11",
+    "verifiedAt": "2026-12-12",
     "addedAt": "2026-12-10T11:44:05.483Z",
     "source": "자동수집",
     "sourceLabel": "KB국민카드 진행 이벤트",
@@ -3972,7 +3971,7 @@
       "KB국민카드"
     ],
     "note": "",
-    "verifiedAt": "2026-12-11",
+    "verifiedAt": "2026-12-12",
     "addedAt": "2026-12-10T11:44:05.483Z",
     "source": "자동수집",
     "sourceLabel": "KB국민카드 진행 이벤트",
@@ -4000,7 +3999,7 @@
       "KB국민카드"
     ],
     "note": "",
-    "verifiedAt": "2026-12-11",
+    "verifiedAt": "2026-12-12",
     "addedAt": "2026-12-10T11:44:05.483Z",
     "source": "자동수집",
     "sourceLabel": "KB국민카드 진행 이벤트",
@@ -4028,7 +4027,7 @@
       "KB국민카드"
     ],
     "note": "",
-    "verifiedAt": "2026-12-11",
+    "verifiedAt": "2026-12-12",
     "addedAt": "2026-12-10T11:44:05.483Z",
     "source": "자동수집",
     "sourceLabel": "KB국민카드 진행 이벤트",
@@ -4056,7 +4055,7 @@
       "KB국민카드"
     ],
     "note": "",
-    "verifiedAt": "2026-12-11",
+    "verifiedAt": "2026-12-12",
     "addedAt": "2026-12-10T11:44:05.483Z",
     "source": "자동수집",
     "sourceLabel": "KB국민카드 진행 이벤트",
@@ -4084,7 +4083,7 @@
       "KB국민카드"
     ],
     "note": "",
-    "verifiedAt": "2026-12-11",
+    "verifiedAt": "2026-12-12",
     "addedAt": "2026-12-10T11:44:05.483Z",
     "source": "자동수집",
     "sourceLabel": "KB국민카드 진행 이벤트",
@@ -4112,7 +4111,7 @@
       "KB국민카드"
     ],
     "note": "",
-    "verifiedAt": "2026-12-11",
+    "verifiedAt": "2026-12-12",
     "addedAt": "2026-12-10T11:44:05.483Z",
     "source": "자동수집",
     "sourceLabel": "KB국민카드 진행 이벤트",
@@ -4140,7 +4139,7 @@
       "KB국민카드"
     ],
     "note": "",
-    "verifiedAt": "2026-12-11",
+    "verifiedAt": "2026-12-12",
     "addedAt": "2026-12-10T11:44:05.483Z",
     "source": "자동수집",
     "sourceLabel": "KB국민카드 진행 이벤트",
@@ -4168,7 +4167,7 @@
       "KB국민카드"
     ],
     "note": "",
-    "verifiedAt": "2026-12-11",
+    "verifiedAt": "2026-12-12",
     "addedAt": "2026-12-10T11:44:05.483Z",
     "source": "자동수집",
     "sourceLabel": "KB국민카드 진행 이벤트",
@@ -4196,7 +4195,7 @@
       "KB국민카드"
     ],
     "note": "",
-    "verifiedAt": "2026-12-11",
+    "verifiedAt": "2026-12-12",
     "addedAt": "2026-12-10T11:44:05.483Z",
     "source": "자동수집",
     "sourceLabel": "KB국민카드 진행 이벤트",
@@ -4224,7 +4223,7 @@
       "KB국민카드"
     ],
     "note": "",
-    "verifiedAt": "2026-12-11",
+    "verifiedAt": "2026-12-12",
     "addedAt": "2026-12-10T11:44:05.483Z",
     "source": "자동수집",
     "sourceLabel": "KB국민카드 진행 이벤트",
@@ -4252,7 +4251,7 @@
       "KB국민카드"
     ],
     "note": "",
-    "verifiedAt": "2026-12-11",
+    "verifiedAt": "2026-12-12",
     "addedAt": "2026-12-10T11:44:05.483Z",
     "source": "자동수집",
     "sourceLabel": "KB국민카드 진행 이벤트",
@@ -4280,7 +4279,7 @@
       "KB국민카드"
     ],
     "note": "",
-    "verifiedAt": "2026-12-11",
+    "verifiedAt": "2026-12-12",
     "addedAt": "2026-12-10T11:44:05.483Z",
     "source": "자동수집",
     "sourceLabel": "KB국민카드 진행 이벤트",
@@ -4308,7 +4307,7 @@
       "KB국민카드"
     ],
     "note": "",
-    "verifiedAt": "2026-12-11",
+    "verifiedAt": "2026-12-12",
     "addedAt": "2026-12-10T11:44:05.483Z",
     "source": "자동수집",
     "sourceLabel": "KB국민카드 진행 이벤트",
@@ -4336,7 +4335,7 @@
       "KB국민카드"
     ],
     "note": "",
-    "verifiedAt": "2026-12-11",
+    "verifiedAt": "2026-12-12",
     "addedAt": "2026-12-10T11:44:05.483Z",
     "source": "자동수집",
     "sourceLabel": "KB국민카드 진행 이벤트",
@@ -4364,7 +4363,7 @@
       "KB국민카드"
     ],
     "note": "",
-    "verifiedAt": "2026-12-11",
+    "verifiedAt": "2026-12-12",
     "addedAt": "2026-12-10T11:44:05.483Z",
     "source": "자동수집",
     "sourceLabel": "KB국민카드 진행 이벤트",
@@ -4392,7 +4391,7 @@
       "KB국민카드"
     ],
     "note": "",
-    "verifiedAt": "2026-12-11",
+    "verifiedAt": "2026-12-12",
     "addedAt": "2026-12-10T11:44:05.483Z",
     "source": "자동수집",
     "sourceLabel": "KB국민카드 진행 이벤트",
@@ -4420,7 +4419,7 @@
       "KB국민카드"
     ],
     "note": "",
-    "verifiedAt": "2026-12-11",
+    "verifiedAt": "2026-12-12",
     "addedAt": "2026-12-10T11:44:05.483Z",
     "source": "자동수집",
     "sourceLabel": "KB국민카드 진행 이벤트",
@@ -4448,7 +4447,7 @@
       "KB국민카드"
     ],
     "note": "",
-    "verifiedAt": "2026-12-11",
+    "verifiedAt": "2026-12-12",
     "addedAt": "2026-12-10T11:44:05.483Z",
     "source": "자동수집",
     "sourceLabel": "KB국민카드 진행 이벤트",
@@ -4476,7 +4475,7 @@
       "KB국민카드"
     ],
     "note": "",
-    "verifiedAt": "2026-12-11",
+    "verifiedAt": "2026-12-12",
     "addedAt": "2026-12-10T11:44:05.483Z",
     "source": "자동수집",
     "sourceLabel": "KB국민카드 진행 이벤트",
@@ -4504,7 +4503,7 @@
       "배스킨라빈스"
     ],
     "note": "",
-    "verifiedAt": "2026-12-11",
+    "verifiedAt": "2026-12-12",
     "addedAt": "2026-12-04T03:33:46.441Z",
     "source": "자동수집",
     "sourceLabel": "배스킨라빈스 이벤트",
@@ -4532,7 +4531,7 @@
       "배스킨라빈스"
     ],
     "note": "",
-    "verifiedAt": "2026-12-11",
+    "verifiedAt": "2026-12-12",
     "addedAt": "2026-12-04T03:33:46.441Z",
     "source": "자동수집",
     "sourceLabel": "배스킨라빈스 이벤트",
@@ -4560,7 +4559,7 @@
       "배스킨라빈스"
     ],
     "note": "",
-    "verifiedAt": "2026-12-11",
+    "verifiedAt": "2026-12-12",
     "addedAt": "2026-12-04T03:33:46.441Z",
     "source": "자동수집",
     "sourceLabel": "배스킨라빈스 이벤트",
@@ -4588,7 +4587,7 @@
       "배스킨라빈스"
     ],
     "note": "",
-    "verifiedAt": "2026-12-11",
+    "verifiedAt": "2026-12-12",
     "addedAt": "2026-12-04T03:33:46.441Z",
     "source": "자동수집",
     "sourceLabel": "배스킨라빈스 이벤트",
@@ -4616,7 +4615,7 @@
       "배스킨라빈스"
     ],
     "note": "",
-    "verifiedAt": "2026-12-11",
+    "verifiedAt": "2026-12-12",
     "addedAt": "2026-12-04T03:33:46.441Z",
     "source": "자동수집",
     "sourceLabel": "배스킨라빈스 이벤트",
@@ -4644,7 +4643,7 @@
       "배스킨라빈스"
     ],
     "note": "",
-    "verifiedAt": "2026-12-11",
+    "verifiedAt": "2026-12-12",
     "addedAt": "2026-12-04T03:33:46.441Z",
     "source": "자동수집",
     "sourceLabel": "배스킨라빈스 이벤트",
@@ -4672,7 +4671,7 @@
       "알라딘"
     ],
     "note": "",
-    "verifiedAt": "2026-12-11",
+    "verifiedAt": "2026-12-12",
     "addedAt": "2026-12-10T11:43:11.791Z",
     "source": "자동수집",
     "sourceLabel": "알라딘 이벤트",
@@ -4700,7 +4699,7 @@
       "알라딘"
     ],
     "note": "",
-    "verifiedAt": "2026-12-11",
+    "verifiedAt": "2026-12-12",
     "addedAt": "2026-12-09T22:06:40.814Z",
     "source": "자동수집",
     "sourceLabel": "알라딘 이벤트",
@@ -4728,7 +4727,7 @@
       "농심"
     ],
     "note": "",
-    "verifiedAt": "2026-12-11",
+    "verifiedAt": "2026-12-12",
     "addedAt": "2026-12-04T03:34:48.239Z",
     "source": "자동수집",
     "sourceLabel": "농심 진행 중 이벤트",
@@ -4756,7 +4755,7 @@
       "농심"
     ],
     "note": "",
-    "verifiedAt": "2026-12-11",
+    "verifiedAt": "2026-12-12",
     "addedAt": "2026-12-04T03:34:48.239Z",
     "source": "자동수집",
     "sourceLabel": "농심 진행 중 이벤트",
@@ -4784,7 +4783,7 @@
       "농심"
     ],
     "note": "",
-    "verifiedAt": "2026-12-11",
+    "verifiedAt": "2026-12-12",
     "addedAt": "2026-12-04T03:34:48.239Z",
     "source": "자동수집",
     "sourceLabel": "농심 진행 중 이벤트",
@@ -4812,11 +4811,39 @@
       "대구광역시"
     ],
     "note": "",
-    "verifiedAt": "2026-12-11",
+    "verifiedAt": "2026-12-12",
     "addedAt": "2026-12-10T11:43:13.753Z",
     "source": "자동수집",
     "sourceLabel": "대구광역시 토크대구 설문",
     "sourceId": "talk-daegu-survey"
+  },
+  {
+    "id": "auto-3ecd9de27a",
+    "title": "[단독] 아크릴 DIY 키링(대상도서 포함 만화.라노벨 1만 5천원 이상 구매 시)",
+    "organizer": "알라딘",
+    "category": "기업",
+    "type": "경품·이벤트",
+    "start": "2026-12-11",
+    "end": "2026-12-31",
+    "endTime": "",
+    "announceDate": "",
+    "announceNote": "",
+    "winners": "",
+    "prize": "원문 확인",
+    "howTo": "원문 확인",
+    "steps": [],
+    "cautions": "",
+    "target": "",
+    "url": "https://www.aladin.co.kr/events/wevent.aspx?EventId=319578",
+    "tags": [
+      "알라딘"
+    ],
+    "note": "",
+    "verifiedAt": "2026-12-12",
+    "addedAt": "2026-12-11T22:05:16.140Z",
+    "source": "자동수집",
+    "sourceLabel": "알라딘 이벤트",
+    "sourceId": "aladin-event"
   },
   {
     "id": "auto-81c94374c9",
@@ -4840,7 +4867,7 @@
       "현대카드"
     ],
     "note": "",
-    "verifiedAt": "2026-12-11",
+    "verifiedAt": "2026-12-12",
     "addedAt": "2026-12-04T03:33:43.632Z",
     "source": "자동수집",
     "sourceLabel": "현대카드 진행 중 이벤트",
@@ -4870,11 +4897,39 @@
       "서울공예박물관 전시기획과"
     ],
     "note": "",
-    "verifiedAt": "2026-12-11",
+    "verifiedAt": "2026-12-12",
     "addedAt": "2026-11-26T13:32:30.887Z",
     "source": "자동수집",
     "sourceLabel": "내 손안에 서울 공모전",
     "sourceId": "seoul-contest"
+  },
+  {
+    "id": "auto-29b68bd58a",
+    "title": "기대신간 알림 신청 시 추첨을 통해 2,500명에게 1천원",
+    "organizer": "알라딘",
+    "category": "기업",
+    "type": "경품·이벤트",
+    "start": "2026-12-11",
+    "end": "2027-01-10",
+    "endTime": "",
+    "announceDate": "",
+    "announceNote": "",
+    "winners": "2,500명",
+    "prize": "원문 확인",
+    "howTo": "원문 확인",
+    "steps": [],
+    "cautions": "",
+    "target": "",
+    "url": "https://www.aladin.co.kr/events/wevent.aspx?EventId=319296",
+    "tags": [
+      "알라딘"
+    ],
+    "note": "",
+    "verifiedAt": "2026-12-12",
+    "addedAt": "2026-12-11T22:05:16.140Z",
+    "source": "자동수집",
+    "sourceLabel": "알라딘 이벤트",
+    "sourceId": "aladin-event"
   },
   {
     "id": "auto-3b5d243f42",
@@ -4898,7 +4953,7 @@
       "알라딘"
     ],
     "note": "",
-    "verifiedAt": "2026-12-11",
+    "verifiedAt": "2026-12-12",
     "addedAt": "2026-12-10T11:43:11.791Z",
     "source": "자동수집",
     "sourceLabel": "알라딘 이벤트",
@@ -4959,7 +5014,7 @@
       "현대카드"
     ],
     "note": "",
-    "verifiedAt": "2026-12-11",
+    "verifiedAt": "2026-12-12",
     "addedAt": "2026-12-10T11:43:03.110Z",
     "source": "자동수집",
     "sourceLabel": "현대카드 진행 중 이벤트",
@@ -4987,7 +5042,7 @@
       "KB국민카드"
     ],
     "note": "",
-    "verifiedAt": "2026-12-11",
+    "verifiedAt": "2026-12-12",
     "addedAt": "2026-12-04T03:36:33.119Z",
     "source": "자동수집",
     "sourceLabel": "KB국민카드 진행 이벤트",
@@ -5015,39 +5070,11 @@
       "KB국민카드"
     ],
     "note": "",
-    "verifiedAt": "2026-12-11",
+    "verifiedAt": "2026-12-12",
     "addedAt": "2026-12-10T11:44:05.482Z",
     "source": "자동수집",
     "sourceLabel": "KB국민카드 진행 이벤트",
     "sourceId": "kb-card"
-  },
-  {
-    "id": "auto-58f3891b15",
-    "title": "2026 올해의 책 : 독자가 고른 열 권, 올해의 신인, 표지",
-    "organizer": "알라딘",
-    "category": "기업",
-    "type": "경품·이벤트",
-    "start": "2026-12-08",
-    "end": "2027-01-31",
-    "endTime": "",
-    "announceDate": "",
-    "announceNote": "",
-    "winners": "",
-    "prize": "원문 확인",
-    "howTo": "원문 확인",
-    "steps": [],
-    "cautions": "",
-    "target": "",
-    "url": "https://www.aladin.co.kr/events/wevent.aspx?EventId=319081",
-    "tags": [
-      "알라딘"
-    ],
-    "note": "",
-    "verifiedAt": "2026-12-11",
-    "addedAt": "2026-12-08T22:02:21.532Z",
-    "source": "자동수집",
-    "sourceLabel": "알라딘 이벤트",
-    "sourceId": "aladin-event"
   },
   {
     "id": "auto-91d4f83a7e",
@@ -5071,7 +5098,7 @@
       "농심"
     ],
     "note": "",
-    "verifiedAt": "2026-12-11",
+    "verifiedAt": "2026-12-12",
     "addedAt": "2026-12-04T03:34:48.239Z",
     "source": "자동수집",
     "sourceLabel": "농심 진행 중 이벤트",
@@ -5099,7 +5126,7 @@
       "KB국민카드"
     ],
     "note": "",
-    "verifiedAt": "2026-12-11",
+    "verifiedAt": "2026-12-12",
     "addedAt": "2026-12-04T03:36:33.119Z",
     "source": "자동수집",
     "sourceLabel": "KB국민카드 진행 이벤트",
@@ -5127,7 +5154,7 @@
       "배스킨라빈스"
     ],
     "note": "",
-    "verifiedAt": "2026-12-11",
+    "verifiedAt": "2026-12-12",
     "addedAt": "2026-12-04T03:33:46.441Z",
     "source": "자동수집",
     "sourceLabel": "배스킨라빈스 이벤트",
@@ -5155,7 +5182,7 @@
       "배스킨라빈스"
     ],
     "note": "",
-    "verifiedAt": "2026-12-11",
+    "verifiedAt": "2026-12-12",
     "addedAt": "2026-12-04T03:33:46.441Z",
     "source": "자동수집",
     "sourceLabel": "배스킨라빈스 이벤트",
@@ -5183,7 +5210,7 @@
       "알라딘"
     ],
     "note": "",
-    "verifiedAt": "2026-12-11",
+    "verifiedAt": "2026-12-12",
     "addedAt": "2026-12-09T22:06:40.814Z",
     "source": "자동수집",
     "sourceLabel": "알라딘 이벤트",
@@ -5211,7 +5238,7 @@
       "KB국민카드"
     ],
     "note": "",
-    "verifiedAt": "2026-12-11",
+    "verifiedAt": "2026-12-12",
     "addedAt": "2026-12-04T03:36:33.119Z",
     "source": "자동수집",
     "sourceLabel": "KB국민카드 진행 이벤트",
@@ -5239,7 +5266,7 @@
       "KB국민카드"
     ],
     "note": "",
-    "verifiedAt": "2026-12-11",
+    "verifiedAt": "2026-12-12",
     "addedAt": "2026-12-04T03:36:33.119Z",
     "source": "자동수집",
     "sourceLabel": "KB국민카드 진행 이벤트",
@@ -5267,7 +5294,7 @@
       "KB국민카드"
     ],
     "note": "",
-    "verifiedAt": "2026-12-11",
+    "verifiedAt": "2026-12-12",
     "addedAt": "2026-12-10T11:44:05.483Z",
     "source": "자동수집",
     "sourceLabel": "KB국민카드 진행 이벤트",
@@ -5295,7 +5322,7 @@
       "KB국민카드"
     ],
     "note": "",
-    "verifiedAt": "2026-12-11",
+    "verifiedAt": "2026-12-12",
     "addedAt": "2026-12-10T11:43:09.557Z",
     "source": "자동수집",
     "sourceLabel": "KB국민카드 진행 이벤트",
@@ -5358,7 +5385,7 @@
       "KB국민카드"
     ],
     "note": "",
-    "verifiedAt": "2026-12-11",
+    "verifiedAt": "2026-12-12",
     "addedAt": "2026-12-10T11:44:05.482Z",
     "source": "자동수집",
     "sourceLabel": "KB국민카드 진행 이벤트",
@@ -5386,7 +5413,7 @@
       "KB국민카드"
     ],
     "note": "",
-    "verifiedAt": "2026-12-11",
+    "verifiedAt": "2026-12-12",
     "addedAt": "2026-12-10T11:44:05.482Z",
     "source": "자동수집",
     "sourceLabel": "KB국민카드 진행 이벤트",
@@ -5414,7 +5441,7 @@
       "KB국민카드"
     ],
     "note": "",
-    "verifiedAt": "2026-12-11",
+    "verifiedAt": "2026-12-12",
     "addedAt": "2026-12-10T11:44:05.482Z",
     "source": "자동수집",
     "sourceLabel": "KB국민카드 진행 이벤트",
@@ -5442,7 +5469,7 @@
       "KB국민카드"
     ],
     "note": "",
-    "verifiedAt": "2026-12-11",
+    "verifiedAt": "2026-12-12",
     "addedAt": "2026-12-10T11:44:05.482Z",
     "source": "자동수집",
     "sourceLabel": "KB국민카드 진행 이벤트",
@@ -5470,7 +5497,7 @@
       "KB국민카드"
     ],
     "note": "",
-    "verifiedAt": "2026-12-11",
+    "verifiedAt": "2026-12-12",
     "addedAt": "2026-12-10T11:44:05.482Z",
     "source": "자동수집",
     "sourceLabel": "KB국민카드 진행 이벤트",
@@ -5498,7 +5525,7 @@
       "KB국민카드"
     ],
     "note": "",
-    "verifiedAt": "2026-12-11",
+    "verifiedAt": "2026-12-12",
     "addedAt": "2026-12-10T11:44:05.483Z",
     "source": "자동수집",
     "sourceLabel": "KB국민카드 진행 이벤트",
@@ -5526,7 +5553,7 @@
       "KB국민카드"
     ],
     "note": "",
-    "verifiedAt": "2026-12-11",
+    "verifiedAt": "2026-12-12",
     "addedAt": "2026-12-10T11:44:05.483Z",
     "source": "자동수집",
     "sourceLabel": "KB국민카드 진행 이벤트",
@@ -5554,7 +5581,7 @@
       "KB국민카드"
     ],
     "note": "",
-    "verifiedAt": "2026-12-11",
+    "verifiedAt": "2026-12-12",
     "addedAt": "2026-12-10T11:44:05.483Z",
     "source": "자동수집",
     "sourceLabel": "KB국민카드 진행 이벤트",
@@ -5582,7 +5609,7 @@
       "KB국민카드"
     ],
     "note": "",
-    "verifiedAt": "2026-12-11",
+    "verifiedAt": "2026-12-12",
     "addedAt": "2026-12-10T11:44:05.483Z",
     "source": "자동수집",
     "sourceLabel": "KB국민카드 진행 이벤트",
@@ -5610,7 +5637,7 @@
       "KB국민카드"
     ],
     "note": "",
-    "verifiedAt": "2026-12-11",
+    "verifiedAt": "2026-12-12",
     "addedAt": "2026-12-10T11:44:05.483Z",
     "source": "자동수집",
     "sourceLabel": "KB국민카드 진행 이벤트",
@@ -5638,7 +5665,7 @@
       "KB국민카드"
     ],
     "note": "",
-    "verifiedAt": "2026-12-11",
+    "verifiedAt": "2026-12-12",
     "addedAt": "2026-12-10T11:44:05.483Z",
     "source": "자동수집",
     "sourceLabel": "KB국민카드 진행 이벤트",
@@ -5666,7 +5693,7 @@
       "KB국민카드"
     ],
     "note": "",
-    "verifiedAt": "2026-12-11",
+    "verifiedAt": "2026-12-12",
     "addedAt": "2026-12-10T11:44:05.483Z",
     "source": "자동수집",
     "sourceLabel": "KB국민카드 진행 이벤트",
@@ -5694,7 +5721,7 @@
       "KB국민카드"
     ],
     "note": "",
-    "verifiedAt": "2026-12-11",
+    "verifiedAt": "2026-12-12",
     "addedAt": "2026-12-10T11:44:05.483Z",
     "source": "자동수집",
     "sourceLabel": "KB국민카드 진행 이벤트",
@@ -5722,7 +5749,7 @@
       "롯데카드"
     ],
     "note": "",
-    "verifiedAt": "2026-12-11",
+    "verifiedAt": "2026-12-12",
     "addedAt": "2026-12-04T03:33:45.902Z",
     "source": "자동수집",
     "sourceLabel": "롯데카드 진행 이벤트",
@@ -5750,39 +5777,11 @@
       "배스킨라빈스"
     ],
     "note": "",
-    "verifiedAt": "2026-12-11",
+    "verifiedAt": "2026-12-12",
     "addedAt": "2026-12-04T03:33:46.441Z",
     "source": "자동수집",
     "sourceLabel": "배스킨라빈스 이벤트",
     "sourceId": "baskin-robbins"
-  },
-  {
-    "id": "auto-c6b4de106f",
-    "title": "아이엔 디지로카 이용하면 월 최대 39,000원 할인제공",
-    "organizer": "롯데카드",
-    "category": "기업",
-    "type": "경품·이벤트",
-    "start": "2026-11-01",
-    "end": "2027-10-31",
-    "endTime": "",
-    "announceDate": "",
-    "announceNote": "",
-    "winners": "",
-    "prize": "원문 확인",
-    "howTo": "원문 확인",
-    "steps": [],
-    "cautions": "",
-    "target": "",
-    "url": "https://www.lottecard.co.kr/app/LPBNFDA_V300.lc?evnBultSeq=11378",
-    "tags": [
-      "롯데카드"
-    ],
-    "note": "",
-    "verifiedAt": "2026-12-11",
-    "addedAt": "2026-12-04T03:33:45.902Z",
-    "source": "자동수집",
-    "sourceLabel": "롯데카드 진행 이벤트",
-    "sourceId": "lotte-card"
   },
   {
     "id": "auto-c1217811f7",
@@ -5806,8 +5805,36 @@
       "롯데카드"
     ],
     "note": "",
-    "verifiedAt": "2026-12-11",
+    "verifiedAt": "2026-12-12",
     "addedAt": "2026-12-08T22:02:20.436Z",
+    "source": "자동수집",
+    "sourceLabel": "롯데카드 진행 이벤트",
+    "sourceId": "lotte-card"
+  },
+  {
+    "id": "auto-c6b4de106f",
+    "title": "아이엔 디지로카 이용하면 월 최대 39,000원 할인제공",
+    "organizer": "롯데카드",
+    "category": "기업",
+    "type": "경품·이벤트",
+    "start": "2026-11-01",
+    "end": "2027-10-31",
+    "endTime": "",
+    "announceDate": "",
+    "announceNote": "",
+    "winners": "",
+    "prize": "원문 확인",
+    "howTo": "원문 확인",
+    "steps": [],
+    "cautions": "",
+    "target": "",
+    "url": "https://www.lottecard.co.kr/app/LPBNFDA_V300.lc?evnBultSeq=11378",
+    "tags": [
+      "롯데카드"
+    ],
+    "note": "",
+    "verifiedAt": "2026-12-12",
+    "addedAt": "2026-12-04T03:33:45.902Z",
     "source": "자동수집",
     "sourceLabel": "롯데카드 진행 이벤트",
     "sourceId": "lotte-card"
@@ -5834,11 +5861,39 @@
       "롯데카드"
     ],
     "note": "",
-    "verifiedAt": "2026-12-11",
+    "verifiedAt": "2026-12-12",
     "addedAt": "2026-12-04T03:33:45.902Z",
     "source": "자동수집",
     "sourceLabel": "롯데카드 진행 이벤트",
     "sourceId": "lotte-card"
+  },
+  {
+    "id": "auto-fba11fe362",
+    "title": "NordVPN 1년 플랜 15% 즉시할인",
+    "organizer": "KB국민카드",
+    "category": "기업",
+    "type": "경품·이벤트",
+    "start": "2026-12-11",
+    "end": "2027-11-30",
+    "endTime": "",
+    "announceDate": "",
+    "announceNote": "",
+    "winners": "",
+    "prize": "원문 확인",
+    "howTo": "원문 확인",
+    "steps": [],
+    "cautions": "",
+    "target": "",
+    "url": "https://card.kbcard.com/BON/DVIEW/HBBMCXCRVNEC0001?mainCC=a&eventNum=1002872",
+    "tags": [
+      "KB국민카드"
+    ],
+    "note": "",
+    "verifiedAt": "2026-12-12",
+    "addedAt": "2026-12-11T22:05:13.424Z",
+    "source": "자동수집",
+    "sourceLabel": "KB국민카드 진행 이벤트",
+    "sourceId": "kb-card"
   },
   {
     "id": "auto-a63828af7d",
@@ -5862,7 +5917,7 @@
       "롯데카드"
     ],
     "note": "",
-    "verifiedAt": "2026-12-11",
+    "verifiedAt": "2026-12-12",
     "addedAt": "2026-12-04T03:33:45.902Z",
     "source": "자동수집",
     "sourceLabel": "롯데카드 진행 이벤트",
