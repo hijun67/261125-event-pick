@@ -20,6 +20,8 @@
 
 자세한 연결 절차(Resend 도메인 인증·Apps Script 웹앱 예시)는 [`docs/newsletter-sending.md`](docs/newsletter-sending.md), 배포 후 검증 기록과 스크린샷은 [`docs/v211-admin-newsletter.md`](docs/v211-admin-newsletter.md)·`evidence/v211-2026-12-11/` 에 있습니다.
 
+> **2026-12-11 밤 — 실제 발송 연동 완료 (v2.11.1)**: Cloudflare Pages `event-pick` 프로덕션에 `RESEND_API_KEY`(Resend `event-pick-newsletter-v2`, Sending access)를 넣고 재배포(`b8b8f254`)했습니다. `/admin` 배지가 **`발송 준비 완료 · Resend API`** 로 바뀌었고, `admin@cones.info` 발신 테스트 1통이 `hijun671@gmail.com`에 실제 도착했습니다(Resend `Delivered`, DKIM·SPF pass). 다만 Gmail이 **스팸함**으로 분류해 새 도메인 평판 개선 과제가 남았습니다. 기록: [`docs/v212-newsletter-resend.md`](docs/v212-newsletter-resend.md)·`evidence/v212-2026-12-11/`.
+
 ### 뉴스레터 발송 환경변수 (Cloudflare Pages → 설정 → 변수 및 비밀)
 
 | 이름 | 용도 |
