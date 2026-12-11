@@ -887,6 +887,7 @@ ok('관리자 페이지·스크립트 생성', fs.existsSync(path.join(pub, 'adm
 ok('관리자 페이지 noindex', adminHtmlOut.includes('noindex'));
 ok('관리자 페이지에 회원 데이터 없음', !adminHtmlOut.includes('s_') && !adminHtmlOut.includes('Passw0rd'));
 ok('관리자 로그인·대시보드 UI', adminHtmlOut.includes('id="admin-login-form"') && adminHtmlOut.includes('id="admin-stats"') && adminHtmlOut.includes('data-panel="settings"'));
+ok('관리자 소셜 로그인도 구글·카카오 2종(네이버 제거)', adminHtmlOut.includes('/api/auth/google?next=/admin') && adminHtmlOut.includes('/api/auth/kakao?next=/admin') && !adminHtmlOut.includes('/api/auth/naver'));
 ok('목록에 애드센스 스크립트·광고 자리', indexHtml.includes('ca-pub-9904013117542370') && indexHtml.includes('adsbygoogle.js') && indexHtml.includes('class="ad-slot'));
 ok('모든 공개 페이지 head 에 애드센스 계정 메타', ['index.html', 'about.html', 'privacy.html', 'terms.html', 'mybox.html'].every((f) => fs.readFileSync(path.join(pub, f), 'utf8').includes('<meta name="google-adsense-account" content="ca-pub-9904013117542370"')));
 ok('목록 canonical·og:url 이 event.cones.info', indexHtml.includes('<link rel="canonical" href="https://event.cones.info/"') && indexHtml.includes('<meta property="og:url" content="https://event.cones.info/"'));
@@ -904,7 +905,7 @@ const sitemapOut = fs.readFileSync(path.join(pub, 'sitemap.xml'), 'utf8');
 ok('sitemap 에 개인정보·약관 포함', sitemapOut.includes(`${'https://event.cones.info'}/privacy`) && sitemapOut.includes('https://event.cones.info/terms'));
 ok('sitemap 에 관리자·내 응모함 없음', !sitemapOut.includes('/admin') && !sitemapOut.includes('/mybox'));
 const myboxOut = fs.readFileSync(path.join(pub, 'mybox.html'), 'utf8');
-ok('내 응모함에 소셜 로그인 3종 버튼', ['google', 'naver', 'kakao'].every((p) => myboxOut.includes(`/api/auth/${p}?next=/mybox`)));
+ok('내 응모함 소셜 로그인은 구글·카카오 2종(네이버 버튼 제거)', ['google', 'kakao'].every((p) => myboxOut.includes(`/api/auth/${p}?next=/mybox`)) && !myboxOut.includes('/api/auth/naver') && !myboxOut.includes('네이버로'));
 ok('내 응모함 noindex 유지', myboxOut.includes('noindex'));
 
 /* 6-4. 상단 헤더 로그인·회원가입 버튼 (항상 맨 위) */

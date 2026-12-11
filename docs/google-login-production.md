@@ -36,7 +36,7 @@ OAuth 동의 화면(브랜딩) — 게시 상태 **프로덕션 단계**, 사용
 | `GOOGLE_CLIENT_SECRET` | secret_text | 볼트 `GOOGLE_OAUTH_TEST_SECRET` 값 |
 
 기존 값은 그대로: `AUTH_SECRET`, `ADMIN_EMAILS`(hijun67@gmail.com), `KAKAO_CLIENT_ID`, `KAKAO_CLIENT_SECRET`, KV `EVENTPICK_KV`(`66e3724387ae4bbfb37acbdd646c2b4d`).
-네이버는 보류라 `NAVER_*` 없음(버튼 '준비 중').
+네이버는 보류라 `NAVER_*` 없음. 2026-12-11 밤 사용자 지시(`"네이버는 떼버려"`)로 `네이버로 시작하기` 버튼을 내 응모함·관리자 화면에서 제거했습니다(서버 라우트 `/api/auth/naver`는 그대로).
 
 환경변수를 바꾼 뒤 재배포가 필요해 `wrangler pages deploy public --project-name event-pick --branch main`으로 배포했습니다(배포 `63b731a8.event-pick.pages.dev`, 2026-12-11 21:26 KST 무렵).
 
