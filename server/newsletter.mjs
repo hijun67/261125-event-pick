@@ -8,7 +8,7 @@ import {
   ApiError, clientIp, guard, isSameOrigin, json, readJson,
 } from './http.mjs';
 import {
-  isAdminUser, randomId, randomToken, secretOf, sessionUser, sha256Hex, storeOf,
+  hmacHex, isAdminUser, randomId, randomToken, secretOf, sessionUser, sha256Hex, storeOf, timingSafeEqual,
 } from './auth.mjs';
 
 export const NEWSLETTER_CONSENT_VERSION = '2026-12-05';
@@ -22,6 +22,17 @@ const MAX_PER_IP = 8;
 const RATE_WINDOW = 60 * 60;
 const MAX_LISTED = 1000;
 const SOURCES = new Set(['index', 'detail', 'about', 'mybox', 'admin']);
+const LOG_PREFIX = 'nl:log:';
+const BROADCAST_LOCK_KEY = 'nl:sending';
+const BROADCAST_LOCK_TTL = 60; // 초 — 버튼을 두 번 눌러 같은 구독자에게 두 번 가지 않게 1분 잠금
+const MAX_PER_SEND = 40; // 한 번에 읽고 보내는 구독자 수 (Workers 요청당 KV·fetch 한도 보호)
+const MAX_SUBJECT = 150;
+const MAX_HTML = 200 * 1024;
+const MAX_TEXT = 100 * 1024;
+const RESEND_ENDPOINT = 'https://api.resend.com/emails';
+const RESEND_BATCH_ENDPOINT = 'https://api.resend.com/emails/batch';
+const RESEND_BATCH_SIZE = 100;
+export const NEWSLETTER_FROM_DEFAULT = '이벤트픽 <admin@cones.info>';
 
 /* ---------- 값 다듬기 ---------- */
 
@@ -146,7 +157,7 @@ async function requireAdmin(ctx) {
   const user = await sessionUser(ctx.request, store, secret);
   if (!user) throw new ApiError(401, 'unauthorized', '관리자 로그인이 필요합니다.');
   if (!isAdminUser(user, ctx.env)) throw new ApiError(403, 'forbidden', '관리자만 접근할 수 있는 화면입니다.');
-  return { store, secret, user };
+  return { store, secret, user, env: ctx.env || {} };
 }
 
 /* ---------- POST /api/newsletter/subscribe ---------- */
@@ -321,9 +332,30 @@ function escapeAttr(value) {
   return escapeHtml(value);
 }
 
+/* ---------- 해지 토큰 ---------- */
+
+// 뉴스레터 발송 때는 구독자마다 다른 해지 링크가 필요합니다.
+// 예전에는 무작위 토큰 원문을 저장하지 않아(해시만 보관) 나중에 다시 만들 수 없었는데,
+// 이제는 구독자 id + AUTH_SECRET 로 계산하는 토큰(`nl_xxx.<hmac>`)을 써서 언제든 같은 링크를 다시 만들 수 있습니다.
+// 계산값은 저장소에 아무것도 쓰지 않으므로 발송 한 번에 KV 쓰기가 늘지 않고, 예전 무작위 토큰 링크도 그대로 동작합니다.
+const DERIVED_ID_RE = /^nl_[0-9a-f]{18}$/;
+
+export async function unsubscribeTokenFor(id, secret) {
+  return `${id}.${await hmacHex(secret, `nl-unsub:${id}`)}`;
+}
+
 async function lookupToken(store, secret, token) {
   const clean = String(token || '').trim();
-  if (!clean || clean.length < 16 || clean.length > 200) return null;
+  if (!clean || clean.length < 16 || clean.length > 400) return null;
+  const dot = clean.indexOf('.');
+  if (dot > 0) {
+    const id = clean.slice(0, dot);
+    if (!DERIVED_ID_RE.test(id)) return null;
+    const expected = (await unsubscribeTokenFor(id, secret)).slice(dot + 1);
+    if (!timingSafeEqual(clean.slice(dot + 1), expected)) return null;
+    const item = await store.get(`${SUB_PREFIX}${id}`);
+    return item || null;
+  }
   const id = await store.getText(`${TOKEN_PREFIX}${await tokenHashOf(clean, secret)}`);
   if (!id) return null;
   const item = await store.get(`${SUB_PREFIX}${id}`);
@@ -488,4 +520,360 @@ export const adminNewsletterDelete = guard(async (ctx) => {
   const latest = await store.get('nl:latest');
   if (latest && latest.id === id) await store.del('nl:latest');
   return json({ ok: true, id, email: item.email });
+});
+
+/* =====================================================================
+   📮 뉴스레터 발송 (관리자)
+   - 발송 수단은 Cloudflare Pages 환경변수로만 켜집니다.
+     · RESEND_API_KEY           → Resend API (api.resend.com)
+     · NEWSLETTER_WEBHOOK_URL   → 직접 만든 웹훅(Google Apps Script 웹앱 등)에 JSON POST
+     · NEWSLETTER_FROM          → 보내는 사람 (기본: 이벤트픽 <admin@cones.info>)
+     · NEWSLETTER_WEBHOOK_TOKEN → (선택) 웹훅이 검사할 공유 토큰
+   - 키가 없으면 '보낸 척'하지 않습니다. 409 not_configured 로 돌려주고 화면에는 준비 상태 배지를 띄웁니다.
+   - 보낸 결과는 KV(nl:log:<시각>:<id>)에 남기고, 이메일 원문 목록은 가린 주소만 저장합니다.
+   ===================================================================== */
+
+/** 발송 수단 확인 — 비밀 값은 돌려주는 객체 안에만 두고 화면 응답에는 넣지 않습니다. */
+export function newsletterProviderOf(env = {}) {
+  const resendKey = String((env && env.RESEND_API_KEY) || '').trim();
+  const webhookUrl = String((env && env.NEWSLETTER_WEBHOOK_URL) || '').trim();
+  const from = String((env && env.NEWSLETTER_FROM) || '').trim() || NEWSLETTER_FROM_DEFAULT;
+  const token = String((env && env.NEWSLETTER_WEBHOOK_TOKEN) || '').trim();
+  if (resendKey) {
+    return { ready: true, provider: 'resend', providerLabel: 'Resend API', from, resendKey, webhookUrl: '', token };
+  }
+  if (/^https:\/\/\S+$/i.test(webhookUrl)) {
+    return { ready: true, provider: 'webhook', providerLabel: '웹훅(Apps Script 등)', from, resendKey: '', webhookUrl, token };
+  }
+  return { ready: false, provider: 'none', providerLabel: '발송 수단 없음', from, resendKey: '', webhookUrl: '', token };
+}
+
+/** 화면·응답에 쓰는 공개 상태(비밀 값 없음). */
+export function newsletterStatusOf(env = {}) {
+  const p = newsletterProviderOf(env);
+  return {
+    ready: p.ready,
+    provider: p.provider,
+    providerLabel: p.providerLabel,
+    from: p.from,
+    resendConfigured: Boolean(p.resendKey),
+    webhookConfigured: Boolean(p.webhookUrl),
+    maxPerSend: MAX_PER_SEND,
+    setup: p.ready ? [] : [
+      { name: 'RESEND_API_KEY', hint: 'Resend(resend.com)에서 API 키를 만들어 넣으면 실제 발송이 켜집니다. 무료 월 3,000통·하루 100통, 보내는 도메인(cones.info) 인증 필요.' },
+      { name: 'NEWSLETTER_WEBHOOK_URL', hint: '또는 Google Apps Script 웹앱 같은 https 웹훅 주소를 넣으면, 그 웹훅이 {from, messages:[{to,subject,html,text,unsubscribeUrl}]} 를 받아 메일을 보냅니다.' },
+      { name: 'NEWSLETTER_FROM', hint: `보내는 사람 표시 (기본값 ${NEWSLETTER_FROM_DEFAULT}).` },
+    ],
+  };
+}
+
+function siteOriginOf(request) {
+  return new URL(request.url).origin;
+}
+
+function unsubscribeUrlFor(request, token) {
+  return `${siteOriginOf(request)}/api/newsletter/unsubscribe?token=${encodeURIComponent(token)}`;
+}
+
+/** 받는 사람마다 다른 해지 링크를 넣은 푸터를 붙입니다(수신자가 늘 같은 링크를 갖지 않게). */
+function withFooter(html, unsubscribeUrl) {
+  return `${html}
+<div style="max-width:600px;margin:0 auto;padding:18px 12px 4px;border-top:1px solid #e6e4dd;font-family:-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif;">
+  <p style="margin:0 0 6px;font-size:11px;line-height:1.7;color:#8b909a;">이 메일은 이벤트픽(event.cones.info) 뉴스레터를 <b>직접 구독 신청</b>한 주소로 보냈습니다. 더 받고 싶지 않으시면 <a href="${unsubscribeUrl}" style="color:#5f6570;">구독 해지</a>를 눌러 주세요.</p>
+</div>`;
+}
+
+function withTextFooter(text, unsubscribeUrl) {
+  return `${text}\n\n---\n이 메일은 이벤트픽(event.cones.info) 뉴스레터를 직접 구독 신청한 주소로 보냈습니다.\n구독 해지: ${unsubscribeUrl}\n`;
+}
+
+function htmlToText(html) {
+  return String(html || '')
+    .replace(/<style[\s\S]*?<\/style>/gi, ' ')
+    .replace(/<br\s*\/?>/gi, '\n')
+    .replace(/<\/(p|div|h1|h2|h3|li|tr)>/gi, '\n')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'")
+    .split('\n').map((line) => line.replace(/[ \t]{2,}/g, ' ').trim()).filter(Boolean).join('\n');
+}
+
+/** Resend 발송(1통이면 /emails, 여러 통이면 /emails/batch 100통씩). */
+async function deliverViaResend(p, messages) {
+  let sent = 0;
+  const errors = [];
+  for (let i = 0; i < messages.length; i += RESEND_BATCH_SIZE) {
+    const chunk = messages.slice(i, i + RESEND_BATCH_SIZE);
+    const single = chunk.length === 1 && messages.length === 1;
+    const payload = chunk.map((m) => ({
+      from: p.from,
+      to: [m.to],
+      subject: m.subject,
+      html: m.html,
+      text: m.text,
+      headers: m.unsubscribeUrl ? { 'List-Unsubscribe': `<${m.unsubscribeUrl}>` } : undefined,
+    }));
+    let res;
+    try {
+      res = await fetch(single ? RESEND_ENDPOINT : RESEND_BATCH_ENDPOINT, {
+        method: 'POST',
+        headers: { authorization: `Bearer ${p.resendKey}`, 'content-type': 'application/json' },
+        body: JSON.stringify(single ? payload[0] : payload),
+      });
+    } catch (err) {
+      errors.push(`Resend 연결 실패: ${String((err && err.message) || err).slice(0, 160)}`);
+      break;
+    }
+    let body = null;
+    try { body = await res.json(); } catch (e) { body = null; }
+    if (!res.ok) {
+      errors.push(`Resend ${res.status}: ${String((body && (body.message || body.error)) || '발송 실패').slice(0, 200)}`);
+      break;
+    }
+    if (single) sent += 1;
+    else sent += Array.isArray(body && body.data) ? body.data.length : chunk.length;
+  }
+  return { sent, failed: messages.length - sent, errors };
+}
+
+/** 웹훅 발송 — 한 번의 POST로 묶어 보냅니다(Apps Script 등이 messages 배열을 돌며 발송). */
+async function deliverViaWebhook(p, messages, meta) {
+  const errors = [];
+  let sent = 0;
+  let res;
+  try {
+    res = await fetch(p.webhookUrl, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({
+        from: p.from,
+        token: p.token,
+        kind: meta.mode,
+        subject: meta.subject,
+        site: meta.site,
+        messages: messages.map((m) => ({
+          to: m.to, subject: m.subject, html: m.html, text: m.text, unsubscribeUrl: m.unsubscribeUrl || '',
+        })),
+      }),
+    });
+  } catch (err) {
+    errors.push(`웹훅 연결 실패: ${String((err && err.message) || err).slice(0, 160)}`);
+    return { sent: 0, failed: messages.length, errors };
+  }
+  let body = null;
+  try { body = await res.json(); } catch (e) { body = null; }
+  if (!res.ok) {
+    errors.push(`웹훅 ${res.status}: ${String((body && (body.message || body.error)) || '발송 실패').slice(0, 200)}`);
+    return { sent: 0, failed: messages.length, errors };
+  }
+  const reported = Number(body && (body.sent == null ? body.count : body.sent));
+  sent = Number.isFinite(reported) && reported >= 0 ? Math.min(messages.length, reported) : messages.length;
+  return { sent, failed: messages.length - sent, errors };
+}
+
+/* ---------- 발송 이력 ---------- */
+
+function logKeyOf(record) {
+  return `${LOG_PREFIX}${record.at}:${record.id}`;
+}
+
+async function writeLog(store, record) {
+  await store.put(logKeyOf(record), record);
+}
+
+export async function readNewsletterLogs(store, limit = 10) {
+  const keys = await store.list(LOG_PREFIX, 60);
+  keys.sort().reverse();
+  const rows = [];
+  for (const key of keys.slice(0, Math.max(1, Math.min(limit, 20)))) {
+    const item = await store.get(key);
+    if (item && item.id) rows.push(item);
+  }
+  return rows;
+}
+
+/** 화면에 보여 줄 발송 이력 — 본문은 넣지 않고 결과 요약만 돌려줍니다. */
+function publicLog(record) {
+  return {
+    id: record.id,
+    at: record.at,
+    mode: record.mode,
+    subject: record.subject,
+    provider: record.provider,
+    from: record.from || '',
+    total: Number(record.total || 0),
+    sent: Number(record.sent || 0),
+    failed: Number(record.failed || 0),
+    skipped: Number(record.skipped || 0),
+    remaining: Number(record.remaining || 0),
+    recipients: Array.isArray(record.recipients) ? record.recipients : [],
+    errors: Array.isArray(record.errors) ? record.errors : [],
+    by: record.by || '',
+    durationMs: Number(record.durationMs || 0),
+  };
+}
+
+/* ---------- GET /api/admin/newsletter/status ---------- */
+
+export const adminNewsletterStatus = guard(async (ctx) => {
+  const { store, user, env } = await requireAdmin(ctx);
+  const status = newsletterStatusOf(env);
+  const stats = await newsletterStats(store);
+  const logs = await readNewsletterLogs(store, 5);
+  return json({
+    ok: true,
+    provider: status,
+    subscribers: stats,
+    lastLog: logs.length ? publicLog(logs[0]) : null,
+    testEmail: normalizeEmail(user.email || (env && env.NEWSLETTER_TEST_TO) || ''),
+    serverTime: new Date().toISOString(),
+  });
+});
+
+/* ---------- GET /api/admin/newsletter/logs ---------- */
+
+export const adminNewsletterLogs = guard(async (ctx) => {
+  const { store } = await requireAdmin(ctx);
+  const rows = await readNewsletterLogs(store, 20);
+  return json({ ok: true, count: rows.length, items: rows.map(publicLog) });
+});
+
+/* ---------- POST /api/admin/newsletter/send ---------- */
+
+export const adminNewsletterSend = guard(async (ctx) => {
+  assertSameOrigin(ctx.request);
+  const { store, secret, user, env } = await requireAdmin(ctx);
+  const body = await readJson(ctx.request, 320 * 1024);
+
+  const mode = String(body.mode || '').trim().toLowerCase();
+  if (mode !== 'test' && mode !== 'broadcast') {
+    throw new ApiError(400, 'invalid_mode', "mode 는 'test'(내게 테스트) 또는 'broadcast'(전체 구독자)여야 합니다.");
+  }
+  const subject = String(body.subject == null ? '' : body.subject).trim();
+  if (!subject) throw new ApiError(400, 'missing_subject', '메일 제목을 입력해 주세요.');
+  if (subject.length > MAX_SUBJECT) throw new ApiError(400, 'subject_too_long', `제목은 ${MAX_SUBJECT}자까지입니다.`);
+  const htmlIn = String(body.html == null ? '' : body.html);
+  const textIn = String(body.text == null ? '' : body.text);
+  if (!htmlIn.trim() && !textIn.trim()) throw new ApiError(400, 'empty_body', '본문을 입력해 주세요.');
+  if (htmlIn.length > MAX_HTML) throw new ApiError(413, 'html_too_large', 'HTML 본문이 너무 큽니다(200KB까지).');
+  if (textIn.length > MAX_TEXT) throw new ApiError(413, 'text_too_large', '텍스트 본문이 너무 큽니다(100KB까지).');
+
+  const provider = newsletterProviderOf(env);
+  if (!provider.ready) {
+    throw new ApiError(409, 'not_configured',
+      '발송 키가 아직 없습니다. Cloudflare Pages 환경변수에 RESEND_API_KEY 또는 NEWSLETTER_WEBHOOK_URL 을 넣으면 바로 켜집니다. 그전에는 미리보기·초안·이메일 목록 복사로 쓸 수 있습니다.',
+      { provider: newsletterStatusOf(env) });
+  }
+
+  const started = Date.now();
+  const at = new Date().toISOString();
+  const site = siteOriginOf(ctx.request);
+  const baseHtml = htmlIn.trim() || `<div style="font-family:sans-serif;font-size:14px;line-height:1.7;white-space:pre-wrap;">${textIn.replace(/[<>&]/g, (c) => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;' }[c]))}</div>`;
+  const baseText = textIn.trim() || htmlToText(baseHtml);
+  const adminLabel = `${user.name || user.loginId}(${user.loginId})`;
+
+  let result;
+  let extra = {};
+
+  if (mode === 'test') {
+    const to = normalizeEmail(body.to) || normalizeEmail(user.email) || normalizeEmail((env && env.NEWSLETTER_TEST_TO) || '');
+    const invalid = validateEmail(to);
+    if (invalid) {
+      throw new ApiError(400, 'invalid_test_email', '테스트 받을 이메일 주소를 확인해 주세요. 관리자 계정에 이메일이 없으면 직접 입력해야 합니다.');
+    }
+    const note = `<div style="max-width:600px;margin:0 auto;padding:10px 12px;background:#fff7d6;border:1px solid #ecd98a;border-radius:10px;font-family:sans-serif;font-size:12px;color:#6b5a12;">테스트 발송입니다. 실제 구독자에게는 아직 보내지 않았습니다.</div>`;
+    const messages = [{
+      to,
+      subject: `[테스트] ${subject}`,
+      html: `${note}\n${baseHtml}`,
+      text: `[테스트 발송 — 실제 구독자에게는 보내지 않았습니다]\n\n${baseText}`,
+      unsubscribeUrl: '',
+    }];
+    result = provider.provider === 'resend'
+      ? await deliverViaResend(provider, messages)
+      : await deliverViaWebhook(provider, messages, { mode, subject, site });
+    extra = { to };
+  } else {
+    const lock = await store.getText(BROADCAST_LOCK_KEY);
+    if (lock) {
+      throw new ApiError(429, 'send_in_progress', '방금 발송을 시작했습니다. 1분 뒤에 다시 눌러 주세요(같은 사람에게 두 번 보내지 않도록 잠시 잠급니다).');
+    }
+    const offset = Math.max(0, Math.floor(Number(body.offset) || 0));
+    const keys = (await store.list(SUB_PREFIX, 5000)).sort();
+    const total = keys.length;
+    if (!total) throw new ApiError(400, 'no_subscribers', '구독자가 없습니다. 사이트의 구독 폼으로 받은 이메일이 있어야 보낼 수 있습니다.');
+    if (offset >= total) throw new ApiError(400, 'offset_out_of_range', '이미 모든 구독자에게 보냈습니다(offset 이 목록 범위를 벗어났습니다).');
+
+    await store.putText(BROADCAST_LOCK_KEY, at, { expirationTtl: BROADCAST_LOCK_TTL });
+    const slice = keys.slice(offset, offset + MAX_PER_SEND);
+    const messages = [];
+    const recipients = [];
+    let skipped = 0;
+    for (const key of slice) {
+      const item = await store.get(key);
+      if (!item || !item.id || !item.email) { skipped += 1; continue; }
+      if (item.status === 'unsubscribed') { skipped += 1; continue; }
+      const token = await unsubscribeTokenFor(item.id, secret);
+      const unsubscribeUrl = unsubscribeUrlFor(ctx.request, token);
+      messages.push({
+        to: item.email,
+        subject,
+        html: withFooter(baseHtml, unsubscribeUrl),
+        text: withTextFooter(baseText, unsubscribeUrl),
+        unsubscribeUrl,
+      });
+      recipients.push(maskEmail(item.email));
+    }
+    if (!messages.length) {
+      await store.del(BROADCAST_LOCK_KEY);
+      throw new ApiError(400, 'no_recipients', '이 구간에는 보낼 구독자가 없습니다(모두 해지 상태).');
+    }
+    result = provider.provider === 'resend'
+      ? await deliverViaResend(provider, messages)
+      : await deliverViaWebhook(provider, messages, { mode, subject, site });
+    const nextOffset = offset + slice.length;
+    extra = { total, offset, nextOffset, remaining: Math.max(0, total - nextOffset), skipped };
+  }
+
+  const record = {
+    id: randomId('nl_s_'),
+    at,
+    mode,
+    subject,
+    provider: provider.provider,
+    from: provider.from,
+    total: mode === 'test' ? 1 : Number(extra.total || 0),
+    sent: result.sent,
+    failed: result.failed,
+    skipped: Number(extra.skipped || 0),
+    remaining: Number(extra.remaining || 0),
+    recipients: extra.to ? [maskEmail(extra.to)] : (extra.recipients || []),
+    errors: result.errors.slice(0, 3),
+    by: adminLabel,
+    durationMs: Date.now() - started,
+  };
+  if (mode === 'broadcast') await store.del(BROADCAST_LOCK_KEY);
+  await writeLog(store, record);
+
+  const ok = result.failed === 0 && result.sent > 0;
+  if (!ok && result.sent === 0) {
+    throw new ApiError(502, 'send_failed',
+      `발송에 실패했습니다. ${record.errors[0] || '발송 서비스 응답을 확인해 주세요.'}`,
+      { log: publicLog(record), provider: newsletterStatusOf(env) });
+  }
+  return json({
+    ok,
+    sent: result.sent,
+    failed: result.failed,
+    mode,
+    to: extra.to || undefined,
+    total: record.total,
+    nextOffset: extra.nextOffset,
+    remaining: record.remaining,
+    skipped: record.skipped,
+    errors: record.errors,
+    log: publicLog(record),
+    message: mode === 'test'
+      ? `테스트 메일을 ${extra.to} 로 보냈습니다.`
+      : `${result.sent}명에게 보냈습니다${record.remaining ? ` · 남은 ${record.remaining}명은 '이어서 보내기'로 보내 주세요` : ''}${result.failed ? ` · 실패 ${result.failed}명` : ''}.`,
+  }, ok ? 200 : 502);
 });

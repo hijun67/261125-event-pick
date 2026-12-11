@@ -476,3 +476,76 @@ export function icsFor(ev = {}, now = new Date()) {
   lines.push('END:VCALENDAR');
   return `${lines.map(foldIcs).join('\r\n')}\r\n`;
 }
+
+/* ---------- 📬 뉴스레터 본문 자동 작성 ---------- */
+
+/**
+ * 관리자 뉴스레터 작성 화면의 '마감임박 이벤트 자동 채우기'.
+ * data/events.json(빌드된 public/data/events.json)의 이벤트로 메일 제목·HTML 본문·텍스트 본문을 만듭니다.
+ * - 마감 임박(D-7 이내) 이벤트를 마감 가까운 순으로 최대 soonLimit건
+ * - 그 밖의 '무료로 응모하는' 이벤트를 최대 freeLimit건 (중복 제외)
+ * 수신자별 구독 해지 링크는 발송 서버가 붙이므로 이 본문에는 넣지 않습니다.
+ */
+export function newsletterDraft(events = [], options = {}) {
+  const now = options.now || new Date();
+  const site = String(options.site || 'https://event.cones.info').replace(/\/+$/, '');
+  const soonLimit = Math.max(0, Number(options.soonLimit == null ? 8 : options.soonLimit));
+  const freeLimit = Math.max(0, Number(options.freeLimit == null ? 5 : options.freeLimit));
+
+  const active = (Array.isArray(events) ? events : [])
+    .filter((ev) => ev && ev.id && ev.title && /^\d{4}-\d{2}-\d{2}$/.test(String(ev.end || '')) && !isExpired(ev, now))
+    .sort((a, b) => String(a.end).localeCompare(String(b.end)) || String(a.title).localeCompare(String(b.title)));
+
+  const soon = active.filter((ev) => dday(ev.end, now) <= 7).slice(0, soonLimit);
+  const soonIds = new Set(soon.map((ev) => ev.id));
+  const free = active.filter((ev) => !soonIds.has(ev.id) && isFreeEntry(ev)).slice(0, freeLimit);
+
+  const subject = soon.length
+    ? `[이벤트픽] 이번 주 마감 ${soon.length}건${free.length ? ` · 무료 응모 ${free.length}건` : ''}`
+    : `[이벤트픽] 지금 응모할 수 있는 이벤트 ${active.length}건`;
+
+  const metaLine = (ev) => {
+    const bits = [ev.organizer || '', ev.type || '', ddayLabel(ev, now), `${fmtDate(ev.end)} 마감`].filter(Boolean);
+    return bits.join(' · ');
+  };
+  const prizeLine = (ev) => (ev.prize ? `경품 ${String(ev.prize).replace(/\s+/g, ' ').trim()}` : '');
+
+  const itemsHtml = (list) => list.map((ev) => `
+      <li style="margin:0 0 14px;padding:0 0 14px;border-bottom:1px solid #ecebe6;">
+        <a href="${escapeHtml(ev.url || `${site}/e/${encodeURIComponent(ev.id)}`)}" style="color:#14161c;font-size:15px;font-weight:700;text-decoration:none;line-height:1.4;">${escapeHtml(ev.title)}</a>
+        <div style="margin-top:4px;font-size:12px;color:#5f6570;">${escapeHtml(metaLine(ev))}</div>
+        ${prizeLine(ev) ? `<div style="margin-top:2px;font-size:12px;color:#5f6570;">${escapeHtml(prizeLine(ev))}</div>` : ''}
+      </li>`).join('');
+
+  const sectionHtml = (title, list) => (list.length ? `
+    <h2 style="margin:26px 0 10px;font-size:16px;letter-spacing:-.02em;color:#14161c;">${escapeHtml(title)}</h2>
+    <ul style="margin:0;padding:0;list-style:none;">${itemsHtml(list)}</ul>` : '');
+
+  const html = `<div style="margin:0;padding:26px 12px;background:#f4f1ea;font-family:-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif;color:#16181f;">
+  <div style="max-width:600px;margin:0 auto;background:#ffffff;border:1px solid #e6e4dd;border-radius:16px;padding:24px;">
+    <p style="margin:0 0 6px;font-size:11px;letter-spacing:.14em;color:#7a7f8a;">EVENT PICK · 이벤트픽</p>
+    <h1 style="margin:0 0 8px;font-size:22px;line-height:1.35;letter-spacing:-.03em;color:#14161c;">이번 주, 놓치기 아까운 이벤트</h1>
+    <p style="margin:0;font-size:13px;line-height:1.65;color:#4d525c;">정부·지자체·공공기관·기업이 직접 공고한 경품·퀴즈·공모전 가운데 <b>마감이 가까운 것</b>과 <b>돈 없이 응모하는 것</b>만 골랐습니다. 응모는 언제나 주최 공식 페이지에서 하세요.</p>${sectionHtml('⏰ 마감 임박', soon)}${sectionHtml('🎁 무료로 응모하는 이벤트', free)}
+    <p style="margin:26px 0 0;"><a href="${escapeHtml(site)}" style="display:inline-block;background:#14161c;color:#f7f6f1;font-size:14px;font-weight:700;text-decoration:none;padding:11px 18px;border-radius:10px;">이벤트픽에서 전체 목록 보기 →</a></p>
+  </div>
+  <p style="max-width:600px;margin:14px auto 0;font-size:11px;line-height:1.6;color:#8b909a;text-align:center;">이벤트픽 · ${escapeHtml(site.replace(/^https?:\/\//, ''))}</p>
+</div>`;
+
+  const textItems = (list) => list.map((ev) => `- ${ev.title}\n  ${metaLine(ev)}${prizeLine(ev) ? `\n  ${prizeLine(ev)}` : ''}\n  ${ev.url || `${site}/e/${ev.id}`}`).join('\n\n');
+  const text = [
+    '이벤트픽 — 이번 주, 놓치기 아까운 이벤트',
+    '정부·지자체·공공기관·기업이 직접 공고한 경품·퀴즈·공모전 중 마감이 가까운 것과 무료로 응모하는 것만 골랐습니다.',
+    soon.length ? `\n[마감 임박 ${soon.length}건]\n\n${textItems(soon)}` : '',
+    free.length ? `\n[무료로 응모하는 이벤트 ${free.length}건]\n\n${textItems(free)}` : '',
+    `\n전체 목록: ${site}`,
+  ].filter(Boolean).join('\n');
+
+  return {
+    subject,
+    html,
+    text,
+    counts: { active: active.length, soon: soon.length, free: free.length },
+    generatedAt: new Date(now).toISOString(),
+    soonIds: soon.map((ev) => ev.id),
+  };
+}

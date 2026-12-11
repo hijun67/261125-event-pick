@@ -7,6 +7,7 @@ import {
   dday, statusOf, ddayLabel, filterEvents, sortEvents, hotEvents, summarize, renderCard, renderRow, renderSpot, renderDetail,
   entryTypeOf, prizeTypeOf, winnersOf, announceOf, todayKST, escapeHtml, fmtDate, ENTRY_TYPES, PRIZE_TYPES,
   channelOf, difficultyOf, scaleOf, winnerCount, icsFor, CHANNELS, SCALES, DIFFICULTIES, costOf, isFreeEntry,
+  newsletterDraft,
 } from '../src/lib.mjs';
 import {
   parseSeoulEvent, parseMediahub, parseModu, parseTouredu, seoulJsonLd, enrichSeoul, tidySteps, looseDate, classify,
@@ -32,6 +33,8 @@ import { verifyPassword as verifyPasswordWith, SESSION_TTL, SESSION_TTL_MS } fro
 import {
   subscribe as apiNlSubscribe, unsubscribe as apiNlUnsubscribe,
   adminNewsletterSubscribers as apiAdminNl, adminNewsletterDelete as apiAdminNlDelete,
+  adminNewsletterSend as apiAdminNlSend, adminNewsletterStatus as apiAdminNlStatus,
+  adminNewsletterLogs as apiAdminNlLogs, newsletterStatusOf, unsubscribeTokenFor,
 } from '../server/newsletter.mjs';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
@@ -682,6 +685,7 @@ const scanTargets = [
   'functions/api/auth/callback/google.js', 'functions/api/auth/callback/naver.js', 'functions/api/auth/callback/kakao.js',
   'functions/api/newsletter/subscribe.js', 'functions/api/newsletter/unsubscribe.js',
   'functions/api/admin/newsletter/subscribers.js',
+  'functions/api/admin/newsletter/send.js', 'functions/api/admin/newsletter/status.js', 'functions/api/admin/newsletter/logs.js',
   'functions/api/submissions/index.js',
   'functions/api/submissions/[id].js', 'functions/api/submissions/[id]/image.js',
   'functions/api/submissions/[id]/image/[idx].js',
@@ -1170,7 +1174,7 @@ ok('비밀번호 변경 CSS(계정 패널·접이식 폼)', fs.readFileSync(path
 console.log('\n[8] 뉴스레터 구독함·관리자 목록');
 
 const NL_ORIGIN = 'https://event.cones.info';
-async function nlCall(handler, method, path, { body, text, contentType, token, ip = '203.0.113.10', origin = NL_ORIGIN } = {}) {
+async function nlCall(handler, method, path, { body, text, contentType, token, ip = '203.0.113.10', origin = NL_ORIGIN, envOverride } = {}) {
   const headers = new Headers();
   if (body !== undefined) headers.set('content-type', 'application/json');
   if (contentType) headers.set('content-type', contentType);
@@ -1178,7 +1182,7 @@ async function nlCall(handler, method, path, { body, text, contentType, token, i
   if (origin) headers.set('origin', origin);
   if (ip) headers.set('cf-connecting-ip', ip);
   const payload = body !== undefined ? JSON.stringify(body) : text;
-  return handler({ request: new Request(`${NL_ORIGIN}${path}`, { method, headers, body: payload }), env, params: {} });
+  return handler({ request: new Request(`${NL_ORIGIN}${path}`, { method, headers, body: payload }), env: envOverride || env, params: {} });
 }
 const nlKeys = () => [...kv.map.keys()].filter((k) => k.startsWith('nl:sub:'));
 const nlKvText = () => [...kv.map.values()].join('\n');
@@ -1330,6 +1334,196 @@ ok('관리자 화면에 뉴스레터 탭·표·CSV', adminHtmlOut.includes('data
 ok('관리자 스크립트가 목록·삭제 API 사용', fs.readFileSync(path.join(pub, 'admin.js'), 'utf8').includes('/api/admin/newsletter/subscribers'));
 ok('공개 HTML·JS에 구독자 이메일 없음', !/sub\.tester@example\.com|rl-nl-\d+@example\.com/.test(nlIndex + nlDetail + fs.readFileSync(path.join(pub, 'admin.js'), 'utf8') + fs.readFileSync(path.join(pub, 'newsletter.js'), 'utf8')));
 ok('개인정보처리방침에 뉴스레터 구독 항목', privacyHtml.includes('뉴스레터 구독') && privacyHtml.includes('수신 동의'));
+
+
+/* 9. 🛠️ 상단 관리자 바로가기 & 📮 뉴스레터 발송 */
+console.log('\n[9] 관리자 바로가기 버튼 · 뉴스레터 발송');
+
+/* 9-1. 상단 헤더 관리자 바로가기 (관리자 역할에만 노출) */
+const hdrIndex = fs.readFileSync(path.join(pub, 'index.html'), 'utf8');
+const hdrMybox = fs.readFileSync(path.join(pub, 'mybox.html'), 'utf8');
+const hdrJs = fs.readFileSync(path.join(pub, 'auth-header.js'), 'utf8');
+const adminBtnRe = /<a class="auth-btn auth-admin" href="\/admin" data-auth-admin hidden[^>]*>/;
+ok('목록 헤더에 🛠️ 관리자 바로가기(기본 숨김)', adminBtnRe.test(hdrIndex) && hdrIndex.includes('🛠️'));
+ok('내 응모함 헤더에 🛠️ 관리자 바로가기(기본 숨김)', adminBtnRe.test(hdrMybox));
+ok('관리자 버튼은 top-auth 안에 있음', hdrIndex.indexOf('id="top-auth"') < hdrIndex.indexOf('data-auth-admin') && hdrIndex.indexOf('data-auth-admin') < hdrIndex.indexOf('</header>'));
+ok('헤더 스크립트가 role=admin 일 때만 보여 줌', hdrJs.includes('data-auth-admin') && /role === 'admin'/.test(hdrJs) && /adminItems\.forEach\(function \(el\) \{ el\.hidden = !admin; \}\)/.test(hdrJs));
+ok('일반 회원·비로그인은 관리자 버튼 숨김(마크업 hidden + data-admin=false)', hdrJs.includes("box.setAttribute('data-admin', admin ? 'true' : 'false')") && /data-auth-admin hidden/.test(hdrIndex));
+ok('관리자 버튼 모바일 축약 CSS(아이콘만)', /@media \(max-width: 760px\)[\s\S]*\.auth-admin-text \{ display: none; \}/.test(fs.readFileSync(path.join(pub, 'style.css'), 'utf8')));
+
+/* 9-2. 뉴스레터 본문 자동 작성(newsletterDraft) */
+const draftEvents = [
+  { id: 'd1', title: '서울 스케이트장 <개장>', organizer: '서울시', category: '정부·지자체', type: '경품·이벤트', end: '2026-12-14', prize: '커피 100명', howTo: '댓글 남기기', url: 'https://event.cones.info/e/d1' },
+  { id: 'd2', title: '국민 퀴즈 이벤트', organizer: 'KB국민카드', category: '기업', type: '퀴즈', end: '2026-12-20', prize: '1만원 상품권', howTo: '퀴즈 참여', url: 'https://event.cones.info/e/d2' },
+  { id: 'd3', title: '이미 끝난 이벤트', organizer: '테스트', category: '기업', type: '경품·이벤트', end: '2026-12-01', prize: 'x', howTo: '구매 후 응모', url: 'https://event.cones.info/e/d3' },
+];
+const draftNow = new Date('2026-12-11T10:00:00+09:00');
+const draft = newsletterDraft(draftEvents, { now: draftNow, site: 'https://event.cones.info' });
+ok('자동 채우기: 제목에 마감 건수', draft.subject.includes('마감 1건'), draft.subject);
+ok('자동 채우기: 마감 지난 이벤트 제외', !draft.html.includes('이미 끝난 이벤트') && !draft.text.includes('이미 끝난 이벤트'));
+ok('자동 채우기: HTML에 D-day·공식 링크·경품', draft.html.includes('D-3') && draft.html.includes('https://event.cones.info/e/d1') && draft.html.includes('커피 100명'));
+ok('자동 채우기: HTML 값을 그대로 넣지 않고 이스케이프', draft.html.includes('&lt;개장&gt;') && !draft.html.includes('<개장>'));
+ok('자동 채우기: 텍스트 본문·건수 요약', draft.text.includes('전체 목록: https://event.cones.info') && draft.counts.soon === 1 && draft.counts.active === 2, JSON.stringify(draft.counts));
+ok('자동 채우기: 해지 링크는 본문에 넣지 않음(발송 때 사람별로 붙임)', !/unsubscribe|해지 링크/.test(draft.html));
+const emptyDraft = newsletterDraft([], { now: draftNow });
+ok('이벤트가 없어도 제목·본문 틀 유지', Boolean(emptyDraft.subject) && emptyDraft.html.includes('이벤트픽') && emptyDraft.counts.active === 0);
+
+/* 9-3. 발송 수단 상태 */
+const noneStatus = newsletterStatusOf({});
+ok('키가 없으면 ready=false·provider=none(정직한 상태)', noneStatus.ready === false && noneStatus.provider === 'none' && noneStatus.setup.some((s) => s.name === 'RESEND_API_KEY') && !JSON.stringify(noneStatus).includes('re_'));
+const resendStatus = newsletterStatusOf({ RESEND_API_KEY: 're_secret_key_value' });
+ok('RESEND_API_KEY 있으면 ready·resend, 키 값은 응답에 없음', resendStatus.ready && resendStatus.provider === 'resend' && !JSON.stringify(resendStatus).includes('re_secret_key_value') && resendStatus.from.includes('admin@cones.info'), JSON.stringify(resendStatus.from));
+const hookStatus = newsletterStatusOf({ NEWSLETTER_WEBHOOK_URL: 'https://script.google.com/macros/s/abc/exec' });
+ok('웹훅 주소만 있어도 ready·webhook', hookStatus.ready && hookStatus.provider === 'webhook' && hookStatus.webhookConfigured);
+ok('http 웹훅 주소는 거부(https 만)', newsletterStatusOf({ NEWSLETTER_WEBHOOK_URL: 'http://insecure.example/hook' }).ready === false);
+
+/* 9-4. 관리자 발송 API — 권한·유효성 (키가 없을 때) */
+let sRes = await nlCall(apiAdminNlStatus, 'GET', '/api/admin/newsletter/status', { origin: null });
+ok('상태 API 미로그인 → 401', sRes.status === 401, String(sRes.status));
+sRes = await nlCall(apiAdminNlStatus, 'GET', '/api/admin/newsletter/status', { origin: null, token: tokenA });
+ok('상태 API 일반 회원 → 403', sRes.status === 403, String(sRes.status));
+sRes = await nlCall(apiAdminNlStatus, 'GET', '/api/admin/newsletter/status', { origin: null, token: adminToken });
+let sBody = await sRes.json();
+ok('상태 API 관리자 → 200, 구독자 수·준비 상태', sRes.status === 200 && sBody.provider && sBody.subscribers && sBody.provider.ready === false, JSON.stringify(sBody.provider || {}));
+ok('상태 API 응답에 비밀 키 없음', !JSON.stringify(sBody).includes('re_') && !JSON.stringify(sBody).includes('secret'));
+
+const logCount = () => [...kv.map.keys()].filter((k) => k.startsWith('nl:log:')).length;
+const logRows = () => [...kv.map.entries()].filter(([k]) => k.startsWith('nl:log:')).map(([, v]) => JSON.parse(v));
+const SEND_BODY = { mode: 'test', subject: '테스트 제목', html: '<p>본문입니다</p>', text: '본문입니다', to: 'owner@example.com' };
+
+let sendRes = await nlCall(apiAdminNlSend, 'POST', '/api/admin/newsletter/send', { origin: null, body: SEND_BODY });
+ok('발송 API 미로그인 → 401', sendRes.status === 401, String(sendRes.status));
+sendRes = await nlCall(apiAdminNlSend, 'POST', '/api/admin/newsletter/send', { origin: null, token: tokenA, body: SEND_BODY });
+ok('발송 API 일반 회원 → 403', sendRes.status === 403, String(sendRes.status));
+sendRes = await nlCall(apiAdminNlSend, 'POST', '/api/admin/newsletter/send', { token: adminToken, origin: 'https://evil.example', body: SEND_BODY });
+ok('다른 사이트에서 온 발송 요청 → 403', sendRes.status === 403, String(sendRes.status));
+sendRes = await nlCall(apiAdminNlSend, 'POST', '/api/admin/newsletter/send', { token: adminToken, body: { ...SEND_BODY, mode: 'all' } });
+ok('mode 값이 틀리면 400', sendRes.status === 400 && (await sendRes.json()).error === 'invalid_mode');
+sendRes = await nlCall(apiAdminNlSend, 'POST', '/api/admin/newsletter/send', { token: adminToken, body: { ...SEND_BODY, subject: '   ' } });
+ok('제목 없으면 400', sendRes.status === 400 && (await sendRes.json()).error === 'missing_subject');
+sendRes = await nlCall(apiAdminNlSend, 'POST', '/api/admin/newsletter/send', { token: adminToken, body: { ...SEND_BODY, html: '', text: '' } });
+ok('본문 없으면 400', sendRes.status === 400 && (await sendRes.json()).error === 'empty_body');
+sendRes = await nlCall(apiAdminNlSend, 'POST', '/api/admin/newsletter/send', { token: adminToken, body: { ...SEND_BODY, subject: 'x'.repeat(151) } });
+ok('제목 151자 → 400', sendRes.status === 400 && (await sendRes.json()).error === 'subject_too_long');
+const logsBeforeNoKey = logCount();
+sendRes = await nlCall(apiAdminNlSend, 'POST', '/api/admin/newsletter/send', { token: adminToken, body: SEND_BODY });
+let noKeyBody = await sendRes.json();
+ok('발송 키가 없으면 409 not_configured (가짜 성공 없음)', sendRes.status === 409 && noKeyBody.error === 'not_configured' && noKeyBody.ok === false, String(sendRes.status));
+ok('409 응답에 붙일 환경변수 안내·준비 상태', Array.isArray(noKeyBody.provider && noKeyBody.provider.setup) && noKeyBody.provider.ready === false && /RESEND_API_KEY/.test(noKeyBody.message));
+ok('키 없이 보낸 요청은 이력에 남지 않음', logCount() === logsBeforeNoKey);
+
+/* 9-5. 실제 발송 — Resend 응답을 모의 fetch 로 대신 */
+const originalFetch = globalThis.fetch;
+const sentCalls = [];
+let resendFail = false;
+globalThis.fetch = async (url, init = {}) => {
+  const target = String(url);
+  if (target.startsWith('https://api.resend.com/')) {
+    const payload = JSON.parse(init.body || 'null');
+    sentCalls.push({ url: target, payload, auth: (init.headers || {}).authorization });
+    if (resendFail) {
+      return new Response(JSON.stringify({ message: 'domain is not verified', statusCode: 403 }), { status: 403, headers: { 'content-type': 'application/json' } });
+    }
+    const ids = Array.isArray(payload) ? payload.map((_, i) => ({ id: `re_${sentCalls.length}_${i}` })) : { id: `re_${sentCalls.length}` };
+    return new Response(JSON.stringify(Array.isArray(payload) ? { data: ids } : ids), { status: 200, headers: { 'content-type': 'application/json' } });
+  }
+  if (target.startsWith('https://script.google.com/')) {
+    const payload = JSON.parse(init.body || 'null');
+    sentCalls.push({ url: target, payload, auth: '' });
+    return new Response(JSON.stringify({ ok: true, sent: (payload.messages || []).length }), { status: 200, headers: { 'content-type': 'application/json' } });
+  }
+  return originalFetch(url, init);
+};
+const resendEnv = { ...env, RESEND_API_KEY: 're_test_key_0001', NEWSLETTER_FROM: '이벤트픽 <admin@cones.info>' };
+
+const nlAdminUserId = kv.map.get('login:hijun67');
+const adminUserEmail = JSON.parse(kv.map.get(`user:${nlAdminUserId}`) || '{}').email || '';
+sendRes = await nlCall(apiAdminNlSend, 'POST', '/api/admin/newsletter/send', { token: adminToken, body: SEND_BODY, envOverride: resendEnv });
+let testBody = await sendRes.json();
+const singleCall = sentCalls[sentCalls.length - 1];
+ok('테스트 발송 → 200·1명', sendRes.status === 200 && testBody.sent === 1 && testBody.mode === 'test', String(sendRes.status));
+ok('Resend 단건 엔드포인트로 호출', singleCall.url === 'https://api.resend.com/emails' && !Array.isArray(singleCall.payload));
+ok('보내는 사람 기본값 admin@cones.info', singleCall.payload.from === '이벤트픽 <admin@cones.info>' && singleCall.auth === 'Bearer re_test_key_0001', singleCall.payload.from);
+ok('테스트 제목에 [테스트] 표시·본문에 테스트 안내', singleCall.payload.subject.startsWith('[테스트]') && singleCall.payload.html.includes('실제 구독자에게는 아직 보내지 않았습니다'));
+ok('테스트 받는 사람 = 요청한 주소', Array.isArray(singleCall.payload.to) && singleCall.payload.to[0] === 'owner@example.com', `${JSON.stringify(singleCall.payload.to)} / admin email=${adminUserEmail}`);
+sendRes = await nlCall(apiAdminNlSend, 'POST', '/api/admin/newsletter/send', { token: adminToken, envOverride: resendEnv, body: { ...SEND_BODY, to: '' } });
+ok('관리자 계정에 이메일이 없고 테스트 주소도 비면 400(가짜 성공 없음)', sendRes.status === 400 && !adminUserEmail ? (await sendRes.json()).error === 'invalid_test_email' : sendRes.status !== 200, String(sendRes.status));
+sendRes = await nlCall(apiAdminNlSend, 'POST', '/api/admin/newsletter/send', { token: adminToken, envOverride: resendEnv, body: { ...SEND_BODY, to: 'not-an-email' } });
+ok('테스트 주소 형식 오류 → 400', sendRes.status === 400 && (await sendRes.json()).error === 'invalid_test_email');
+const testLog = logRows().find((r) => r.id === testBody.log.id);
+ok('테스트 발송 이력 KV 저장(제목·성공 수·실행자)', Boolean(testLog) && testLog.mode === 'test' && testLog.sent === 1 && testLog.subject === '테스트 제목' && String(testLog.by).includes('hijun67'));
+ok('이력에 받는 사람은 가린 주소만 저장', testLog.recipients.every((r) => r.includes('*')), JSON.stringify(testLog.recipients));
+ok('이력에 메일 본문 전체는 저장하지 않음', !JSON.stringify(testLog).includes('본문입니다</p>'));
+
+/* 9-6. 전체 구독자 발송 — 해지자 제외·사람별 해지 링크 */
+const activeBefore = (await (await nlCall(apiAdminNl, 'GET', '/api/admin/newsletter/subscribers', { origin: null, token: adminToken })).json());
+const activeItems = activeBefore.items.filter((r) => r.status !== 'unsubscribed');
+sentCalls.length = 0;
+sendRes = await nlCall(apiAdminNlSend, 'POST', '/api/admin/newsletter/send', {
+  token: adminToken, envOverride: resendEnv,
+  body: { mode: 'broadcast', subject: '12월 셋째 주 마감 이벤트', html: '<p>이번 주 마감 이벤트입니다.</p>', text: '이번 주 마감 이벤트입니다.' },
+});
+let bcastBody = await sendRes.json();
+const batchCall = sentCalls[sentCalls.length - 1];
+ok('전체 발송 → 200·구독중 인원에게', sendRes.status === 200 && bcastBody.sent === activeItems.length && bcastBody.total >= activeItems.length, `${sendRes.status} sent=${bcastBody.sent} active=${activeItems.length}`);
+ok('배치 엔드포인트 + 100통 이하 배열', batchCall.url === 'https://api.resend.com/emails/batch' && Array.isArray(batchCall.payload) && batchCall.payload.length === activeItems.length);
+ok('해지한 주소에는 보내지 않음', !batchCall.payload.some((m) => activeBefore.items.some((r) => r.status === 'unsubscribed' && r.email === m.to[0])));
+ok('사람마다 다른 구독 해지 링크(List-Unsubscribe)', new Set(batchCall.payload.map((m) => (m.headers || {})['List-Unsubscribe'])).size === batchCall.payload.length && batchCall.payload.every((m) => /^<https:\/\/event\.cones\.info\/api\/newsletter\/unsubscribe\?token=/.test((m.headers || {})['List-Unsubscribe'] || '')));
+ok('본문 푸터에 구독 해지 안내', batchCall.payload.every((m) => m.html.includes('구독 해지') && m.html.includes('/api/newsletter/unsubscribe?token=')));
+const firstTok = decodeURIComponent(String((batchCall.payload[0].headers || {})['List-Unsubscribe']).replace(/^</, '').replace(/>$/, '').split('token=')[1] || '');
+const firstTarget = activeItems.find((r) => r.email === batchCall.payload[0].to[0]);
+ok('발송한 해지 토큰이 그 구독자의 토큰과 같음', firstTok === await unsubscribeTokenFor(firstTarget.id, env.AUTH_SECRET) && firstTok.startsWith(`${firstTarget.id}.`));
+nlRes = await nlCall(apiNlUnsubscribe, 'GET', `/api/newsletter/unsubscribe?token=${encodeURIComponent(firstTok)}&format=json`, { origin: null });
+const tokBody = await nlRes.json();
+ok('메일 속 해지 링크가 실제로 열림(active)', nlRes.status === 200 && tokBody.state === 'active' && tokBody.email.includes('*'), JSON.stringify(tokBody));
+const bcastLog = logRows().find((r) => r.id === bcastBody.log.id);
+ok('전체 발송 이력 저장(모드·성공 수·남은 수)', bcastLog.mode === 'broadcast' && bcastLog.sent === activeItems.length && bcastLog.remaining === 0 && bcastLog.provider === 'resend');
+
+/* 9-7. 발송 서비스 실패 — 502 + 실패 기록 */
+resendFail = true;
+const failBefore = logCount();
+sendRes = await nlCall(apiAdminNlSend, 'POST', '/api/admin/newsletter/send', { token: adminToken, body: SEND_BODY, envOverride: resendEnv });
+let failBody = await sendRes.json();
+ok('발송 서비스 오류 → 502 send_failed', sendRes.status === 502 && failBody.error === 'send_failed', String(sendRes.status));
+ok('실패 응답에 원인·이력', /domain is not verified/.test(JSON.stringify(failBody)) && failBody.log && failBody.log.sent === 0);
+ok('실패도 이력에 남음', logCount() === failBefore + 1 && logRows().some((r) => r.sent === 0 && (r.errors || []).length));
+resendFail = false;
+
+/* 9-8. 웹훅(Google Apps Script 등) 발송 */
+sentCalls.length = 0;
+const hookEnv = { ...env, NEWSLETTER_WEBHOOK_URL: 'https://script.google.com/macros/s/abc/exec', NEWSLETTER_WEBHOOK_TOKEN: 'hook-token-123' };
+sendRes = await nlCall(apiAdminNlSend, 'POST', '/api/admin/newsletter/send', { token: adminToken, body: SEND_BODY, envOverride: hookEnv });
+const hookCall = sentCalls[sentCalls.length - 1];
+ok('웹훅 모드 테스트 발송 → 200', sendRes.status === 200 && (await sendRes.json()).sent === 1, String(sendRes.status));
+ok('웹훅으로 한 번에 묶어 POST(to·subject·html·token)', hookCall.url === 'https://script.google.com/macros/s/abc/exec' && hookCall.payload.kind === 'test' && hookCall.payload.token === 'hook-token-123' && Array.isArray(hookCall.payload.messages) && hookCall.payload.messages[0].to);
+sentCalls.length = 0;
+sendRes = await nlCall(apiAdminNlSend, 'POST', '/api/admin/newsletter/send', { token: adminToken, envOverride: hookEnv, body: { ...SEND_BODY, mode: 'broadcast', subject: '웹훅 발송' } });
+const hookBcast = sentCalls[sentCalls.length - 1];
+ok('웹훅 전체 발송 — 메시지마다 해지 주소', sendRes.status === 200 && hookBcast.payload.messages.length === activeItems.length && hookBcast.payload.messages.every((m) => /token=/.test(m.unsubscribeUrl)));
+
+/* 9-9. 발송 이력 API·화면 */
+sRes = await nlCall(apiAdminNlLogs, 'GET', '/api/admin/newsletter/logs', { origin: null });
+ok('발송 이력 API 미로그인 → 401', sRes.status === 401);
+sRes = await nlCall(apiAdminNlLogs, 'GET', '/api/admin/newsletter/logs', { origin: null, token: adminToken });
+sBody = await sRes.json();
+ok('발송 이력 API 관리자 → 최근순 목록', sRes.status === 200 && sBody.items.length >= 3 && sBody.items[0].at >= sBody.items[sBody.items.length - 1].at);
+ok('이력 응답에 본문·원본 주소 없음', !JSON.stringify(sBody).includes('<p>') && !JSON.stringify(sBody).match(/[A-Za-z0-9._%+-]+@example\.com/));
+globalThis.fetch = originalFetch;
+
+/* 9-10. 관리자 화면 산출물 */
+const nlPanel = adminHtmlOut.slice(adminHtmlOut.indexOf('data-panel="newsletter" hidden'), adminHtmlOut.indexOf('data-panel="contacts" hidden'));
+ok('뉴스레터 탭에 상태 배지·안내', nlPanel.includes('id="admin-nl-badge"') && nlPanel.includes('id="admin-nl-send-note"') && nlPanel.includes('id="admin-nl-setup"'));
+ok('뉴스레터 탭에 제목·본문 입력', nlPanel.includes('id="admin-nl-subject"') && nlPanel.includes('id="admin-nl-html"') && nlPanel.includes('id="admin-nl-text"'));
+ok('뉴스레터 탭에 자동 채우기·미리보기', nlPanel.includes('id="admin-nl-autofill"') && nlPanel.includes('id="admin-nl-preview"') && nlPanel.includes('마감임박 이벤트 자동 채우기'));
+ok('뉴스레터 탭에 테스트·전체 발송 버튼', nlPanel.includes('id="admin-nl-test"') && nlPanel.includes('id="admin-nl-broadcast"') && nlPanel.includes('id="admin-nl-test-to"'));
+ok('뉴스레터 탭에 초안(mailto)·이메일 복사', nlPanel.includes('id="admin-nl-mailto"') && nlPanel.includes('id="admin-nl-copy-emails"'));
+ok('뉴스레터 탭에 발송 이력 표', nlPanel.includes('id="admin-nl-logs"'));
+const adminJsOut = fs.readFileSync(path.join(pub, 'admin.js'), 'utf8');
+ok('관리자 스크립트가 발송·상태·이력 API 사용', adminJsOut.includes('/api/admin/newsletter/send') && adminJsOut.includes('/api/admin/newsletter/status') && adminJsOut.includes('/api/admin/newsletter/logs'));
+ok('관리자 스크립트가 data/events.json 으로 자동 채우기', adminJsOut.includes("fetch('/data/events.json'") && adminJsOut.includes('newsletterDraft'));
+const bcastFn = adminJsOut.slice(adminJsOut.indexOf('async function sendNewsletterBroadcast'), adminJsOut.indexOf("$('#admin-nl-autofill').addEventListener"));
+ok('관리자 스크립트 — 전체 발송은 확인창 뒤에만', bcastFn.includes('confirm(') && bcastFn.indexOf('confirm(') < bcastFn.indexOf("api('/api/admin/newsletter/send'"));
+ok('공개 화면에는 발송 API·관리자 버튼 외 관리자 기능 없음', !fs.readFileSync(path.join(pub, 'app.js'), 'utf8').includes('newsletter/send'));
 
 console.log(`\n결과: ${pass}개 통과, ${fails.length}개 실패`);
 if (fails.length) {

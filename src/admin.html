@@ -160,6 +160,56 @@
     </div>
 
     <div class="admin-panel" data-panel="newsletter" hidden>
+      <div class="admin-card nl-status-card">
+        <div class="admin-card-head">
+          <h3>📮 뉴스레터 발송</h3>
+          <span class="nl-badge" id="admin-nl-badge" data-state="checking">확인 중…</span>
+        </div>
+        <p class="admin-hint" id="admin-nl-send-note">발송 수단과 구독자 수를 확인하고 있습니다…</p>
+        <ul class="nl-setup" id="admin-nl-setup" hidden></ul>
+      </div>
+
+      <div class="admin-cols nl-compose-cols">
+        <form class="admin-card" id="admin-nl-form" novalidate>
+          <h3>작성</h3>
+          <label class="field">제목
+            <input id="admin-nl-subject" class="admin-input" maxlength="150" placeholder="예: [이벤트픽] 이번 주 마감 12건" autocomplete="off" />
+          </label>
+          <div class="nl-tools">
+            <button type="button" class="btn btn-ghost btn-compact" id="admin-nl-autofill">⚡ 마감임박 이벤트 자동 채우기</button>
+            <button type="button" class="btn btn-ghost btn-compact" id="admin-nl-mailto">✉️ 내 메일로 초안 열기</button>
+            <button type="button" class="btn btn-ghost btn-compact" id="admin-nl-copy-emails">📋 구독자 이메일 복사</button>
+          </div>
+          <label class="field">본문 (HTML)
+            <textarea id="admin-nl-html" class="admin-input nl-body" rows="16" spellcheck="false" placeholder="⚡ 자동 채우기를 누르면 지금 마감임박 이벤트로 본문이 채워집니다."></textarea>
+          </label>
+          <label class="field">본문 (텍스트 · 비우면 HTML에서 자동 변환)
+            <textarea id="admin-nl-text" class="admin-input nl-body" rows="5" spellcheck="false" placeholder="메일을 텍스트로 볼 때의 본문입니다. 비워 두면 HTML에서 만들어 붙입니다."></textarea>
+          </label>
+          <div class="nl-send-row">
+            <input id="admin-nl-test-to" class="admin-input" type="email" inputmode="email" autocomplete="email" placeholder="테스트 받을 이메일" />
+            <button type="button" class="btn btn-ghost" id="admin-nl-test">🧪 테스트 발송</button>
+            <button type="button" class="btn btn-primary" id="admin-nl-broadcast">📮 전체 구독자 발송</button>
+          </div>
+          <p id="admin-nl-msg" class="form-msg" role="alert"></p>
+          <p class="admin-hint" id="admin-nl-send-hint">발송 수단이 없으면 미리보기·초안·이메일 목록 복사까지만 됩니다.</p>
+        </form>
+
+        <div class="admin-card">
+          <div class="admin-card-head">
+            <h3>미리보기</h3>
+            <button type="button" class="btn btn-ghost btn-compact" id="admin-nl-preview-btn">↻ 새로고침</button>
+          </div>
+          <iframe id="admin-nl-preview" class="nl-preview" title="뉴스레터 미리보기" sandbox="" loading="lazy"></iframe>
+          <p class="admin-hint">실제 발송 때는 받는 사람마다 그 사람 전용 <b>구독 해지 링크</b>가 붙은 푸터가 함께 들어갑니다.</p>
+        </div>
+      </div>
+
+      <div class="admin-card">
+        <h3>발송 이력 <span class="muted" id="admin-nl-log-count"></span></h3>
+        <div class="admin-table-wrap"><table class="admin-table" id="admin-nl-logs"></table></div>
+      </div>
+
       <div class="admin-card">
         <div class="admin-card-head">
           <h3>📬 뉴스레터 구독자 <span class="muted" id="admin-nl-count"></span></h3>
@@ -167,7 +217,7 @@
             <a class="btn btn-ghost btn-compact" id="admin-nl-csv" href="/api/admin/newsletter/subscribers?format=csv" download>⬇ CSV 내보내기</a>
           </div>
         </div>
-        <p class="admin-hint">목록·상세 페이지의 구독 폼으로 받은 이메일입니다. 수신 동의한 주소만 저장되고, 해지는 보낸 메일의 해지 링크로 직접 할 수 있습니다. 실제 메일 발송 기능은 아직 연결되지 않아 지금은 수집·관리만 합니다.</p>
+        <p class="admin-hint">목록·상세 페이지의 구독 폼으로 받은 이메일입니다. 수신 동의한 주소만 저장되고, 해지는 보낸 메일의 본인 전용 해지 링크로 직접 할 수 있습니다. 해지한 주소로는 다시 보내지 않습니다.</p>
         <div class="admin-nl-stats" id="admin-nl-stats"></div>
         <div class="admin-nl-tools">
           <input type="search" id="admin-nl-search" class="admin-input" placeholder="이메일 검색" autocomplete="off" />

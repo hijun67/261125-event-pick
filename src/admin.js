@@ -1,4 +1,4 @@
-import { escapeHtml } from '/lib.mjs';
+import { escapeHtml, newsletterDraft } from '/lib.mjs';
 
 const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
@@ -53,7 +53,7 @@ async function api(path, options = {}) {
 }
 
 /* ---------- 화면 상태 ---------- */
-const state = { user: null, overview: null, members: [], subs: [], settings: null, contacts: [], newsletter: { counts: {}, items: [] }, search: '', owner: '', nlSearch: '' };
+const state = { user: null, overview: null, members: [], subs: [], settings: null, contacts: [], newsletter: { counts: {}, items: [] }, nlStatus: null, nlLogs: [], nlSearch: '', nlOffset: 0, search: '', owner: '' };
 const gate = $('#admin-gate');
 const forbidden = $('#admin-forbidden');
 const app = $('#admin-app');
@@ -149,13 +149,15 @@ $$('.admin-tab').forEach((tab) => {
 async function refreshAll(notify = false) {
   $('#admin-sub').textContent = `${state.user.name || state.user.loginId}(${state.user.loginId}) · 불러오는 중…`;
   try {
-    const [overview, members, subs, settings, contacts, newsletter] = await Promise.all([
+    const [overview, members, subs, settings, contacts, newsletter, nlStatus, nlLogs] = await Promise.all([
       api('/api/admin/overview'),
       api('/api/admin/members'),
       api('/api/admin/submissions'),
       api('/api/admin/settings'),
       api('/api/admin/contacts'),
       api('/api/admin/newsletter/subscribers').catch(() => null),
+      api('/api/admin/newsletter/status').catch(() => null),
+      api('/api/admin/newsletter/logs').catch(() => null),
     ]);
     state.overview = overview;
     state.members = members.members || [];
@@ -163,6 +165,8 @@ async function refreshAll(notify = false) {
     state.settings = settings.settings || {};
     state.contacts = contacts.items || [];
     state.newsletter = newsletter && newsletter.items ? newsletter : { counts: {}, items: [] };
+    state.nlStatus = nlStatus || null;
+    state.nlLogs = (nlLogs && nlLogs.items) || [];
     renderAll();
     if (notify) toast('최신 상태로 새로고침했습니다.');
   } catch (err) {
@@ -205,6 +209,9 @@ function renderAll() {
   renderSubs();
   fillSettings(state.settings);
   renderNewsletter();
+  renderNewsletterStatus();
+  renderNewsletterLogs();
+  renderPreview();
   renderContacts();
 }
 
@@ -450,6 +457,248 @@ document.addEventListener('click', async (e) => {
     toast(err.message);
   }
 });
+
+/* ---------- 📮 뉴스레터 작성·발송 ---------- */
+const SITE_URL = 'https://event.cones.info';
+
+function nlMsg(text, kind = '') {
+  const el = $('#admin-nl-msg');
+  if (!el) return;
+  el.textContent = text || '';
+  el.dataset.kind = kind;
+}
+
+function nlActiveCount() {
+  const subs = (state.nlStatus && state.nlStatus.subscribers) || {};
+  return Number(subs.active || 0);
+}
+
+function renderNewsletterStatus() {
+  const badge = $('#admin-nl-badge');
+  const note = $('#admin-nl-send-note');
+  const setup = $('#admin-nl-setup');
+  if (!badge) return;
+  const info = state.nlStatus || {};
+  const p = info.provider || null;
+  if (!p) {
+    badge.dataset.state = 'checking';
+    badge.textContent = '확인 중…';
+    note.textContent = '발송 수단과 구독자 수를 확인하고 있습니다…';
+    setup.hidden = true;
+    return;
+  }
+  const active = nlActiveCount();
+  badge.dataset.state = p.ready ? 'ready' : 'off';
+  badge.textContent = p.ready ? `발송 준비 완료 · ${p.providerLabel}` : '발송 키 미등록';
+  note.textContent = p.ready
+    ? `보내는 사람 ${p.from} · 구독중 ${active.toLocaleString('ko-KR')}명 · 한 번에 ${p.maxPerSend}명까지 보냅니다.`
+    : '지금은 작성·미리보기·초안(mailto)·구독자 이메일 목록 복사까지 됩니다. 아래 키를 Cloudflare Pages의 [설정 → 변수 및 비밀]에 넣으면 이 화면에서 바로 실제 발송이 켜집니다.';
+  setup.hidden = Boolean(p.ready);
+  setup.innerHTML = (p.setup || []).map((item) => `<li><code>${escapeHtml(item.name)}</code><span>${escapeHtml(item.hint)}</span></li>`).join('');
+  const testTo = $('#admin-nl-test-to');
+  if (testTo && !testTo.value && info.testEmail) testTo.value = info.testEmail;
+  const hint = $('#admin-nl-send-hint');
+  if (hint) {
+    hint.textContent = p.ready
+      ? `전체 발송은 구독중 ${active.toLocaleString('ko-KR')}명에게 갑니다. 해지한 주소로는 보내지 않고, 받는 사람마다 본인 전용 해지 링크가 붙습니다.`
+      : `발송 키가 없어도 초안(mailto)·이메일 목록 복사로 다른 메일 도구에서 보낼 수 있습니다.`;
+  }
+  if (state.nlOffset > 0) {
+    const total = Number((state.nlStatus && state.nlStatus.subscribers && state.nlStatus.subscribers.total) || 0);
+    const btn = $('#admin-nl-broadcast');
+    if (btn) btn.textContent = `📮 이어서 보내기 (남은 ${Math.max(0, total - state.nlOffset)}명)`;
+  }
+}
+
+function renderNewsletterLogs() {
+  const table = $('#admin-nl-logs');
+  if (!table) return;
+  const rows = state.nlLogs || [];
+  $('#admin-nl-log-count').textContent = rows.length ? `${rows.length}건` : '';
+  if (!rows.length) {
+    table.innerHTML = '<tbody><tr><td class="admin-empty">아직 발송 이력이 없습니다. 테스트 발송을 하면 여기에 결과가 쌓입니다.</td></tr></tbody>';
+    return;
+  }
+  table.innerHTML = `<thead><tr><th>일시</th><th>종류</th><th>제목</th><th>결과</th><th>방식</th><th>실행</th></tr></thead><tbody>${rows.map((r) => {
+    const mode = r.mode === 'test' ? '<span class="status-pill st-wait">테스트</span>' : '<span class="status-pill st-done">전체</span>';
+    const result = [
+      `<b>${Number(r.sent || 0).toLocaleString('ko-KR')}명 발송</b>`,
+      Number(r.failed || 0) ? `<span class="nl-fail">실패 ${Number(r.failed).toLocaleString('ko-KR')}</span>` : '',
+      Number(r.skipped || 0) ? `<span class="muted">해지·제외 ${Number(r.skipped).toLocaleString('ko-KR')}</span>` : '',
+      Number(r.remaining || 0) ? `<span class="muted">남은 ${Number(r.remaining).toLocaleString('ko-KR')}</span>` : '',
+    ].filter(Boolean).join(' · ');
+    return `<tr>
+      <td class="nowrap">${escapeHtml(fmtApplied(r.at) || '—')}</td>
+      <td class="nowrap">${mode}</td>
+      <td>${escapeHtml(r.subject || '')}</td>
+      <td>${result}${(r.errors || []).length ? `<div class="nl-fail">${escapeHtml(r.errors[0])}</div>` : ''}</td>
+      <td class="nowrap">${escapeHtml(r.provider === 'resend' ? 'Resend' : r.provider === 'webhook' ? '웹훅' : (r.provider || '—'))}</td>
+      <td class="nowrap">${escapeHtml(r.by || '—')}</td>
+    </tr>`;
+  }).join('')}</tbody>`;
+}
+
+function nlDraftPayload() {
+  return {
+    subject: $('#admin-nl-subject').value.trim(),
+    html: $('#admin-nl-html').value,
+    text: $('#admin-nl-text').value,
+  };
+}
+
+function renderPreview() {
+  const frame = $('#admin-nl-preview');
+  if (!frame) return;
+  const html = $('#admin-nl-html').value.trim();
+  const text = $('#admin-nl-text').value.trim();
+  const body = html || `<pre style="margin:0;padding:24px 16px;font-family:-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:13px;line-height:1.7;white-space:pre-wrap;color:#16181f;">${escapeHtml(text)}</pre>`;
+  frame.srcdoc = `<!doctype html><html lang="ko"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><base target="_blank" /><style>body{margin:0;background:#f4f1ea;}</style></head><body>${body}<div style="max-width:600px;margin:0 auto;padding:14px 12px 20px;border-top:1px dashed #cfcabb;font-family:-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:11px;line-height:1.6;color:#8b909a;">여기부터는 받는 사람마다 다른 <b>구독 해지 링크</b>가 붙는 안내 푸터입니다.</div></body></html>`;
+}
+
+function resetSendOffset() {
+  state.nlOffset = 0;
+  const btn = $('#admin-nl-broadcast');
+  if (btn) btn.textContent = '📮 전체 구독자 발송';
+}
+
+async function autofillNewsletter() {
+  const btn = $('#admin-nl-autofill');
+  btn.disabled = true;
+  nlMsg('마감임박 이벤트로 본문을 만들고 있습니다…');
+  try {
+    const res = await fetch('/data/events.json', { cache: 'no-store' });
+    if (!res.ok) throw new Error('이벤트 데이터를 읽지 못했습니다.');
+    const data = await res.json();
+    const draft = newsletterDraft(data.events || [], { site: SITE_URL });
+    if (!draft.counts.active) throw new Error('지금 응모할 수 있는 이벤트가 없습니다.');
+    $('#admin-nl-subject').value = draft.subject;
+    $('#admin-nl-html').value = draft.html;
+    $('#admin-nl-text').value = draft.text;
+    resetSendOffset();
+    renderPreview();
+    nlMsg(`마감임박 ${draft.counts.soon}건 · 무료 응모 ${draft.counts.free}건으로 제목·본문을 채웠습니다. 보내기 전에 미리보기를 확인해 주세요.`, 'ok');
+  } catch (err) {
+    nlMsg(err.message);
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+function openMailtoDraft() {
+  const { subject, html, text } = nlDraftPayload();
+  if (!subject) { nlMsg('먼저 제목을 입력해 주세요.'); return; }
+  const to = ($('#admin-nl-test-to').value || '').trim() || ((state.nlStatus && state.nlStatus.testEmail) || '');
+  const plain = text.trim() || html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+  const body = `${plain.slice(0, 1800)}${plain.length > 1800 ? '\n\n(본문이 길어 일부만 담았습니다. 전체 본문은 HTML 칸에서 복사해 주세요.)' : ''}`;
+  window.location.href = `mailto:${encodeURIComponent(to)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  nlMsg('메일 앱에 초안을 열었습니다. 보내기 전에 내용을 확인해 주세요.', 'ok');
+}
+
+async function copySubscriberEmails() {
+  const emails = (state.newsletter.items || []).filter((r) => r.status !== 'unsubscribed').map((r) => r.email).filter(Boolean);
+  if (!emails.length) { nlMsg('복사할 구독자가 없습니다.'); return; }
+  const text = emails.join(', ');
+  try {
+    await navigator.clipboard.writeText(text);
+    nlMsg(`구독중 ${emails.length}명의 이메일을 복사했습니다(쉼표 구분).`, 'ok');
+  } catch (err) {
+    window.prompt('아래 이메일 목록을 복사해 주세요.', text);
+  }
+}
+
+function nlShowSendError(err) {
+  const providerInfo = err.body && err.body.provider;
+  if (providerInfo) {
+    state.nlStatus = { ...(state.nlStatus || {}), provider: providerInfo };
+    renderNewsletterStatus();
+  }
+  const logRow = err.body && err.body.log;
+  if (logRow) {
+    state.nlLogs = [logRow, ...(state.nlLogs || [])].slice(0, 20);
+    renderNewsletterLogs();
+  }
+  nlMsg(err.message || '발송에 실패했습니다.');
+}
+
+async function reloadNewsletterState() {
+  try {
+    const [status, logs] = await Promise.all([
+      api('/api/admin/newsletter/status').catch(() => null),
+      api('/api/admin/newsletter/logs').catch(() => null),
+    ]);
+    if (status) state.nlStatus = status;
+    if (logs) state.nlLogs = logs.items || [];
+    renderNewsletterStatus();
+    renderNewsletterLogs();
+  } catch (err) { /* 상태 갱신 실패는 발송 결과를 가리지 않습니다 */ }
+}
+
+async function sendNewsletterTest() {
+  const btn = $('#admin-nl-test');
+  const { subject, html, text } = nlDraftPayload();
+  if (!subject) { nlMsg('먼저 제목을 입력해 주세요.'); return; }
+  if (!html.trim() && !text.trim()) { nlMsg('본문을 입력하거나 ⚡ 자동 채우기를 눌러 주세요.'); return; }
+  const to = ($('#admin-nl-test-to').value || '').trim();
+  btn.disabled = true;
+  nlMsg('테스트 메일을 보내는 중…');
+  try {
+    const body = await api('/api/admin/newsletter/send', {
+      method: 'POST',
+      body: JSON.stringify({ mode: 'test', subject, html, text, to }),
+    });
+    nlMsg(body.message || '테스트 메일을 보냈습니다.', 'ok');
+    toast(body.message || '테스트 메일을 보냈습니다.');
+    await reloadNewsletterState();
+  } catch (err) {
+    nlShowSendError(err);
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+async function sendNewsletterBroadcast() {
+  const btn = $('#admin-nl-broadcast');
+  const { subject, html, text } = nlDraftPayload();
+  if (!subject) { nlMsg('먼저 제목을 입력해 주세요.'); return; }
+  if (!html.trim() && !text.trim()) { nlMsg('본문을 입력하거나 ⚡ 자동 채우기를 눌러 주세요.'); return; }
+  const active = nlActiveCount();
+  if (!active) { nlMsg('구독중인 주소가 없습니다. 사이트의 구독 폼으로 받은 이메일이 있어야 보낼 수 있습니다.'); return; }
+  const offset = Math.max(0, Number(state.nlOffset) || 0);
+  const willSend = Math.min(active - offset, Number((state.nlStatus && state.nlStatus.provider && state.nlStatus.provider.maxPerSend) || 40));
+  if (!confirm(`${offset ? '이어서 ' : ''}구독중 ${willSend}명에게 지금 보낼까요?\n\n제목: ${subject}\n\n보낸 메일은 되돌릴 수 없습니다.`)) return;
+  btn.disabled = true;
+  nlMsg('발송 중입니다…');
+  try {
+    const body = await api('/api/admin/newsletter/send', {
+      method: 'POST',
+      body: JSON.stringify({ mode: 'broadcast', subject, html, text, offset }),
+    });
+    state.nlOffset = body.remaining ? Number(body.nextOffset || 0) : 0;
+    nlMsg(body.message || '발송했습니다.', 'ok');
+    toast(body.message || '발송했습니다.');
+    await reloadNewsletterState();
+    if (state.nlOffset) {
+      const total = Number((state.nlStatus && state.nlStatus.subscribers && state.nlStatus.subscribers.total) || 0);
+      btn.textContent = `📮 이어서 보내기 (남은 ${Math.max(0, total - state.nlOffset)}명)`;
+    } else {
+      resetSendOffset();
+    }
+  } catch (err) {
+    nlShowSendError(err);
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+$('#admin-nl-autofill').addEventListener('click', autofillNewsletter);
+$('#admin-nl-mailto').addEventListener('click', openMailtoDraft);
+$('#admin-nl-copy-emails').addEventListener('click', copySubscriberEmails);
+$('#admin-nl-preview-btn').addEventListener('click', () => { renderPreview(); nlMsg('미리보기를 새로 그렸습니다.', 'ok'); });
+$('#admin-nl-html').addEventListener('input', () => { resetSendOffset(); renderPreview(); });
+$('#admin-nl-text').addEventListener('input', resetSendOffset);
+$('#admin-nl-subject').addEventListener('input', resetSendOffset);
+$('#admin-nl-test').addEventListener('click', sendNewsletterTest);
+$('#admin-nl-broadcast').addEventListener('click', sendNewsletterBroadcast);
 
 /* ---------- 문의 ---------- */
 function renderContacts() {

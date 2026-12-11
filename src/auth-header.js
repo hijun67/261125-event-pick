@@ -1,5 +1,6 @@
 // 상단 헤더 계정 영역.
 // 비로그인: [로그인] [회원가입]  ·  로그인: [👤 이름] [🔐 내 응모함] [로그아웃]
+// 관리자로 로그인하면 그 사이에 [🛠️ 관리자](/admin) 바로가기가 함께 보입니다(일반 회원·비로그인은 숨김).
 // 모든 페이지가 같은 마크업(#top-auth)을 쓰고, 이 파일은 /api/auth/me 결과로 상태만 바꿉니다.
 // 기본 마크업은 '비로그인' 상태라서, 자바스크립트가 늦게 실행돼도 맨 위에 로그인·회원가입이 먼저 보입니다.
 (function () {
@@ -10,12 +11,17 @@
 
   var guestItems = Array.prototype.slice.call(box.querySelectorAll('[data-auth-guest]'));
   var memberItems = Array.prototype.slice.call(box.querySelectorAll('[data-auth-member]'));
+  var adminItems = Array.prototype.slice.call(box.querySelectorAll('[data-auth-admin]'));
   var nameEl = box.querySelector('[data-auth-name]');
 
-  function render(member, name) {
+  function render(member, name, role) {
+    var admin = Boolean(member) && role === 'admin';
     box.setAttribute('data-auth', member ? 'member' : 'guest');
+    box.setAttribute('data-admin', admin ? 'true' : 'false');
     guestItems.forEach(function (el) { el.hidden = member; });
     memberItems.forEach(function (el) { el.hidden = !member; });
+    // 🛠️ 관리자 바로가기는 관리자 역할일 때만. (일반 회원·비로그인에게는 절대 노출하지 않습니다)
+    adminItems.forEach(function (el) { el.hidden = !admin; });
     if (member && nameEl) {
       nameEl.textContent = name || '회원';
       nameEl.title = (name || '회원') + '님 · 내 응모함';
@@ -28,7 +34,7 @@
         if (!res.ok) { render(false); return null; }
         return res.json().then(function (body) {
           var user = (body && body.user) || {};
-          render(true, user.name || user.loginId);
+          render(true, user.name || user.loginId, user.role);
           return user;
         });
       })
@@ -59,7 +65,7 @@
   window.EventPickAuth = {
     refresh: refresh,
     setUser: function (user) {
-      if (user) render(true, user.name || user.loginId);
+      if (user) render(true, user.name || user.loginId, user.role);
       else render(false);
     },
   };

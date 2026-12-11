@@ -116,6 +116,9 @@ h1, h2, h3 { letter-spacing: -.025em; }
 .auth-signup { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); box-shadow: var(--shadow-sm); }
 .auth-signup:hover { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); filter: brightness(1.06); }
 .auth-account { background: var(--surface-2); }
+/* 🛠️ 관리자 바로가기 — 관리자 역할로 로그인했을 때만 보입니다(다른 사람에게는 hidden). */
+.auth-admin { background: var(--ink); border-color: var(--ink); color: var(--paper); box-shadow: var(--shadow-sm); }
+.auth-admin:hover { background: var(--ink); border-color: var(--ink); color: var(--paper); filter: brightness(1.12); }
 .auth-name { max-width: 140px; overflow: hidden; text-overflow: ellipsis; }
 .auth-logout { color: var(--muted); background: transparent; }
 .auth-logout:hover { color: var(--ink); }
@@ -501,6 +504,7 @@ h1, h2, h3 { letter-spacing: -.025em; }
   .auth-btn { padding: 6px 9px; font-size: 12px; border-radius: 10px; }
   .auth-name { max-width: 72px; }
   .auth-mybox-text { display: none; }
+  .auth-admin-text { display: none; }
   .view-toggle-header { display: none; }
   .view-toggle-inline { display: inline-flex; }
   .result-tools .vt-btn { font-size: 12px; padding: 6px 9px; }
@@ -753,6 +757,25 @@ h1, h2, h3 { letter-spacing: -.025em; }
 .admin-nl-tools .admin-input { flex: 1 1 200px; }
 .admin-nl-del { color: var(--hot); border-color: color-mix(in srgb, var(--hot) 35%, var(--line-strong)); }
 .admin-nl-del:hover { background: color-mix(in srgb, var(--hot) 8%, var(--surface)); }
+
+/* 📮 뉴스레터 발송 — 상태 배지·작성/미리보기·발송 이력 */
+.nl-status-card { border-color: color-mix(in srgb, var(--accent-2) 26%, var(--line)); }
+.nl-badge { display: inline-flex; align-items: center; gap: 6px; border-radius: 999px; padding: 4px 11px; font-size: 11.5px; font-weight: 800; border: 1px solid var(--line-strong); background: var(--surface-2); color: var(--ink-soft); white-space: nowrap; }
+.nl-badge::before { content: ''; width: 7px; height: 7px; border-radius: 999px; background: var(--muted); }
+.nl-badge[data-state="ready"] { color: var(--live); border-color: color-mix(in srgb, var(--live) 45%, var(--line)); background: color-mix(in srgb, var(--live) 10%, var(--surface)); }
+.nl-badge[data-state="ready"]::before { background: var(--live); }
+.nl-badge[data-state="off"] { color: var(--hot); border-color: color-mix(in srgb, var(--hot) 35%, var(--line)); background: color-mix(in srgb, var(--hot) 7%, var(--surface)); }
+.nl-badge[data-state="off"]::before { background: var(--hot); }
+.nl-setup { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 8px; }
+.nl-setup li { display: grid; gap: 2px; padding: 9px 11px; border: 1px dashed var(--line-strong); border-radius: 11px; background: var(--surface-2); font-size: 11.5px; color: var(--ink-soft); line-height: 1.55; }
+.nl-setup code { font-size: 11.5px; font-weight: 800; color: var(--ink); }
+.nl-compose-cols { margin-top: 14px; align-items: start; }
+.nl-tools { display: flex; flex-wrap: wrap; gap: 6px; margin: 2px 0 12px; }
+.nl-body { width: 100%; resize: vertical; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11.5px; line-height: 1.6; }
+.nl-send-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 12px; }
+.nl-send-row .admin-input { flex: 1 1 190px; }
+.nl-preview { width: 100%; height: 520px; border: 1px solid var(--line); border-radius: 12px; background: #f4f1ea; }
+.nl-fail { color: var(--hot); font-size: 11.5px; }
 
 @media (max-width: 560px) {
   .newsletter { margin: 20px 6px 6px; padding: 15px 13px; }
