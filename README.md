@@ -18,7 +18,7 @@
 6. **한 번에 40명까지·이어서 보내기** — Workers 요청당 KV/fetch 한도를 넘지 않도록 발송 1회에 구독자 40명까지 읽고 보냅니다. 남은 구독자가 있으면 응답에 `remaining`/`nextOffset` 이 오고, 버튼이 **`📮 이어서 보내기 (남은 N명)`** 으로 바뀝니다. 1분 잠금(`nl:sending`)으로 버튼을 두 번 눌러 같은 사람에게 두 번 가는 것을 막습니다.
 7. **테스트 617개** — 관리자 버튼 노출 조건(마크업·스크립트·모바일 CSS), 자동 채우기(마감 제외·이스케이프·건수), 발송 수단 상태(키 없음/Resend/웹훅), 발송 API 401·403·CSRF·유효성·`409 not_configured`·Resend 모의 발송(단건·배치·List-Unsubscribe)·웹훅 발송·실패 502·이력 저장·해지 링크 실제 열림을 더했습니다.
 
-자세한 연결 절차(Resend 도메인 인증·Apps Script 웹앱 예시)는 [`docs/newsletter-sending.md`](docs/newsletter-sending.md)에 있습니다.
+자세한 연결 절차(Resend 도메인 인증·Apps Script 웹앱 예시)는 [`docs/newsletter-sending.md`](docs/newsletter-sending.md), 배포 후 검증 기록과 스크린샷은 [`docs/v211-admin-newsletter.md`](docs/v211-admin-newsletter.md)·`evidence/v211-2026-12-11/` 에 있습니다.
 
 ### 뉴스레터 발송 환경변수 (Cloudflare Pages → 설정 → 변수 및 비밀)
 
