@@ -3,6 +3,7 @@ import {
   icsFor, todayKST, isFreeEntry,
 } from '/lib.mjs';
 import { mountAds } from '/ads.js';
+import { loadPartnerNews, partnerCardHtml, partnerInsertPositions } from '/partner.js';
 
 const LS = { theme: 'eventpick.theme.v1', view: 'eventpick.view.v1', saved: 'eventpick.saved.v1', done: 'eventpick.done.v1' };
 const state = {
@@ -12,6 +13,7 @@ const state = {
 let events = [];
 let saved = new Set();
 let done = new Set();
+let partnerNews = [];
 
 const $ = (sel) => document.querySelector(sel);
 const cardsEl = $('#cards');
@@ -147,11 +149,16 @@ function render() {
   const filtered = sortEvents(filterEvents(events, { ...state, saved, done }), state.sort);
   const opts = { saved, done };
   cardsEl.dataset.view = state.view;
-  const parts = filtered.map((ev) => (state.view === 'list' ? renderRow(ev, opts) : renderCard(ev, opts)));
-  // 목록 중간(6번째 카드 뒤)에 광고 자리 하나 — 슬롯 ID가 설정되어 있을 때만 보입니다.
-  if (parts.length > 7) {
-    parts.splice(6, 0, `<aside class="ad-slot ad-mid" data-ad="mid" aria-label="광고" hidden><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-9904013117542370" data-ad-format="auto" data-full-width-responsive="true"></ins></aside>`);
-  }
+  const parts = [];
+  const partnerAt = new Map(partnerInsertPositions(filtered.length, partnerNews.length).map((pos, i) => [pos, i]));
+  filtered.forEach((ev, i) => {
+    // 목록 중간(7번째 카드 앞)에 광고 자리 하나 — 슬롯 ID가 설정되어 있을 때만 보입니다.
+    if (i === 6 && filtered.length > 7) {
+      parts.push(`<aside class="ad-slot ad-mid" data-ad="mid" aria-label="광고" hidden><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-9904013117542370" data-ad-format="auto" data-full-width-responsive="true"></ins></aside>`);
+    }
+    if (partnerAt.has(i)) parts.push(partnerCardHtml(partnerNews[partnerAt.get(i)]));
+    parts.push(state.view === 'list' ? renderRow(ev, opts) : renderCard(ev, opts));
+  });
   cardsEl.innerHTML = parts.join('');
   const mine = state.status === '내 찜·참여완료';
   const freeNote = state.free ? ' · <span class="count-free">🎁 무료 추첨·응모만</span>' : '';
@@ -294,6 +301,12 @@ $('#reset').addEventListener('click', () => {
 
 /* ---------- 시작 ---------- */
 async function boot() {
+  // 추천 이슈(제휴)는 목록을 막지 않도록 따로 불러오고, 도착하면 목록만 다시 그랍니다.
+  loadPartnerNews(10).then((list) => {
+    if (!list.length) return;
+    partnerNews = list;
+    if (events.length) render();
+  });
   try {
     const res = await fetch('/data/events.json', { cache: 'no-cache' });
     if (!res.ok) throw new Error(String(res.status));

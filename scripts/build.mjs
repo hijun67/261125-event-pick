@@ -8,7 +8,7 @@ import {
 } from '../src/lib.mjs';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
-const SITE = (process.env.SITE_URL || 'https://event-pick.pages.dev').replace(/\/$/, '');
+const SITE = (process.env.SITE_URL || 'https://event.cones.info').replace(/\/$/, '');
 const today = process.env.TODAY || new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
 const now = new Date(`${today}T09:00:00+09:00`);
 
@@ -24,7 +24,7 @@ fs.mkdirSync(path.join(PUB, 'data'), { recursive: true });
 fs.mkdirSync(path.join(PUB, 'e'), { recursive: true });
 
 /* 정적 자원 복사 */
-for (const f of ['style.css', 'auth-header.js', 'app.js', 'mybox.js', 'admin.js', 'newsletter.js', 'ads.js', 'site.js', 'lib.mjs', 'favicon.svg', 'ads.txt']) {
+for (const f of ['style.css', 'auth-header.js', 'app.js', 'mybox.js', 'admin.js', 'newsletter.js', 'ads.js', 'partner.js', 'site.js', 'lib.mjs', 'favicon.svg', 'ads.txt']) {
   fs.copyFileSync(path.join(ROOT, 'src', f), path.join(PUB, f));
 }
 
@@ -132,6 +132,14 @@ const head = (title, desc, canonical, ld) => `<!doctype html>
 <title>${title}</title>
 <meta name="description" content="${desc}" />
 <link rel="canonical" href="${canonical}" />
+<meta name="google-adsense-account" content="ca-pub-9904013117542370" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="이벤트픽" />
+<meta property="og:locale" content="ko_KR" />
+<meta property="og:url" content="${canonical}" />
+<meta property="og:title" content="${title}" />
+<meta property="og:description" content="${desc}" />
+<meta name="twitter:card" content="summary" />
 <meta name="theme-color" content="#f4f0e6" />
 <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 <link rel="stylesheet" href="/style.css" />
@@ -222,6 +230,7 @@ ${topbar}
     <div><dt>찜·참여 완료는 어디에 저장되나요</dt><dd>이 브라우저의 <code>localStorage</code>에만 저장됩니다. 서버로 보내지 않고, 다른 기기와 동기화되지 않습니다.</dd></div>
     <div><dt>응모는 어디서 하나요</dt><dd>모든 응모·제출은 주최 공식 페이지에서 직접 합니다. 이 사이트는 응모를 대신하지 않고, 결제하거나 개인정보를 넘기지 않습니다.</dd></div>
     <div><dt>확인할 점</dt><dd>경품·마감일·참가 자격은 주최 측 사정으로 바뀔 수 있습니다. 응모 전 원문 공고에서 자격·제출 형식·개인정보 제공 항목을 다시 확인하세요.</dd></div>
+    <div><dt>추천 이슈 카드는 무엇인가요</dt><dd>목록 사이에 10~15개당 1장씩 들어가는 <strong>뉴스픽 파트너스 제휴 링크</strong>입니다. 카드에는 ‘추천 이슈’·‘제휴’ 배지를 붙이고, 두드리면 뉴스픽 기사 원문이 새 창으로 열립니다. 제휴 카드는 이벤트 목록·필터·정렬 순서에 영향을 주지 않으며, 응모 기록이나 개인정보를 함께 보내지 않습니다.</dd></div>
   </div>
   <p class="detail-note">기준일 ${today} · 수록 ${events.length}건 · 문의: 사이트 운영자</p>
 </main>
@@ -247,7 +256,7 @@ ${urls.map((u, i) => `  <url><loc>${u}</loc><lastmod>${today}</lastmod><changefr
 fs.writeFileSync(path.join(PUB, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: /mybox\nDisallow: /admin\n\nSitemap: ${SITE}/sitemap.xml\n`);
 
 /* Cloudflare Pages 설정 (정적 사이트, 클린 URL) */
-fs.writeFileSync(path.join(PUB, '_headers'), `/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  X-Frame-Options: SAMEORIGIN\n\n/data/*\n  Cache-Control: public, max-age=300\n\n/mybox*\n  X-Robots-Tag: noindex, nofollow\n  Cache-Control: no-store\n\n/admin*\n  X-Robots-Tag: noindex, nofollow\n  Cache-Control: no-store\n`);
+fs.writeFileSync(path.join(PUB, '_headers'), `/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  X-Frame-Options: SAMEORIGIN\n\n/data/*\n  Cache-Control: public, max-age=300\n\n/ads.txt\n  Content-Type: text/plain; charset=utf-8\n  Cache-Control: public, max-age=3600\n\n/robots.txt\n  Content-Type: text/plain; charset=utf-8\n\n/sitemap.xml\n  Content-Type: application/xml; charset=utf-8\n\n/mybox*\n  X-Robots-Tag: noindex, nofollow\n  Cache-Control: no-store\n\n/admin*\n  X-Robots-Tag: noindex, nofollow\n  Cache-Control: no-store\n`);
 
 console.log(`빌드 완료 — 이벤트 ${events.length}건(마감임박 ${stats.soon}건, 공모전 ${stats.contest}건) · 상세 페이지 ${events.length}개 · sitemap ${urls.length}개 URL`);
 console.log(`기준일 ${today} · 사이트 ${SITE}`);

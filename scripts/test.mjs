@@ -378,7 +378,7 @@ ok('경품 유형 값이 정해진 4종', PRIZE_TYPES.join(',') === '상품권·
 
 /* 4. 빌드 산출물 */
 console.log('\n[4] 빌드 산출물');
-execFileSync(process.execPath, [path.join(ROOT, 'scripts/build.mjs')], { cwd: ROOT, env: { ...process.env, SITE_URL: 'https://event-pick.pages.dev', TODAY: '2026-11-26' }, stdio: 'pipe' });
+execFileSync(process.execPath, [path.join(ROOT, 'scripts/build.mjs')], { cwd: ROOT, env: { ...process.env, SITE_URL: 'https://event.cones.info', TODAY: '2026-11-26' }, stdio: 'pipe' });
 const pub = path.join(ROOT, 'public');
 ok('public/index.html 생성', fs.existsSync(path.join(pub, 'index.html')));
 ok('public/data/events.json 생성', fs.existsSync(path.join(pub, 'data/events.json')));
@@ -403,14 +403,15 @@ ok('목록에 정렬 선택', indexHtml.includes('id="sort"') && indexHtml.inclu
 ok('목록에 보기 전환·테마 토글', indexHtml.includes('data-view="list"') && indexHtml.includes('id="theme-toggle"'));
 ok('목록에 D-3 하이라이트 영역', indexHtml.includes('id="spot-strip"') && indexHtml.includes('3일 안에 마감'));
 ok('자리표시자 없음', !/\{\{[A-Z_]+\}\}/.test(indexHtml));
-ok('실제 배포 URL 반영', indexHtml.includes('https://event-pick.pages.dev'));
+ok('실제 배포 URL 반영', indexHtml.includes('https://event.cones.info'));
+ok('빌드 기본 사이트 URL = event.cones.info', /process\.env\.SITE_URL \|\| 'https:\/\/event\.cones\.info'/.test(fs.readFileSync(path.join(ROOT, 'scripts/build.mjs'), 'utf8')));
 ok('public에 eventhouse 문자열 0건', !/eventhouse/i.test(fs.readFileSync(path.join(pub, 'data/events.json'), 'utf8')) && !/eventhouse/i.test(indexHtml) && !/eventhouse/i.test(fs.readFileSync(path.join(pub, 'about.html'), 'utf8')));
 ok('소개 페이지에 중계 사이트 배제 원칙', fs.readFileSync(path.join(pub, 'about.html'), 'utf8').includes('중계·목록 사이트는 수집 대상에서 제외'));
 
 const sitemap = fs.readFileSync(path.join(pub, 'sitemap.xml'), 'utf8');
 const locs = (sitemap.match(/<loc>/g) || []).length;
 ok('sitemap URL 수 = 목록+소개+약관+상세', locs === data.length + 4, `${locs}개`);
-ok('robots에 sitemap 주소', fs.readFileSync(path.join(pub, 'robots.txt'), 'utf8').includes('https://event-pick.pages.dev/sitemap.xml'));
+ok('robots에 sitemap 주소', fs.readFileSync(path.join(pub, 'robots.txt'), 'utf8').includes('https://event.cones.info/sitemap.xml'));
 
 const built = JSON.parse(fs.readFileSync(path.join(pub, 'data/events.json'), 'utf8'));
 ok('빌드 데이터에 dday·status·entryType·prizeType', built.events.every((e) => Number.isFinite(e.dday) && ['진행중', '마감임박'].includes(e.status) && e.entryType && e.prizeType));
@@ -428,7 +429,7 @@ ok('상세 페이지에 구조화 정보(당첨 인원·발표일)', oneDetail.i
 console.log('\n[4-b] public/을 실제 오늘 기준으로 재빌드');
 execFileSync(process.execPath, [path.join(ROOT, 'scripts/build.mjs')], {
   cwd: ROOT,
-  env: { ...process.env, SITE_URL: 'https://event-pick.pages.dev', TODAY: '' },
+  env: { ...process.env, SITE_URL: 'https://event.cones.info', TODAY: '' },
   stdio: 'pipe',
 });
 const rebuilt = JSON.parse(fs.readFileSync(path.join(pub, 'data/events.json'), 'utf8'));
@@ -457,7 +458,7 @@ class MockKV {
   }
 }
 
-const ORIGIN = 'https://event-pick.pages.dev';
+const ORIGIN = 'https://event.cones.info';
 const kv = new MockKV();
 const env = { EVENTPICK_KV: kv, AUTH_SECRET: 'test-auth-secret-0123456789' };
 
@@ -872,7 +873,8 @@ ok('미로그인 문의 목록 → 401', res.status === 401);
 /* 6-3. 광고·약관·관리자 정적 산출물 */
 console.log('\n[6-3] 광고·약관·관리자 산출물');
 const adsTxt = fs.readFileSync(path.join(pub, 'ads.txt'), 'utf8').trim();
-ok('ads.txt 게시자 ID', adsTxt === 'google.com, pub-9904013117542370, DIRECT, f08c47fec0942f0', adsTxt);
+ok('ads.txt 게시자 ID', adsTxt.includes('google.com, pub-9904013117542370, DIRECT, f08c47fec0942fa0'), adsTxt);
+ok('ads.txt 인증 기관 ID 16자', /^google\.com, pub-\d{16}, DIRECT, f08c47fec0942fa0$/m.test(adsTxt));
 const privacyHtml = fs.readFileSync(path.join(pub, 'privacy.html'), 'utf8');
 ok('개인정보처리방침 생성', privacyHtml.includes('개인정보처리방침') && privacyHtml.includes('Google AdSense') && privacyHtml.includes('ep_session'));
 ok('개인정보처리방침에 문의 접수 폼', privacyHtml.includes('id="contact-form"') && privacyHtml.includes('/api/contact'));
@@ -886,15 +888,20 @@ ok('관리자 페이지 noindex', adminHtmlOut.includes('noindex'));
 ok('관리자 페이지에 회원 데이터 없음', !adminHtmlOut.includes('s_') && !adminHtmlOut.includes('Passw0rd'));
 ok('관리자 로그인·대시보드 UI', adminHtmlOut.includes('id="admin-login-form"') && adminHtmlOut.includes('id="admin-stats"') && adminHtmlOut.includes('data-panel="settings"'));
 ok('목록에 애드센스 스크립트·광고 자리', indexHtml.includes('ca-pub-9904013117542370') && indexHtml.includes('adsbygoogle.js') && indexHtml.includes('class="ad-slot'));
+ok('모든 공개 페이지 head 에 애드센스 계정 메타', ['index.html', 'about.html', 'privacy.html', 'terms.html', 'mybox.html'].every((f) => fs.readFileSync(path.join(pub, f), 'utf8').includes('<meta name="google-adsense-account" content="ca-pub-9904013117542370"')));
+ok('목록 canonical·og:url 이 event.cones.info', indexHtml.includes('<link rel="canonical" href="https://event.cones.info/"') && indexHtml.includes('<meta property="og:url" content="https://event.cones.info/"'));
+ok('ads.txt 를 text/plain 으로 서비스', /\/ads\.txt[\s\S]*Content-Type: text\/plain/.test(fs.readFileSync(path.join(pub, '_headers'), 'utf8')));
 ok('목록 푸터에 개인정보·약관 링크', indexHtml.includes('href="/privacy"') && indexHtml.includes('href="/terms"'));
 const detailNow = fs.readFileSync(path.join(pub, 'e', `${data[0].id}.html`), 'utf8');
 ok('상세 페이지에 광고 자리·관리자 아이콘', detailNow.includes('data-ad="detail"') && detailNow.includes('class="admin-link"'));
+ok('상세 페이지 canonical·og:url = event.cones.info/e/…', detailNow.includes(`<link rel="canonical" href="https://event.cones.info/e/${data[0].id}"`) && detailNow.includes(`<meta property="og:url" content="https://event.cones.info/e/${data[0].id}"`) && detailNow.includes('<meta property="og:title"'));
+ok('상세 페이지에도 애드센스 계정 메타', detailNow.includes('<meta name="google-adsense-account" content="ca-pub-9904013117542370"'));
 ok('모든 공개 페이지에 관리자 아이콘(aria-label)', ['index.html', 'mybox.html', 'about.html', 'privacy.html', 'terms.html'].every((f) => /class="admin-link"[^>]*aria-label="관리자"/.test(fs.readFileSync(path.join(pub, f), 'utf8'))));
 ok('관리자 링크는 보이는 글자 없이 아이콘만', !/class="admin-link"[^>]*>[^<]*관리자/.test(fs.readFileSync(path.join(pub, 'index.html'), 'utf8')));
 ok('_headers 에 /admin noindex', /\/admin\*[\s\S]*X-Robots-Tag: noindex/.test(fs.readFileSync(path.join(pub, '_headers'), 'utf8')));
 ok('robots.txt 가 /admin·/mybox 를 막음', (() => { const r = fs.readFileSync(path.join(pub, 'robots.txt'), 'utf8'); return r.includes('Disallow: /admin') && r.includes('Disallow: /mybox'); })());
 const sitemapOut = fs.readFileSync(path.join(pub, 'sitemap.xml'), 'utf8');
-ok('sitemap 에 개인정보·약관 포함', sitemapOut.includes(`${'https://event-pick.pages.dev'}/privacy`) && sitemapOut.includes('https://event-pick.pages.dev/terms'));
+ok('sitemap 에 개인정보·약관 포함', sitemapOut.includes(`${'https://event.cones.info'}/privacy`) && sitemapOut.includes('https://event.cones.info/terms'));
 ok('sitemap 에 관리자·내 응모함 없음', !sitemapOut.includes('/admin') && !sitemapOut.includes('/mybox'));
 const myboxOut = fs.readFileSync(path.join(pub, 'mybox.html'), 'utf8');
 ok('내 응모함에 소셜 로그인 3종 버튼', ['google', 'naver', 'kakao'].every((p) => myboxOut.includes(`/api/auth/${p}?next=/mybox`)));
@@ -947,6 +954,35 @@ ok('모바일(760px)에서 헤더 보기 전환 대신 결과 줄로 이동', ((
 ok('모바일에서 내 응모함 글자는 아이콘으로 축약', /@media \(max-width: 760px\)[\s\S]*\.auth-mybox-text \{ display: none; \}/.test(fs.readFileSync(path.join(pub, 'style.css'), 'utf8')));
 ok('내 응모함 로그인 화면이 ?mode=register 를 읽음', fs.readFileSync(path.join(pub, 'mybox.js'), 'utf8').includes("get('mode')"));
 ok('목록에서 옛 계정칩 스크립트 제거(중복 요청 없음)', !fs.readFileSync(path.join(pub, 'app.js'), 'utf8').includes('loadAccountChip'));
+
+/* 6-5. 뉴스픽 파트너스(pn=661) 네이티브 카드 */
+console.log('\n[6-5] 뉴스픽 파트너스 네이티브 카드');
+const partnerLib = await import('../functions/api/partner/_lib.js');
+const partnerUi = await import('../src/partner.js');
+const origLink = 'https://m.newspic.kr/view.html?nid=2026121107390010497&pn=293';
+const merged = partnerLib.mergePartnerUrl(origLink);
+ok('파트너 링크: 본인 코드 pn=661 로 덮어씀', merged.includes('pn=661') && !merged.includes('pn=293'));
+ok('파트너 링크: 추적 파라미터 3종', merged.includes('lcp=v9sIx86b') && merged.includes('cp=H0cKa48w') && merged.includes('utm_source=np260905v9sIx86b'));
+ok('파트너 링크: nid 유지·utm_medium', merged.includes('nid=2026121107390010497') && merged.includes('utm_medium=affiliate'));
+ok('파트너 링크: 뉴스픽이 아니면 그대로', partnerLib.mergePartnerUrl('https://example.com/a?pn=1') === 'https://example.com/a?pn=1');
+const sampleNp = `<ul><li><a href="/view.html?nid=111&pn=293"><img src="https://img.newspic.kr/a.jpg" /><p class="heading">샘플 기사 제목 하나입니다</p><h2>출처 12.11</h2></a></li>`
+  + `<li><a href="/view.html?nid=222&pn=149"><p class="heading">두 번째 샘플 기사 제목</p></a></li></ul>`;
+const parsedNp = partnerLib.parseNewspicHtml(sampleNp, { limit: 5 });
+ok('뉴스픽 HTML 파싱: 제목·링크·이미지', parsedNp.length === 2 && parsedNp[0].title === '샘플 기사 제목 하나입니다' && parsedNp[0].image === 'https://img.newspic.kr/a.jpg' && parsedNp[1].link.includes('nid=222'));
+const cardsNp = partnerLib.toPartnerArticles(parsedNp, { limit: 5 });
+ok('카드용 가공: 파트너 링크·중복 제거', cardsNp.length === 2 && cardsNp.every((a) => a.url.includes('pn=661') && a.url.includes('lcp=')) && new Set(cardsNp.map((a) => a.nid)).size === 2);
+ok('카드용 가공: 짧은 제목·외부 링크 제외', partnerLib.toPartnerArticles([{ title: '짧음', link: 'https://m.newspic.kr/view.html?nid=1' }, { title: '충분히 긴 제목입니다', link: 'https://example.com/x' }]).length === 0);
+ok('카드 삽입 위치: 10·22·34 (최대 3장)', partnerUi.partnerInsertPositions(209, 10).join(',') === '10,22,34');
+ok('카드 삽입 위치: 이벤트가 적으면 0장', partnerUi.partnerInsertPositions(10, 10).length === 0 && partnerUi.partnerInsertPositions(11, 10).join(',') === '10');
+ok('카드 삽입 위치: 기사 수만큼만', partnerUi.partnerInsertPositions(209, 1).join(',') === '10' && partnerUi.partnerInsertPositions(209, 0).length === 0);
+const cardHtml = partnerUi.partnerCardHtml({ title: '<b>제목</b>', url: merged, summary: '요약', image: 'https://img.newspic.kr/a.jpg' });
+ok('카드 HTML: 배지·새 창·스폰서 표시', cardHtml.includes('추천 이슈') && cardHtml.includes('제휴') && cardHtml.includes('target="_blank"') && cardHtml.includes('rel="sponsored noopener noreferrer"'));
+ok('카드 HTML: pn=661 링크·이스케이프', cardHtml.includes('pn=661') && cardHtml.includes('&lt;b&gt;') && !cardHtml.includes('<b>제목</b>'));
+ok('카드 HTML: 뉴스픽 아닌 링크는 그리지 않음', partnerUi.partnerCardHtml({ title: '충분히 긴 제목입니다', url: 'https://example.com/x' }) === '');
+ok('파트너 API·클라이언트 파일 배포본 포함', fs.existsSync(path.join(ROOT, 'functions/api/partner/news.js')) && fs.existsSync(path.join(pub, 'partner.js')));
+ok('목록 스크립트가 카드 모듈·API 사용', fs.readFileSync(path.join(pub, 'app.js'), 'utf8').includes("'/partner.js'") && fs.readFileSync(path.join(pub, 'partner.js'), 'utf8').includes('/api/partner/news'));
+ok('카드 스타일·제휴 고지 포함', fs.readFileSync(path.join(pub, 'style.css'), 'utf8').includes('.pn-card') && indexHtml.includes('뉴스픽 파트너스 제휴 링크') && fs.readFileSync(path.join(pub, 'about.html'), 'utf8').includes('추천 이슈'));
+ok('카드가 이벤트 필터·검색 로직을 건드리지 않음', !fs.readFileSync(path.join(pub, 'partner.js'), 'utf8').includes('filterEvents'));
 
 /* 7. 비밀번호 변경 */
 console.log('\n[7] 비밀번호 변경 API·화면');
@@ -1076,7 +1112,7 @@ ok('비밀번호 변경 CSS(계정 패널·접이식 폼)', fs.readFileSync(path
 /* 8. 뉴스레터 구독함·관리자 구독자 목록 */
 console.log('\n[8] 뉴스레터 구독함·관리자 목록');
 
-const NL_ORIGIN = 'https://event-pick.pages.dev';
+const NL_ORIGIN = 'https://event.cones.info';
 async function nlCall(handler, method, path, { body, text, contentType, token, ip = '203.0.113.10', origin = NL_ORIGIN } = {}) {
   const headers = new Headers();
   if (body !== undefined) headers.set('content-type', 'application/json');

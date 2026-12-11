@@ -1,1 +1,6 @@
-google.com, pub-9904013117542370, DIRECT, f08c47fec0942f0
+# 이벤트픽 — ads.txt
+# Google AdSense 게시자 ID: pub-9904013117542370 (cones.info 계정, event.cones.info 승인 대상)
+# 형식: <광고 시스템 도메인>, <게시자 계정 ID>, <계정 유형>, <인증 기관 ID>
+# Google AdSense는 인증 기관 ID f08c47fec0942fa0 을 사용합니다.
+
+google.com, pub-9904013117542370, DIRECT, f08c47fec0942fa0

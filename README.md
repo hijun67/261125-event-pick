@@ -1,11 +1,18 @@
-# 이벤트픽 (Event Pick) v2.8
+# 이벤트픽 (Event Pick) v2.9
 
 정부·지방자치단체·공공기관·기업이 **직접 공고한** 경품 이벤트 · 퀴즈 · 공모전을 한 보드에 모으는 사이트입니다.
 중계·목록 사이트는 수집하지 않고, 모든 항목의 `공식 원문` 버튼은 **주최가 운영하는 응모·공고 페이지**로 바로 연결됩니다.
 
-- 라이브: **https://event-pick.pages.dev** (Cloudflare Pages)
+- 라이브: **https://event.cones.info** (Cloudflare Pages 커스텀 도메인, 옛 `https://event-pick.pages.dev`도 계속 열립니다)
+- 애드센스: 게시자 ID `ca-pub-9904013117542370` (cones.info 계정) · `/ads.txt`
 - 저장소: `hijun67/261125-event-pick`
-- 기준일: 2026-12-06 (KST)
+- 기준일: 2026-12-11 (KST)
+
+## v2.9에서 바뀐 것 — event.cones.info 연결 · 애드센스 준비 · 뉴스픽 파트너스 카드 (2026-12-11)
+
+1. **커스텀 도메인 `event.cones.info`** — Cloudflare Pages `event-pick` 프로젝트에 연결했습니다. canonical·og:url·sitemap·robots·JSON-LD가 모두 `https://event.cones.info` 기준으로 생성되고, `event-pick.pages.dev`도 그대로 200입니다. 카카오 로그인 리다이렉트 URI에 `https://event.cones.info/api/auth/callback/kakao`를 추가 등록해 새 도메인에서도 소셜 로그인이 됩니다.
+2. **애드센스 준비** — `google-adsense-account` 메타를 모든 페이지 head에 넣고, `/ads.txt`의 인증 기관 ID 오타(`f08c47fec0942f0`)를 바로잡았습니다(`f08c47fec0942fa0`). `_headers`에 `ads.txt`·`robots.txt`·`sitemap.xml` Content-Type을 지정했습니다.
+3. **뉴스픽 파트너스 네이티브 카드** — 목록 10번째·22번째·34번째 이벤트 앞에 `추천 이슈` 카드(최대 3장)가 들어갑니다. 기사는 `/api/partner/news`(Pages Function)가 `m.newspic.kr` 핫기사를 읽어 만들고, 링크에는 항상 본인 파트너 코드 `pn=661`·`lcp=v9sIx86b`·`cp=H0cKa48w`·`utm_source=np260905v9sIx86b`가 병합됩니다(원문 `pn`은 덮어씀). 10분 캐시 + KV 마지막 성공본 폴백, 실패하면 카드만 나오지 않습니다. 필터·검색·내 응모함과 무관합니다.
 
 ## v2.8에서 바뀐 것 — 🎁 무료 추첨·응모만 필터 (2026-12-06)
 
@@ -173,7 +180,7 @@ npm test          # 수집 파서·데이터·필터·ICS·렌더링·빌드 산
 npm run serve     # 로컬 확인 http://127.0.0.1:4173
 ```
 
-`SITE_URL` 환경변수로 배포 주소를 바꿉니다(기본 `https://event-pick.pages.dev`). `TODAY=YYYY-MM-DD`로 기준일을 고정해 빌드할 수 있습니다.
+`SITE_URL` 환경변수로 배포 주소를 바꿉니다(기본 `https://event.cones.info`). canonical·og:url·sitemap·robots가 이 값으로 만들어집니다. `TODAY=YYYY-MM-DD`로 기준일을 고정해 빌드할 수 있습니다.
 
 ## 수집 소스 (`sources.json`)
 
