@@ -1,4 +1,4 @@
-import { escapeHtml, newsletterDraft } from '/lib.mjs?v=abdf5088ee';
+import { escapeHtml, newsletterDraft } from '/lib.mjs?v=6ce99c8757';
 
 const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];

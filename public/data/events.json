@@ -1,177 +1,23 @@
 {
- "updatedAt": "2026-12-11",
- "basisDate": "2026-12-11",
- "count": 209,
+ "updatedAt": "2026-12-12",
+ "basisDate": "2026-12-12",
+ "count": 205,
  "summary": {
-  "total": 209,
-  "soon": 29,
-  "gov": 15,
-  "publicOrg": 10,
-  "corp": 184,
+  "total": 205,
+  "soon": 25,
+  "gov": 14,
+  "publicOrg": 8,
+  "corp": 183,
   "contest": 1,
   "byPrize": {
-   "상품권·페이": 64,
-   "기프티콘": 13,
+   "상품권·페이": 61,
+   "기프티콘": 12,
    "현물·전자기기": 9,
    "상금·시상": 2,
    "기타": 121
   }
  },
  "events": [
-  {
-   "id": "musinsa-ten-million-points-2026",
-   "title": "무신사 총 1,000만 포인트 이벤트 — 오늘의 미션 응모권 추첨",
-   "organizer": "무신사",
-   "category": "기업",
-   "type": "경품·이벤트",
-   "start": "2026-11-20",
-   "end": "2026-12-11",
-   "endTime": "23:59",
-   "prize": "총 1,000만 포인트 — 무신사머니 포인트 추첨, 1인 최대 5만원",
-   "howTo": "무신사 앱에서 출석체크·무퀴즈·무신사머니 포인트 모으기 미션을 완료하면 응모권이 자동 지급(미션별 하루 1장) → 모은 응모권으로 추첨 응모",
-   "url": "https://www.musinsa.com/content/1565292232987763711",
-   "tags": [
-    "무신사머니",
-    "출석체크",
-    "무퀴즈",
-    "앱테크"
-   ],
-   "note": "당첨 포인트는 2026-12-14 18:00까지 자동 지급되며, 당첨 여부는 마이 > 무신사머니 지급 내역에서 확인합니다.",
-   "verifiedAt": "2026-11-26",
-   "addedAt": "2026-11-26T23:27:00+09:00",
-   "sourceLabel": "무신사 공식 이벤트 페이지",
-   "source": "공식 확인",
-   "announceDate": "",
-   "announceNote": "2026-12-14 18:00까지 포인트 자동 지급",
-   "cautions": "응모권은 미션별 하루 1장만 지급되고 보유 응모권 수는 따로 조회되지 않습니다. 로그인·본인인증과 마케팅 수신 동의가 필요합니다.",
-   "target": "무신사 앱 로그인·본인인증 회원",
-   "steps": [
-    "무신사 앱에서 오늘의 미션 확인",
-    "출석체크·무퀴즈·포인트 모으기 완료해 응모권 받기",
-    "응모권으로 1,000만 포인트 추첨 응모"
-   ],
-   "winners": "",
-   "channel": "앱·기타",
-   "difficulty": "1분 간편",
-   "entryType": "퀴즈·퍼즐",
-   "prizeType": "상품권·페이",
-   "freeEntry": true,
-   "cost": "free",
-   "dday": 0,
-   "status": "마감임박"
-  },
-  {
-   "id": "moef-mvp-vote-2026",
-   "title": "2026 국민의 선택 — 재정경제부 정책 MVP 투표",
-   "organizer": "재정경제부",
-   "category": "정부·지자체",
-   "type": "경품·이벤트",
-   "start": "2026-11-30",
-   "end": "2026-12-11",
-   "endTime": "",
-   "prize": "2만원 상당 모바일 기프티콘 (100명 추첨)",
-   "howTo": "① 재정경제부 이벤트 페이지 접속 ② 올해 기억에 남는 정책과제 5개·지원과제 2개 선택 ③ 이름·휴대전화번호 입력 후 제출",
-   "steps": [
-    "재정경제부 이벤트 페이지 접속",
-    "기억에 남는 정책과제 5개·지원과제 2개 선택",
-    "이름·휴대전화번호 입력 후 제출"
-   ],
-   "url": "https://finance.opentest.kr",
-   "tags": [
-    "재정경제부",
-    "투표",
-    "정책"
-   ],
-   "note": "회원가입·로그인 없이 약 2분. 문의 재정경제부 혁신정책담당실 044-215-2543.",
-   "verifiedAt": "2026-12-10",
-   "addedAt": "2026-12-10T11:46:30.112Z",
-   "source": "공식 확인",
-   "sourceLabel": "재정경제부 이벤트 페이지",
-   "announceDate": "",
-   "announceNote": "",
-   "cautions": "1인 1회 응모. 마감 후 제출 불가.",
-   "target": "대한민국 국민 누구나",
-   "winners": "100명",
-   "entryType": "설문·투표",
-   "prizeType": "기프티콘",
-   "freeEntry": true,
-   "cost": "free",
-   "dday": 0,
-   "status": "마감임박"
-  },
-  {
-   "id": "cnh-naju-hospital-survey-2026",
-   "title": "국립나주병원 2026 대국민 인식도 조사",
-   "organizer": "국립나주병원",
-   "category": "공공기관",
-   "type": "경품·이벤트",
-   "start": "2026-11-30",
-   "end": "2026-12-11",
-   "endTime": "",
-   "prize": "배달의민족 상품권 5만원권 2명·치킨 기프티콘 3명·컴포즈커피 5천원권 50명 (총 55명 추첨)",
-   "howTo": "① 국민생각함(epeople.go.kr) 설문 페이지 접속 ② 인지도·호감도·희망 서비스 등 11문항 응답 ③ 개인정보 동의 후 휴대전화번호 입력·제출",
-   "steps": [
-    "국민생각함 설문 페이지 접속(로그인 필요)",
-    "인지도·호감도·희망 서비스 등 11문항 응답",
-    "개인정보 동의 후 제출"
-   ],
-   "url": "https://www.epeople.go.kr/nep/thk/qstnr/selectQstnrThinkBoxDetailPage.npaid?ideaRegNo=1AE-2611-0001377",
-   "tags": [
-    "국민생각함",
-    "설문",
-    "국립나주병원"
-   ],
-   "note": "국민생각함 계정 로그인 필요. 당첨 발표 2026-12-24 개별 문자.",
-   "verifiedAt": "2026-12-10",
-   "addedAt": "2026-12-10T11:46:30.113Z",
-   "source": "공식 확인",
-   "sourceLabel": "국민생각함 설문",
-   "announceDate": "2026-12-24",
-   "announceNote": "",
-   "cautions": "경품 추첨은 개인정보 수집·이용 동의자에 한함.",
-   "target": "대한민국 국민 누구나",
-   "winners": "55명",
-   "entryType": "설문·투표",
-   "prizeType": "상품권·페이",
-   "freeEntry": true,
-   "cost": "free",
-   "dday": 0,
-   "status": "마감임박"
-  },
-  {
-   "id": "auto-b8995dd1d6",
-   "title": "경영가치 퀴즈 이벤트(CU편의점 금액권 증정)",
-   "organizer": "건강보험심사평가원",
-   "category": "공공기관",
-   "type": "퀴즈",
-   "start": "2026-11-30",
-   "end": "2026-12-11",
-   "endTime": "",
-   "announceDate": "",
-   "announceNote": "",
-   "winners": "",
-   "prize": "원문 확인 (경품 유무는 설문마다 다름)",
-   "howTo": "모두의 광장에서 로그인 후 설문·투표 참여",
-   "steps": [],
-   "cautions": "",
-   "target": "",
-   "url": "https://modu.go.kr/front/qustnrNew/qustnrNewFrontView.do?menu_id=421&qustnr_id=4ccb0c5e9c71444a9fc5193319adb439&searchQustnrSttusCode=&search_sj_cn=&search_orgNm=&search_code=&search_txt=&qustnr_bgnde=&qustnr_endde=&date_range=&orderBy=&miv_pageNo=",
-   "tags": [
-    "건강보험심사평가원"
-   ],
-   "note": "",
-   "verifiedAt": "2026-12-11",
-   "addedAt": "2026-12-02T22:15:19.737Z",
-   "source": "자동수집",
-   "sourceLabel": "모두의 광장 설문 목록",
-   "sourceId": "modu-square-survey",
-   "entryType": "퀴즈·퍼즐",
-   "prizeType": "상품권·페이",
-   "freeEntry": true,
-   "cost": "free",
-   "dday": 0,
-   "status": "마감임박"
-  },
   {
    "id": "auto-8965ce5d82",
    "title": "X-MAS 홈파티 케이크 최대 20% OFF!",
@@ -203,7 +49,7 @@
    "prizeType": "기타",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 1,
+   "dday": 0,
    "status": "마감임박"
   },
   {
@@ -242,7 +88,7 @@
    "prizeType": "기프티콘",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 2,
+   "dday": 1,
    "status": "마감임박"
   },
   {
@@ -277,7 +123,7 @@
    "prizeType": "기타",
    "freeEntry": true,
    "cost": "free",
-   "dday": 2,
+   "dday": 1,
    "status": "마감임박"
   },
   {
@@ -311,7 +157,7 @@
    "prizeType": "기타",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 2,
+   "dday": 1,
    "status": "마감임박"
   },
   {
@@ -345,7 +191,7 @@
    "prizeType": "기타",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 2,
+   "dday": 1,
    "status": "마감임박"
   },
   {
@@ -379,7 +225,7 @@
    "prizeType": "기타",
    "freeEntry": true,
    "cost": "free",
-   "dday": 2,
+   "dday": 1,
    "status": "마감임박"
   },
   {
@@ -414,7 +260,7 @@
    "prizeType": "현물·전자기기",
    "freeEntry": true,
    "cost": "free",
-   "dday": 3,
+   "dday": 2,
    "status": "마감임박"
   },
   {
@@ -448,7 +294,7 @@
    "prizeType": "기타",
    "freeEntry": true,
    "cost": "free",
-   "dday": 3,
+   "dday": 2,
    "status": "마감임박"
   },
   {
@@ -482,7 +328,7 @@
    "prizeType": "기타",
    "freeEntry": true,
    "cost": "free",
-   "dday": 3,
+   "dday": 2,
    "status": "마감임박"
   },
   {
@@ -517,7 +363,7 @@
    "prizeType": "기프티콘",
    "freeEntry": true,
    "cost": "free",
-   "dday": 3,
+   "dday": 2,
    "status": "마감임박"
   },
   {
@@ -556,7 +402,7 @@
    "prizeType": "상품권·페이",
    "freeEntry": true,
    "cost": "free",
-   "dday": 4,
+   "dday": 3,
    "status": "마감임박"
   },
   {
@@ -590,7 +436,7 @@
    "prizeType": "상품권·페이",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 4,
+   "dday": 3,
    "status": "마감임박"
   },
   {
@@ -624,7 +470,7 @@
    "prizeType": "기타",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 4,
+   "dday": 3,
    "status": "마감임박"
   },
   {
@@ -658,7 +504,7 @@
    "prizeType": "기타",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 4,
+   "dday": 3,
    "status": "마감임박"
   },
   {
@@ -692,7 +538,7 @@
    "prizeType": "기타",
    "freeEntry": true,
    "cost": "free",
-   "dday": 5,
+   "dday": 4,
    "status": "마감임박"
   },
   {
@@ -726,7 +572,7 @@
    "prizeType": "기타",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 5,
+   "dday": 4,
    "status": "마감임박"
   },
   {
@@ -760,7 +606,7 @@
    "prizeType": "기타",
    "freeEntry": true,
    "cost": "free",
-   "dday": 5,
+   "dday": 4,
    "status": "마감임박"
   },
   {
@@ -795,7 +641,7 @@
    "prizeType": "상품권·페이",
    "freeEntry": true,
    "cost": "free",
-   "dday": 5,
+   "dday": 4,
    "status": "마감임박"
   },
   {
@@ -834,7 +680,7 @@
    "prizeType": "현물·전자기기",
    "freeEntry": true,
    "cost": "free",
-   "dday": 6,
+   "dday": 5,
    "status": "마감임박"
   },
   {
@@ -869,7 +715,7 @@
    "prizeType": "상금·시상",
    "freeEntry": true,
    "cost": "free",
-   "dday": 6,
+   "dday": 5,
    "status": "마감임박"
   },
   {
@@ -911,7 +757,7 @@
    "prizeType": "기타",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 7,
+   "dday": 6,
    "status": "마감임박"
   },
   {
@@ -946,7 +792,7 @@
    "prizeType": "기타",
    "freeEntry": true,
    "cost": "free",
-   "dday": 7,
+   "dday": 6,
    "status": "마감임박"
   },
   {
@@ -980,7 +826,7 @@
    "prizeType": "기타",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 7,
+   "dday": 6,
    "status": "마감임박"
   },
   {
@@ -1014,7 +860,7 @@
    "prizeType": "기타",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 7,
+   "dday": 6,
    "status": "마감임박"
   },
   {
@@ -1048,7 +894,7 @@
    "prizeType": "기타",
    "freeEntry": true,
    "cost": "free",
-   "dday": 7,
+   "dday": 6,
    "status": "마감임박"
   },
   {
@@ -1087,7 +933,7 @@
    "prizeType": "상품권·페이",
    "freeEntry": true,
    "cost": "free",
-   "dday": 9,
+   "dday": 8,
    "status": "진행중"
   },
   {
@@ -1126,7 +972,7 @@
    "prizeType": "상품권·페이",
    "freeEntry": true,
    "cost": "free",
-   "dday": 9,
+   "dday": 8,
    "status": "진행중"
   },
   {
@@ -1166,7 +1012,7 @@
    "prizeType": "기타",
    "freeEntry": true,
    "cost": "free",
-   "dday": 9,
+   "dday": 8,
    "status": "진행중"
   },
   {
@@ -1200,7 +1046,7 @@
    "prizeType": "기타",
    "freeEntry": true,
    "cost": "free",
-   "dday": 9,
+   "dday": 8,
    "status": "진행중"
   },
   {
@@ -1234,7 +1080,7 @@
    "prizeType": "기타",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 9,
+   "dday": 8,
    "status": "진행중"
   },
   {
@@ -1268,7 +1114,7 @@
    "prizeType": "기타",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 9,
+   "dday": 8,
    "status": "진행중"
   },
   {
@@ -1302,7 +1148,7 @@
    "prizeType": "현물·전자기기",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 9,
+   "dday": 8,
    "status": "진행중"
   },
   {
@@ -1338,7 +1184,7 @@
    "prizeType": "기프티콘",
    "freeEntry": true,
    "cost": "free",
-   "dday": 10,
+   "dday": 9,
    "status": "진행중"
   },
   {
@@ -1377,7 +1223,7 @@
    "prizeType": "상품권·페이",
    "freeEntry": true,
    "cost": "free",
-   "dday": 10,
+   "dday": 9,
    "status": "진행중"
   },
   {
@@ -1411,7 +1257,7 @@
    "prizeType": "기타",
    "freeEntry": true,
    "cost": "free",
-   "dday": 10,
+   "dday": 9,
    "status": "진행중"
   },
   {
@@ -1445,7 +1291,7 @@
    "prizeType": "기타",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 11,
+   "dday": 10,
    "status": "진행중"
   },
   {
@@ -1480,7 +1326,7 @@
    "prizeType": "상품권·페이",
    "freeEntry": true,
    "cost": "free",
-   "dday": 13,
+   "dday": 12,
    "status": "진행중"
   },
   {
@@ -1522,7 +1368,7 @@
    "prizeType": "상품권·페이",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 14,
+   "dday": 13,
    "status": "진행중"
   },
   {
@@ -1556,7 +1402,7 @@
    "prizeType": "기타",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 15,
+   "dday": 14,
    "status": "진행중"
   },
   {
@@ -1590,7 +1436,7 @@
    "prizeType": "기타",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 16,
+   "dday": 15,
    "status": "진행중"
   },
   {
@@ -1624,7 +1470,7 @@
    "prizeType": "기타",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 18,
+   "dday": 17,
    "status": "진행중"
   },
   {
@@ -1658,7 +1504,7 @@
    "prizeType": "기타",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 19,
+   "dday": 18,
    "status": "진행중"
   },
   {
@@ -1697,7 +1543,7 @@
    "prizeType": "상품권·페이",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 20,
+   "dday": 19,
    "status": "진행중"
   },
   {
@@ -1740,7 +1586,7 @@
    "prizeType": "상품권·페이",
    "freeEntry": true,
    "cost": "free",
-   "dday": 20,
+   "dday": 19,
    "status": "진행중"
   },
   {
@@ -1782,7 +1628,7 @@
    "prizeType": "상금·시상",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 20,
+   "dday": 19,
    "status": "진행중"
   },
   {
@@ -1824,7 +1670,7 @@
    "prizeType": "상품권·페이",
    "freeEntry": true,
    "cost": "free",
-   "dday": 20,
+   "dday": 19,
    "status": "진행중"
   },
   {
@@ -1866,7 +1712,7 @@
    "prizeType": "현물·전자기기",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 20,
+   "dday": 19,
    "status": "진행중"
   },
   {
@@ -1908,7 +1754,7 @@
    "prizeType": "상품권·페이",
    "freeEntry": true,
    "cost": "free",
-   "dday": 20,
+   "dday": 19,
    "status": "진행중"
   },
   {
@@ -1950,7 +1796,7 @@
    "prizeType": "상품권·페이",
    "freeEntry": true,
    "cost": "free",
-   "dday": 20,
+   "dday": 19,
    "status": "진행중"
   },
   {
@@ -1984,7 +1830,7 @@
    "prizeType": "상품권·페이",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 20,
+   "dday": 19,
    "status": "진행중"
   },
   {
@@ -2018,7 +1864,7 @@
    "prizeType": "기타",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 20,
+   "dday": 19,
    "status": "진행중"
   },
   {
@@ -2052,7 +1898,7 @@
    "prizeType": "기프티콘",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 20,
+   "dday": 19,
    "status": "진행중"
   },
   {
@@ -2086,7 +1932,7 @@
    "prizeType": "상품권·페이",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 20,
+   "dday": 19,
    "status": "진행중"
   },
   {
@@ -2120,7 +1966,7 @@
    "prizeType": "기타",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 20,
+   "dday": 19,
    "status": "진행중"
   },
   {
@@ -2154,7 +2000,7 @@
    "prizeType": "상품권·페이",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 20,
+   "dday": 19,
    "status": "진행중"
   },
   {
@@ -2188,7 +2034,7 @@
    "prizeType": "상품권·페이",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 20,
+   "dday": 19,
    "status": "진행중"
   },
   {
@@ -2222,7 +2068,7 @@
    "prizeType": "상품권·페이",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 20,
+   "dday": 19,
    "status": "진행중"
   },
   {
@@ -2256,7 +2102,7 @@
    "prizeType": "기타",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 20,
+   "dday": 19,
    "status": "진행중"
   },
   {
@@ -2290,7 +2136,7 @@
    "prizeType": "기타",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 20,
+   "dday": 19,
    "status": "진행중"
   },
   {
@@ -2324,7 +2170,7 @@
    "prizeType": "상품권·페이",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 20,
+   "dday": 19,
    "status": "진행중"
   },
   {
@@ -2358,7 +2204,7 @@
    "prizeType": "상품권·페이",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 20,
+   "dday": 19,
    "status": "진행중"
   },
   {
@@ -2392,7 +2238,7 @@
    "prizeType": "상품권·페이",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 20,
+   "dday": 19,
    "status": "진행중"
   },
   {
@@ -2426,7 +2272,7 @@
    "prizeType": "상품권·페이",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 20,
+   "dday": 19,
    "status": "진행중"
   },
   {
@@ -2460,7 +2306,7 @@
    "prizeType": "기타",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 20,
+   "dday": 19,
    "status": "진행중"
   },
   {
@@ -2494,7 +2340,7 @@
    "prizeType": "기프티콘",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 20,
+   "dday": 19,
    "status": "진행중"
   },
   {
@@ -2528,7 +2374,7 @@
    "prizeType": "상품권·페이",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 20,
+   "dday": 19,
    "status": "진행중"
   },
   {
@@ -2562,7 +2408,7 @@
    "prizeType": "상품권·페이",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 20,
+   "dday": 19,
    "status": "진행중"
   },
   {
@@ -2596,7 +2442,7 @@
    "prizeType": "기타",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 20,
+   "dday": 19,
    "status": "진행중"
   },
   {
@@ -2630,7 +2476,7 @@
    "prizeType": "기타",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 20,
+   "dday": 19,
    "status": "진행중"
   },
   {
@@ -2664,7 +2510,7 @@
    "prizeType": "기타",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 20,
+   "dday": 19,
    "status": "진행중"
   },
   {
@@ -2698,7 +2544,7 @@
    "prizeType": "상품권·페이",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 20,
+   "dday": 19,
    "status": "진행중"
   },
   {
@@ -2732,7 +2578,7 @@
    "prizeType": "상품권·페이",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 20,
+   "dday": 19,
    "status": "진행중"
   },
   {
@@ -2766,7 +2612,7 @@
    "prizeType": "상품권·페이",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 20,
+   "dday": 19,
    "status": "진행중"
   },
   {
@@ -2800,7 +2646,7 @@
    "prizeType": "상품권·페이",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 20,
+   "dday": 19,
    "status": "진행중"
   },
   {
@@ -2834,7 +2680,7 @@
    "prizeType": "상품권·페이",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 20,
+   "dday": 19,
    "status": "진행중"
   },
   {
@@ -2868,7 +2714,7 @@
    "prizeType": "기타",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 20,
+   "dday": 19,
    "status": "진행중"
   },
   {
@@ -2902,7 +2748,7 @@
    "prizeType": "상품권·페이",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 20,
+   "dday": 19,
    "status": "진행중"
   },
   {
@@ -2936,7 +2782,7 @@
    "prizeType": "상품권·페이",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 20,
+   "dday": 19,
    "status": "진행중"
   },
   {
@@ -2970,7 +2816,7 @@
    "prizeType": "상품권·페이",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 20,
+   "dday": 19,
    "status": "진행중"
   },
   {
@@ -3004,7 +2850,7 @@
    "prizeType": "기타",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 20,
+   "dday": 19,
    "status": "진행중"
   },
   {
@@ -3038,7 +2884,7 @@
    "prizeType": "기타",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 20,
+   "dday": 19,
    "status": "진행중"
   },
   {
@@ -3072,7 +2918,7 @@
    "prizeType": "기타",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 20,
+   "dday": 19,
    "status": "진행중"
   },
   {
@@ -3106,7 +2952,7 @@
    "prizeType": "기타",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 20,
+   "dday": 19,
    "status": "진행중"
   },
   {
@@ -3140,7 +2986,7 @@
    "prizeType": "기타",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 20,
+   "dday": 19,
    "status": "진행중"
   },
   {
@@ -3174,7 +3020,7 @@
    "prizeType": "상품권·페이",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 20,
+   "dday": 19,
    "status": "진행중"
   },
   {
@@ -3208,7 +3054,7 @@
    "prizeType": "기타",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 20,
+   "dday": 19,
    "status": "진행중"
   },
   {
@@ -3242,7 +3088,7 @@
    "prizeType": "기타",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 20,
+   "dday": 19,
    "status": "진행중"
   },
   {
@@ -3276,7 +3122,7 @@
    "prizeType": "기타",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 20,
+   "dday": 19,
    "status": "진행중"
   },
   {
@@ -3310,7 +3156,7 @@
    "prizeType": "기타",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 20,
+   "dday": 19,
    "status": "진행중"
   },
   {
@@ -3344,7 +3190,7 @@
    "prizeType": "상품권·페이",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 20,
+   "dday": 19,
    "status": "진행중"
   },
   {
@@ -3378,7 +3224,7 @@
    "prizeType": "상품권·페이",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 20,
+   "dday": 19,
    "status": "진행중"
   },
   {
@@ -3412,7 +3258,7 @@
    "prizeType": "기타",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 20,
+   "dday": 19,
    "status": "진행중"
   },
   {
@@ -3446,7 +3292,7 @@
    "prizeType": "기타",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 20,
+   "dday": 19,
    "status": "진행중"
   },
   {
@@ -3480,7 +3326,7 @@
    "prizeType": "현물·전자기기",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 20,
+   "dday": 19,
    "status": "진행중"
   },
   {
@@ -3514,7 +3360,7 @@
    "prizeType": "기타",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 20,
+   "dday": 19,
    "status": "진행중"
   },
   {
@@ -3548,7 +3394,7 @@
    "prizeType": "기타",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 20,
+   "dday": 19,
    "status": "진행중"
   },
   {
@@ -3582,7 +3428,7 @@
    "prizeType": "기타",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 20,
+   "dday": 19,
    "status": "진행중"
   },
   {
@@ -3616,7 +3462,7 @@
    "prizeType": "기타",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 20,
+   "dday": 19,
    "status": "진행중"
   },
   {
@@ -3650,7 +3496,7 @@
    "prizeType": "기타",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 20,
+   "dday": 19,
    "status": "진행중"
   },
   {
@@ -3684,7 +3530,7 @@
    "prizeType": "기타",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 20,
+   "dday": 19,
    "status": "진행중"
   },
   {
@@ -3718,7 +3564,7 @@
    "prizeType": "기타",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 20,
+   "dday": 19,
    "status": "진행중"
   },
   {
@@ -3752,7 +3598,7 @@
    "prizeType": "기프티콘",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 20,
+   "dday": 19,
    "status": "진행중"
   },
   {
@@ -3786,7 +3632,7 @@
    "prizeType": "상품권·페이",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 20,
+   "dday": 19,
    "status": "진행중"
   },
   {
@@ -3820,7 +3666,7 @@
    "prizeType": "상품권·페이",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 20,
+   "dday": 19,
    "status": "진행중"
   },
   {
@@ -3854,7 +3700,7 @@
    "prizeType": "기타",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 20,
+   "dday": 19,
    "status": "진행중"
   },
   {
@@ -3888,7 +3734,7 @@
    "prizeType": "상품권·페이",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 20,
+   "dday": 19,
    "status": "진행중"
   },
   {
@@ -3922,7 +3768,7 @@
    "prizeType": "기타",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 20,
+   "dday": 19,
    "status": "진행중"
   },
   {
@@ -3956,7 +3802,7 @@
    "prizeType": "상품권·페이",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 20,
+   "dday": 19,
    "status": "진행중"
   },
   {
@@ -3990,7 +3836,7 @@
    "prizeType": "기타",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 20,
+   "dday": 19,
    "status": "진행중"
   },
   {
@@ -4024,7 +3870,7 @@
    "prizeType": "기타",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 20,
+   "dday": 19,
    "status": "진행중"
   },
   {
@@ -4058,7 +3904,7 @@
    "prizeType": "기타",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 20,
+   "dday": 19,
    "status": "진행중"
   },
   {
@@ -4092,7 +3938,7 @@
    "prizeType": "상품권·페이",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 20,
+   "dday": 19,
    "status": "진행중"
   },
   {
@@ -4126,7 +3972,7 @@
    "prizeType": "기타",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 20,
+   "dday": 19,
    "status": "진행중"
   },
   {
@@ -4160,7 +4006,7 @@
    "prizeType": "기타",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 20,
+   "dday": 19,
    "status": "진행중"
   },
   {
@@ -4194,7 +4040,7 @@
    "prizeType": "기타",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 20,
+   "dday": 19,
    "status": "진행중"
   },
   {
@@ -4228,7 +4074,7 @@
    "prizeType": "기타",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 20,
+   "dday": 19,
    "status": "진행중"
   },
   {
@@ -4262,7 +4108,7 @@
    "prizeType": "상품권·페이",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 20,
+   "dday": 19,
    "status": "진행중"
   },
   {
@@ -4296,7 +4142,7 @@
    "prizeType": "기타",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 20,
+   "dday": 19,
    "status": "진행중"
   },
   {
@@ -4330,7 +4176,7 @@
    "prizeType": "기타",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 20,
+   "dday": 19,
    "status": "진행중"
   },
   {
@@ -4364,7 +4210,7 @@
    "prizeType": "기타",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 20,
+   "dday": 19,
    "status": "진행중"
   },
   {
@@ -4398,7 +4244,7 @@
    "prizeType": "기타",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 20,
+   "dday": 19,
    "status": "진행중"
   },
   {
@@ -4432,7 +4278,7 @@
    "prizeType": "기타",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 20,
+   "dday": 19,
    "status": "진행중"
   },
   {
@@ -4466,7 +4312,7 @@
    "prizeType": "기타",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 20,
+   "dday": 19,
    "status": "진행중"
   },
   {
@@ -4500,7 +4346,7 @@
    "prizeType": "기타",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 20,
+   "dday": 19,
    "status": "진행중"
   },
   {
@@ -4534,7 +4380,7 @@
    "prizeType": "기타",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 20,
+   "dday": 19,
    "status": "진행중"
   },
   {
@@ -4568,7 +4414,7 @@
    "prizeType": "기타",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 20,
+   "dday": 19,
    "status": "진행중"
   },
   {
@@ -4602,7 +4448,7 @@
    "prizeType": "기타",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 20,
+   "dday": 19,
    "status": "진행중"
   },
   {
@@ -4636,7 +4482,7 @@
    "prizeType": "기타",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 20,
+   "dday": 19,
    "status": "진행중"
   },
   {
@@ -4670,7 +4516,7 @@
    "prizeType": "기타",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 20,
+   "dday": 19,
    "status": "진행중"
   },
   {
@@ -4704,7 +4550,7 @@
    "prizeType": "기타",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 20,
+   "dday": 19,
    "status": "진행중"
   },
   {
@@ -4738,7 +4584,7 @@
    "prizeType": "기타",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 20,
+   "dday": 19,
    "status": "진행중"
   },
   {
@@ -4772,7 +4618,7 @@
    "prizeType": "기타",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 20,
+   "dday": 19,
    "status": "진행중"
   },
   {
@@ -4806,7 +4652,7 @@
    "prizeType": "기타",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 20,
+   "dday": 19,
    "status": "진행중"
   },
   {
@@ -4840,7 +4686,7 @@
    "prizeType": "기타",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 20,
+   "dday": 19,
    "status": "진행중"
   },
   {
@@ -4874,7 +4720,7 @@
    "prizeType": "상품권·페이",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 20,
+   "dday": 19,
    "status": "진행중"
   },
   {
@@ -4908,7 +4754,7 @@
    "prizeType": "현물·전자기기",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 20,
+   "dday": 19,
    "status": "진행중"
   },
   {
@@ -4942,7 +4788,7 @@
    "prizeType": "기타",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 20,
+   "dday": 19,
    "status": "진행중"
   },
   {
@@ -4976,7 +4822,7 @@
    "prizeType": "기타",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 20,
+   "dday": 19,
    "status": "진행중"
   },
   {
@@ -5010,7 +4856,7 @@
    "prizeType": "기타",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 20,
+   "dday": 19,
    "status": "진행중"
   },
   {
@@ -5044,7 +4890,7 @@
    "prizeType": "기타",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 20,
+   "dday": 19,
    "status": "진행중"
   },
   {
@@ -5078,7 +4924,7 @@
    "prizeType": "기타",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 20,
+   "dday": 19,
    "status": "진행중"
   },
   {
@@ -5112,7 +4958,7 @@
    "prizeType": "기타",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 20,
+   "dday": 19,
    "status": "진행중"
   },
   {
@@ -5146,7 +4992,7 @@
    "prizeType": "기타",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 20,
+   "dday": 19,
    "status": "진행중"
   },
   {
@@ -5180,7 +5026,7 @@
    "prizeType": "기타",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 20,
+   "dday": 19,
    "status": "진행중"
   },
   {
@@ -5214,7 +5060,7 @@
    "prizeType": "기타",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 20,
+   "dday": 19,
    "status": "진행중"
   },
   {
@@ -5248,7 +5094,7 @@
    "prizeType": "기타",
    "freeEntry": true,
    "cost": "free",
-   "dday": 20,
+   "dday": 19,
    "status": "진행중"
   },
   {
@@ -5282,7 +5128,7 @@
    "prizeType": "기타",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 20,
+   "dday": 19,
    "status": "진행중"
   },
   {
@@ -5316,7 +5162,7 @@
    "prizeType": "상품권·페이",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 20,
+   "dday": 19,
    "status": "진행중"
   },
   {
@@ -5350,7 +5196,7 @@
    "prizeType": "기타",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 20,
+   "dday": 19,
    "status": "진행중"
   },
   {
@@ -5384,7 +5230,7 @@
    "prizeType": "기프티콘",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 20,
+   "dday": 19,
    "status": "진행중"
   },
   {
@@ -5418,7 +5264,7 @@
    "prizeType": "기타",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 20,
+   "dday": 19,
    "status": "진행중"
   },
   {
@@ -5452,7 +5298,7 @@
    "prizeType": "기타",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 20,
+   "dday": 19,
    "status": "진행중"
   },
   {
@@ -5486,7 +5332,7 @@
    "prizeType": "기타",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 20,
+   "dday": 19,
    "status": "진행중"
   },
   {
@@ -5520,7 +5366,7 @@
    "prizeType": "기타",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 20,
+   "dday": 19,
    "status": "진행중"
   },
   {
@@ -5554,7 +5400,7 @@
    "prizeType": "기타",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 20,
+   "dday": 19,
    "status": "진행중"
   },
   {
@@ -5588,7 +5434,7 @@
    "prizeType": "기타",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 20,
+   "dday": 19,
    "status": "진행중"
   },
   {
@@ -5622,7 +5468,7 @@
    "prizeType": "기타",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 20,
+   "dday": 19,
    "status": "진행중"
   },
   {
@@ -5656,7 +5502,7 @@
    "prizeType": "기프티콘",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 20,
+   "dday": 19,
    "status": "진행중"
   },
   {
@@ -5690,7 +5536,7 @@
    "prizeType": "기타",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 20,
+   "dday": 19,
    "status": "진행중"
   },
   {
@@ -5724,7 +5570,7 @@
    "prizeType": "기타",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 20,
+   "dday": 19,
    "status": "진행중"
   },
   {
@@ -5758,7 +5604,7 @@
    "prizeType": "기타",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 20,
+   "dday": 19,
    "status": "진행중"
   },
   {
@@ -5792,7 +5638,7 @@
    "prizeType": "상품권·페이",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 20,
+   "dday": 19,
    "status": "진행중"
   },
   {
@@ -5826,7 +5672,7 @@
    "prizeType": "현물·전자기기",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 20,
+   "dday": 19,
    "status": "진행중"
   },
   {
@@ -5860,7 +5706,7 @@
    "prizeType": "기타",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 20,
+   "dday": 19,
    "status": "진행중"
   },
   {
@@ -5894,7 +5740,7 @@
    "prizeType": "기타",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 20,
+   "dday": 19,
    "status": "진행중"
   },
   {
@@ -5928,7 +5774,7 @@
    "prizeType": "기타",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 20,
+   "dday": 19,
    "status": "진행중"
   },
   {
@@ -5962,7 +5808,7 @@
    "prizeType": "기타",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 20,
+   "dday": 19,
    "status": "진행중"
   },
   {
@@ -5996,7 +5842,7 @@
    "prizeType": "기타",
    "freeEntry": true,
    "cost": "free",
-   "dday": 20,
+   "dday": 19,
    "status": "진행중"
   },
   {
@@ -6030,7 +5876,7 @@
    "prizeType": "기타",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 24,
+   "dday": 23,
    "status": "진행중"
   },
   {
@@ -6066,7 +5912,7 @@
    "prizeType": "기타",
    "freeEntry": false,
    "cost": "free",
-   "dday": 30,
+   "dday": 29,
    "status": "진행중"
   },
   {
@@ -6100,7 +5946,7 @@
    "prizeType": "기타",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 45,
+   "dday": 44,
    "status": "진행중"
   },
   {
@@ -6139,7 +5985,7 @@
    "prizeType": "기프티콘",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 51,
+   "dday": 50,
    "status": "진행중"
   },
   {
@@ -6173,7 +6019,7 @@
    "prizeType": "기타",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 51,
+   "dday": 50,
    "status": "진행중"
   },
   {
@@ -6207,7 +6053,7 @@
    "prizeType": "상품권·페이",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 51,
+   "dday": 50,
    "status": "진행중"
   },
   {
@@ -6241,7 +6087,7 @@
    "prizeType": "기타",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 51,
+   "dday": 50,
    "status": "진행중"
   },
   {
@@ -6275,7 +6121,7 @@
    "prizeType": "현물·전자기기",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 51,
+   "dday": 50,
    "status": "진행중"
   },
   {
@@ -6309,7 +6155,7 @@
    "prizeType": "기타",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 51,
+   "dday": 50,
    "status": "진행중"
   },
   {
@@ -6343,7 +6189,7 @@
    "prizeType": "상품권·페이",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 71,
+   "dday": 70,
    "status": "진행중"
   },
   {
@@ -6377,7 +6223,7 @@
    "prizeType": "기프티콘",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 79,
+   "dday": 78,
    "status": "진행중"
   },
   {
@@ -6411,7 +6257,7 @@
    "prizeType": "기프티콘",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 79,
+   "dday": 78,
    "status": "진행중"
   },
   {
@@ -6445,7 +6291,7 @@
    "prizeType": "기타",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 86,
+   "dday": 85,
    "status": "진행중"
   },
   {
@@ -6479,7 +6325,7 @@
    "prizeType": "상품권·페이",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 110,
+   "dday": 109,
    "status": "진행중"
   },
   {
@@ -6513,7 +6359,7 @@
    "prizeType": "기타",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 110,
+   "dday": 109,
    "status": "진행중"
   },
   {
@@ -6547,7 +6393,7 @@
    "prizeType": "상품권·페이",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 110,
+   "dday": 109,
    "status": "진행중"
   },
   {
@@ -6581,7 +6427,7 @@
    "prizeType": "기타",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 140,
+   "dday": 139,
    "status": "진행중"
   },
   {
@@ -6622,7 +6468,7 @@
    "prizeType": "현물·전자기기",
    "freeEntry": true,
    "cost": "free",
-   "dday": 171,
+   "dday": 170,
    "status": "진행중"
   },
   {
@@ -6656,7 +6502,7 @@
    "prizeType": "기타",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 217,
+   "dday": 216,
    "status": "진행중"
   },
   {
@@ -6690,7 +6536,7 @@
    "prizeType": "기타",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 249,
+   "dday": 248,
    "status": "진행중"
   },
   {
@@ -6724,7 +6570,7 @@
    "prizeType": "상품권·페이",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 293,
+   "dday": 292,
    "status": "진행중"
   },
   {
@@ -6758,7 +6604,7 @@
    "prizeType": "기타",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 293,
+   "dday": 292,
    "status": "진행중"
   },
   {
@@ -6792,7 +6638,7 @@
    "prizeType": "상품권·페이",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 293,
+   "dday": 292,
    "status": "진행중"
   },
   {
@@ -6826,7 +6672,7 @@
    "prizeType": "상품권·페이",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 293,
+   "dday": 292,
    "status": "진행중"
   },
   {
@@ -6860,7 +6706,7 @@
    "prizeType": "상품권·페이",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 293,
+   "dday": 292,
    "status": "진행중"
   },
   {
@@ -6894,7 +6740,7 @@
    "prizeType": "상품권·페이",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 293,
+   "dday": 292,
    "status": "진행중"
   },
   {
@@ -6928,7 +6774,7 @@
    "prizeType": "상품권·페이",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 293,
+   "dday": 292,
    "status": "진행중"
   },
   {
@@ -6962,7 +6808,7 @@
    "prizeType": "상품권·페이",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 293,
+   "dday": 292,
    "status": "진행중"
   },
   {
@@ -6996,7 +6842,7 @@
    "prizeType": "상품권·페이",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 293,
+   "dday": 292,
    "status": "진행중"
   },
   {
@@ -7030,7 +6876,7 @@
    "prizeType": "상품권·페이",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 293,
+   "dday": 292,
    "status": "진행중"
   },
   {
@@ -7064,7 +6910,7 @@
    "prizeType": "상품권·페이",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 293,
+   "dday": 292,
    "status": "진행중"
   },
   {
@@ -7098,7 +6944,7 @@
    "prizeType": "기프티콘",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 293,
+   "dday": 292,
    "status": "진행중"
   },
   {
@@ -7132,7 +6978,7 @@
    "prizeType": "상품권·페이",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 300,
+   "dday": 299,
    "status": "진행중"
   },
   {
@@ -7166,7 +7012,7 @@
    "prizeType": "기타",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 324,
+   "dday": 323,
    "status": "진행중"
   },
   {
@@ -7200,7 +7046,7 @@
    "prizeType": "상품권·페이",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 324,
+   "dday": 323,
    "status": "진행중"
   },
   {
@@ -7234,7 +7080,7 @@
    "prizeType": "기타",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 354,
+   "dday": 353,
    "status": "진행중"
   },
   {
@@ -7268,7 +7114,7 @@
    "prizeType": "상품권·페이",
    "freeEntry": false,
    "cost": "paid",
-   "dday": 385,
+   "dday": 384,
    "status": "진행중"
   }
  ]

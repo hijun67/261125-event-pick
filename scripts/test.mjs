@@ -953,9 +953,10 @@ ok('모든 공개 페이지 head 에 애드센스 계정 메타', ['index.html',
 ok('목록 canonical·og:url 이 event.cones.info', indexHtml.includes('<link rel="canonical" href="https://event.cones.info/"') && indexHtml.includes('<meta property="og:url" content="https://event.cones.info/"'));
 ok('ads.txt 를 text/plain 으로 서비스', /\/ads\.txt[\s\S]*Content-Type: text\/plain/.test(fs.readFileSync(path.join(pub, '_headers'), 'utf8')));
 ok('목록 푸터에 개인정보·약관 링크', indexHtml.includes('href="/privacy"') && indexHtml.includes('href="/terms"'));
-const detailNow = fs.readFileSync(path.join(pub, 'e', `${data[0].id}.html`), 'utf8');
+const liveFirst = rebuilt.events[0];
+const detailNow = fs.readFileSync(path.join(pub, 'e', `${liveFirst.id}.html`), 'utf8');
 ok('상세 페이지에 광고 자리·관리자 아이콘', detailNow.includes('data-ad="detail"') && detailNow.includes('class="admin-link"'));
-ok('상세 페이지 canonical·og:url = event.cones.info/e/…', detailNow.includes(`<link rel="canonical" href="https://event.cones.info/e/${data[0].id}"`) && detailNow.includes(`<meta property="og:url" content="https://event.cones.info/e/${data[0].id}"`) && detailNow.includes('<meta property="og:title"'));
+ok('상세 페이지 canonical·og:url = event.cones.info/e/…', detailNow.includes(`<link rel="canonical" href="https://event.cones.info/e/${liveFirst.id}"`) && detailNow.includes(`<meta property="og:url" content="https://event.cones.info/e/${liveFirst.id}"`) && detailNow.includes('<meta property="og:title"'));
 ok('상세 페이지에도 애드센스 계정 메타', detailNow.includes('<meta name="google-adsense-account" content="ca-pub-9904013117542370"'));
 ok('모든 공개 페이지에 관리자 아이콘(aria-label)', ['index.html', 'mybox.html', 'about.html', 'privacy.html', 'terms.html'].every((f) => /class="admin-link"[^>]*aria-label="관리자"/.test(fs.readFileSync(path.join(pub, f), 'utf8'))));
 ok('관리자 링크는 보이는 글자 없이 아이콘만', !/class="admin-link"[^>]*>[^<]*관리자/.test(fs.readFileSync(path.join(pub, 'index.html'), 'utf8')));
@@ -1322,7 +1323,7 @@ ok('관리자 개요에 구독자 수', nlRes.status === 200 && !!nlBody.newslet
 
 /* 8-6. 정적 산출물·공개 노출 */
 const nlIndex = fs.readFileSync(path.join(pub, 'index.html'), 'utf8');
-const nlDetail = fs.readFileSync(path.join(pub, 'e', `${data[0].id}.html`), 'utf8');
+const nlDetail = fs.readFileSync(path.join(pub, 'e', `${rebuilt.events[0].id}.html`), 'utf8');
 ok('목록에 뉴스레터 구독 폼', nlIndex.includes('id="newsletter-form"') && nlIndex.includes('id="newsletter-email"'));
 ok('목록 구독 폼에 수신 동의·개인정보 링크', /id="newsletter-agree"[^>]*required/.test(nlIndex) && nlIndex.includes('이벤트 소식 이메일 수신에 동의합니다') && nlIndex.includes('href="/privacy"'));
 ok('구독 폼은 목록 아래·푸터 위', nlIndex.indexOf('id="newsletter-form"') > nlIndex.indexOf('id="list"') && nlIndex.indexOf('id="newsletter-form"') < nlIndex.indexOf('<footer'));
@@ -1524,6 +1525,21 @@ ok('관리자 스크립트가 data/events.json 으로 자동 채우기', adminJs
 const bcastFn = adminJsOut.slice(adminJsOut.indexOf('async function sendNewsletterBroadcast'), adminJsOut.indexOf("$('#admin-nl-autofill').addEventListener"));
 ok('관리자 스크립트 — 전체 발송은 확인창 뒤에만', bcastFn.includes('confirm(') && bcastFn.indexOf('confirm(') < bcastFn.indexOf("api('/api/admin/newsletter/send'"));
 ok('공개 화면에는 발송 API·관리자 버튼 외 관리자 기능 없음', !fs.readFileSync(path.join(pub, 'app.js'), 'utf8').includes('newsletter/send'));
+
+/* 10. 🏛️ 복지픽 홍보 배너 */
+console.log('\n[10] 복지픽 홍보 배너');
+const bkIndex = fs.readFileSync(path.join(pub, 'index.html'), 'utf8');
+const bkCss = fs.readFileSync(path.join(pub, 'style.css'), 'utf8');
+const bkBanner = bkIndex.slice(bkIndex.indexOf('data-bokji-banner') - 200, bkIndex.indexOf('data-bokji-banner') + 1400);
+ok('목록에 복지픽 배너 카드', bkIndex.includes('id="bokji-banner"') && bkIndex.includes('data-bokji-banner') && bkIndex.includes('class="bk-banner"'));
+ok('배너는 복지픽(bokji-pick.pages.dev)으로 새 창 연결', /<a[^>]*class="bk-banner"[^>]*href="https:\/\/bokji-pick\.pages\.dev"[^>]*target="_blank"[^>]*rel="noopener"/.test(bkIndex));
+ok('배너 문구 — 정부지원금·복지혜택·592건·바로가기', bkBanner.includes('정부지원금') && bkBanner.includes('복지혜택') && bkBanner.includes('592') && bkBanner.includes('복지픽 바로가기'));
+ok('배너는 이벤트 목록 바로 위(필터 아래)', bkIndex.indexOf('data-bokji-banner') > bkIndex.indexOf('class="filters"') && bkIndex.indexOf('data-bokji-banner') < bkIndex.indexOf('id="list"') && bkIndex.indexOf('data-bokji-banner') < bkIndex.indexOf('<footer'));
+ok('배너 아이콘·새 창 안내(접근성)', bkBanner.includes('🏛️') && bkBanner.includes('aria-hidden="true"') && bkBanner.includes('sr-only') && bkBanner.includes('새 창에서 열립니다'));
+ok('배너 스타일(카드·버튼)', bkCss.includes('.bk-banner') && bkCss.includes('.bk-btn') && bkCss.includes('.bk-eyebrow'));
+ok('배너 다크 테마·모바일 대응 CSS', /:root\[data-theme="dark"\] \.bk-banner/.test(bkCss) && /@media \(max-width: 760px\)[\s\S]*\.bk-banner \{[\s\S]*?grid-template-areas: "mark copy" "cta cta"/.test(bkCss));
+ok('배너는 스크립트 없이 정적 마크업', !fs.readFileSync(path.join(pub, 'app.js'), 'utf8').includes('bokji'));
+ok('배너를 더해도 기존 요소 그대로(파트너스·애드센스·무료 필터·접힌 필터)', bkIndex.includes('id="quick-free"') && bkIndex.includes('id="filter-panel-toggle"') && bkIndex.includes('ca-pub-9904013117542370') && fs.readFileSync(path.join(pub, 'partner.js'), 'utf8').includes('pn=661'));
 
 console.log(`\n결과: ${pass}개 통과, ${fails.length}개 실패`);
 if (fails.length) {

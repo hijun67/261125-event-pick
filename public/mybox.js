@@ -1,5 +1,5 @@
-import { escapeHtml } from '/lib.mjs?v=abdf5088ee';
-import { mountAds } from '/ads.js?v=abdf5088ee';
+import { escapeHtml } from '/lib.mjs?v=6ce99c8757';
+import { mountAds } from '/ads.js?v=6ce99c8757';
 
 const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];

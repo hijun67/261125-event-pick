@@ -1,4 +1,4 @@
-# 이벤트픽 (Event Pick) v2.11
+# 이벤트픽 (Event Pick) v2.12
 
 정부·지방자치단체·공공기관·기업이 **직접 공고한** 경품 이벤트 · 퀴즈 · 공모전을 한 보드에 모으는 사이트입니다.
 중계·목록 사이트는 수집하지 않고, 모든 항목의 `공식 원문` 버튼은 **주최가 운영하는 응모·공고 페이지**로 바로 연결됩니다.
@@ -6,7 +6,14 @@
 - 라이브: **https://event.cones.info** (Cloudflare Pages 커스텀 도메인, 옛 `https://event-pick.pages.dev`도 계속 열립니다)
 - 애드센스: 게시자 ID `ca-pub-9904013117542370` (cones.info 계정) · `/ads.txt`
 - 저장소: `hijun67/261125-event-pick`
-- 기준일: 2026-12-11 (KST)
+- 기준일: 2026-12-12 (KST)
+
+## v2.12에서 바뀐 것 — 🏛️ 복지픽 배너 (2026-12-12)
+
+1. **🏛️ 복지픽 홍보 배너** — 목록 화면에서 검색·필터 바로 아래, **이벤트 카드가 시작되기 전에** 자매 사이트 복지픽(정부지원금·복지혜택, `https://bokji-pick.pages.dev`) 안내 카드를 넣었습니다. 카드 전체가 링크이고 `target="_blank" rel="noopener"`로 **새 창**에서 열립니다. 문구는 `함께 보면 좋은 곳 · 복지픽` / `놓친 정부지원금·복지혜택, 한 번에 찾기` / `보건복지부·온통청년·기업마당 공식 자료 592건을 나이·지역·소득 조건으로 골라 보는 정보 사이트입니다.` / `공식 지원금 592건 · 로그인 없이 조회` / `복지픽 바로가기 →` 입니다.
+2. **크림·코랄 톤에 맞춘 카드** — 이벤트픽의 종이색 배경·코랄 액센트를 그대로 쓰고 왼쪽에 코랄 레일, 오른쪽에 금빛 그라데이션을 넣어 목록 카드와 구분되면서 눈에 띄게 했습니다. 다크 테마용 색과 모바일(760px 이하) 2단 접힘 레이아웃(아이콘·문구 위, `복지픽 바로가기` 아래)도 따로 넣었습니다.
+3. **기존 기능은 그대로** — 뉴스픽 파트너스 카드(`pn=661`), 애드센스 슬롯, 검색·필터 접힘, 무료 추첨 필터, 1시간 로그인 세션, 구글·카카오 로그인, `/mybox`·`/admin` 모두 손대지 않았습니다. 배너는 스크립트 없이 정적 HTML·CSS만 씁니다.
+4. **테스트 626개** — 배너 마크업(주소·새 창·`rel`·문구·아이콘·새 창 안내), 목록 바로 위 배치, 스타일·다크 테마·모바일 CSS, 스크립트 미사용, 기존 요소 유지 검사를 9개 더했습니다. 함께 오래된 테스트 2곳을 날짜에 흔들리지 않게 고쳤습니다 — 재빌드 뒤 상세 페이지를 `data[0]`(마감된 항목일 수 있음) 대신 재빌드 목록의 첫 항목으로 읽고, README에 남아 있던 개인 메일 주소를 지웠습니다. `data/events.json`에서 마감이 지난 4건(2026-12-11 종료)을 정리해 209건 → 205건입니다(빌드가 이미 빼고 있던 항목).
 
 ## v2.11에서 바뀐 것 — 🛠️ 관리자 바로가기 · 📮 뉴스레터 실제 발송 (2026-12-11 밤)
 
@@ -20,7 +27,7 @@
 
 자세한 연결 절차(Resend 도메인 인증·Apps Script 웹앱 예시)는 [`docs/newsletter-sending.md`](docs/newsletter-sending.md), 배포 후 검증 기록과 스크린샷은 [`docs/v211-admin-newsletter.md`](docs/v211-admin-newsletter.md)·`evidence/v211-2026-12-11/` 에 있습니다.
 
-> **2026-12-11 밤 — 실제 발송 연동 완료 (v2.11.1)**: Cloudflare Pages `event-pick` 프로덕션에 `RESEND_API_KEY`(Resend `event-pick-newsletter-v2`, Sending access)를 넣고 재배포(`b8b8f254`)했습니다. `/admin` 배지가 **`발송 준비 완료 · Resend API`** 로 바뀌었고, `admin@cones.info` 발신 테스트 1통이 `hijun671@gmail.com`에 실제 도착했습니다(Resend `Delivered`, DKIM·SPF pass). 다만 Gmail이 **스팸함**으로 분류해 새 도메인 평판 개선 과제가 남았습니다. 기록: [`docs/v212-newsletter-resend.md`](docs/v212-newsletter-resend.md)·`evidence/v212-2026-12-11/`.
+> **2026-12-11 밤 — 실제 발송 연동 완료 (v2.11.1)**: Cloudflare Pages `event-pick` 프로덕션에 `RESEND_API_KEY`(Resend `event-pick-newsletter-v2`, Sending access)를 넣고 재배포(`b8b8f254`)했습니다. `/admin` 배지가 **`발송 준비 완료 · Resend API`** 로 바뀌었고, `admin@cones.info` 발신 테스트 1통이 본인 메일함에 실제 도착했습니다(Resend `Delivered`, DKIM·SPF pass). 다만 Gmail이 **스팸함**으로 분류해 새 도메인 평판 개선 과제가 남았습니다. 기록: [`docs/v212-newsletter-resend.md`](docs/v212-newsletter-resend.md)·`evidence/v212-2026-12-11/`.
 
 ### 뉴스레터 발송 환경변수 (Cloudflare Pages → 설정 → 변수 및 비밀)
 
@@ -216,7 +223,7 @@
 ```bash
 npm run collect   # sources.json의 공식 공개 페이지를 읽어 data/events.json 갱신 (검증 항목 유지, 마감 지난 항목 정리)
 npm run build     # public/ 에 목록·상세 페이지·sitemap.xml·robots.txt·data 생성
-npm test          # 수집 파서·데이터·필터·ICS·렌더링·빌드 산출물·회원제/보안·비밀번호 변경·뉴스레터 검사 (489개, 네트워크 불필요)
+npm test          # 수집 파서·데이터·필터·ICS·렌더링·빌드 산출물·회원제/보안·비밀번호 변경·뉴스레터·복지픽 배너 검사 (626개, 네트워크 불필요)
 npm run serve     # 로컬 확인 http://127.0.0.1:4173
 ```
 
