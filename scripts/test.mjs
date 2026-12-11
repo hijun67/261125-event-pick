@@ -1532,7 +1532,7 @@ const bkIndex = fs.readFileSync(path.join(pub, 'index.html'), 'utf8');
 const bkCss = fs.readFileSync(path.join(pub, 'style.css'), 'utf8');
 const bkBanner = bkIndex.slice(bkIndex.indexOf('data-bokji-banner') - 200, bkIndex.indexOf('data-bokji-banner') + 1400);
 ok('목록에 복지픽 배너 카드', bkIndex.includes('id="bokji-banner"') && bkIndex.includes('data-bokji-banner') && bkIndex.includes('class="bk-banner"'));
-ok('배너는 복지픽(bokji-pick.pages.dev)으로 새 창 연결', /<a[^>]*class="bk-banner"[^>]*href="https:\/\/bokji-pick\.pages\.dev"[^>]*target="_blank"[^>]*rel="noopener"/.test(bkIndex));
+ok('배너는 복지픽(welfare.cones.info)으로 새 창 연결', /<a[^>]*class="bk-banner"[^>]*href="https:\/\/welfare\.cones\.info"[^>]*target="_blank"[^>]*rel="noopener"/.test(bkIndex));
 ok('배너 문구 — 정부지원금·복지혜택·592건·바로가기', bkBanner.includes('정부지원금') && bkBanner.includes('복지혜택') && bkBanner.includes('592') && bkBanner.includes('복지픽 바로가기'));
 ok('배너는 이벤트 목록 바로 위(필터 아래)', bkIndex.indexOf('data-bokji-banner') > bkIndex.indexOf('class="filters"') && bkIndex.indexOf('data-bokji-banner') < bkIndex.indexOf('id="list"') && bkIndex.indexOf('data-bokji-banner') < bkIndex.indexOf('<footer'));
 ok('배너 아이콘·새 창 안내(접근성)', bkBanner.includes('🏛️') && bkBanner.includes('aria-hidden="true"') && bkBanner.includes('sr-only') && bkBanner.includes('새 창에서 열립니다'));
