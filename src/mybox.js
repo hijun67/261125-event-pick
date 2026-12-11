@@ -56,11 +56,14 @@ async function api(path, options = {}) {
 }
 
 /* ---------- 상태 ---------- */
-const state = { user: null, items: [], filter: '전체', editingId: null, formImages: [], imagesLoaded: true };
+const state = { user: null, items: [], filter: '전체', editingId: null, formImages: [], imagesLoaded: true, gatePassed: false };
 const STATUSES = ['응모완료', '발표대기', '당첨', '미당첨'];
 
 const authView = $('#auth-view');
 const boxView = $('#box-view');
+const gateView = $('#gate-view');
+const gateBtn = $('#gate-enter');
+const gateArticleEl = $('#gate-article');
 const subsEl = $('#subs');
 const emptyEl = $('#box-empty');
 const loadEl = $('#box-load');
@@ -216,12 +219,99 @@ $('#pw-form').addEventListener('submit', async (e) => {
 function showBox(user) {
   state.user = user;
   authView.hidden = true;
+  gateView.hidden = true;
   boxView.hidden = false;
   $('#box-title').textContent = `${user.name || user.loginId}님의 응모함`;
   $('#box-sub').textContent = `아이디 ${user.loginId} · 이 화면은 로그인한 본인에게만 보입니다.`;
   applyAccountPanel(user);
   if (window.EventPickAuth) window.EventPickAuth.setUser(user);
 }
+
+/* ---------- 입장 게이트 — 세션당 1회, 뉴스픽 기사 1건 보고 입장 ---------- */
+let gateArticle = null;
+
+function setGateMessage(text) {
+  const el = $('#gate-msg');
+  if (el) el.textContent = text || '';
+}
+
+function renderGate() {
+  const art = gateArticle;
+  if (!art) {
+    gateArticleEl.hidden = true;
+    gateBtn.textContent = '내 응모함 입장하기';
+    gateBtn.disabled = false;
+    setGateMessage('추천 이슈를 불러오지 못했습니다. 바로 입장하셔도 됩니다.');
+    return;
+  }
+  gateArticleEl.href = art.url;
+  $('#gate-article-title').textContent = art.title;
+  const summary = $('#gate-article-summary');
+  summary.textContent = art.summary || '';
+  summary.hidden = !art.summary;
+  const img = $('#gate-image');
+  if (art.image) {
+    img.src = art.image;
+    img.alt = art.title;
+    img.hidden = false;
+  } else {
+    img.hidden = true;
+  }
+  gateArticleEl.hidden = false;
+  gateBtn.textContent = '뉴스픽 기사 보고 입장하기';
+  gateBtn.disabled = false;
+  setGateMessage('기사를 누르면 새 탭에서 열리고, 이 세션에서는 다시 묻지 않습니다. 로그인 후 1시간이 지나면 세션이 끝나고, 다시 로그인할 때 확인합니다.');
+}
+
+async function loadGateArticle() {
+  try {
+    const body = await api('/api/partner/news?limit=1');
+    gateArticle = body && Array.isArray(body.articles) && body.articles.length ? body.articles[0] : null;
+  } catch (err) {
+    gateArticle = null;
+  }
+  renderGate();
+}
+
+function showGate(user) {
+  state.user = user;
+  authView.hidden = true;
+  boxView.hidden = true;
+  gateView.hidden = false;
+  $('#gate-title').textContent = `📰 ${user.name || user.loginId}님, 오늘의 추천 이슈를 확인하고 내 응모함에 입장해 주세요`;
+  gateBtn.disabled = true;
+  setGateMessage('추천 이슈를 불러오는 중…');
+  loadGateArticle();
+}
+
+async function enterBox(openUrl) {
+  if (openUrl) {
+    try { window.open(openUrl, '_blank', 'noopener'); } catch (e) { /* 팝업 차단 시에는 아래에서 바로 입장 */ }
+  }
+  gateBtn.disabled = true;
+  setGateMessage('입장 확인을 저장하는 중…');
+  try {
+    await api('/api/auth/gate', { method: 'POST' });
+    state.gatePassed = true;
+    showBox(state.user);
+    await loadSubs();
+    toast('내 응모함에 입장했습니다.');
+  } catch (err) {
+    if (err.status === 401) {
+      gateView.hidden = true;
+      showAuth('세션이 만료되었습니다. 다시 로그인해 주세요.');
+      return;
+    }
+    gateBtn.disabled = false;
+    setGateMessage('입장 확인을 저장하지 못했습니다. 잠시 뒤 다시 눌러 주세요.');
+  }
+}
+
+gateBtn.addEventListener('click', () => enterBox(gateArticle ? gateArticle.url : ''));
+gateArticleEl.addEventListener('click', (e) => {
+  e.preventDefault();
+  enterBox(gateArticle ? gateArticle.url : '');
+});
 
 $('#tab-login').addEventListener('click', () => switchTab('login'));
 $('#tab-register').addEventListener('click', () => switchTab('register'));
@@ -248,7 +338,7 @@ $('#login-form').addEventListener('submit', async (e) => {
       body: JSON.stringify({ loginId: $('#login-id').value, password: $('#login-pw').value }),
     });
     $('#login-pw').value = '';
-    showBox(body.user);
+    showGate(body.user);
     await loadSubs();
   } catch (err) {
     setAuthMessage(err.message);
@@ -277,7 +367,7 @@ $('#register-form').addEventListener('submit', async (e) => {
       }),
     });
     $('#register-form').reset();
-    showBox(body.user);
+    showGate(body.user);
     toast('계정을 만들었습니다. 이제 응모 내역을 기록할 수 있어요.');
     await loadSubs();
   } catch (err) {
@@ -566,7 +656,13 @@ $('#new-sub').addEventListener('click', () => openForm(null));
   const loginMessage = takeLoginMessage();
   try {
     const body = await api('/api/auth/me');
-    showBox(body.user);
+    if (body.gatePassed) {
+      state.gatePassed = true;
+      showBox(body.user);
+    } else {
+      showGate(body.user);
+      if (window.EventPickAuth) window.EventPickAuth.setUser(body.user);
+    }
     await loadSubs();
     if (loginMessage) toast(loginMessage);
   } catch (err) {

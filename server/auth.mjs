@@ -2,7 +2,10 @@
 // HttpOnly; Secure; SameSite=Lax 쿠키로만 주고받습니다.
 
 export const SESSION_COOKIE = 'ep_session';
-export const SESSION_TTL = 60 * 60 * 24 * 14; // 14일
+// 세션은 로그인 후 정확히 1시간(3,600초) 뒤 만료됩니다. 쿠키·KV TTL·레코드의 expiresAt 이 모두 같은 값을 씁니다.
+export const SESSION_TTL = 60 * 60; // 1시간 (초)
+export const SESSION_TTL_MS = SESSION_TTL * 1000;
+export const KV_MIN_TTL = 60; // Cloudflare KV expirationTtl 최소값(초)
 // Cloudflare Workers 무료 플랜은 요청당 CPU 10ms입니다. PBKDF2 반복은 그 안에 들어가도록 25,000회로 두고,
 // AUTH_SECRET으로 비밀번호를 한 번 더 감싸(pepper) 오프라인 대입 공격에 비밀키가 필요하게 했습니다.
 const PBKDF2_ITERATIONS = 25000;
@@ -363,9 +366,15 @@ async function sessionKey(token, secret) {
   return `sess:${await hmacHex(secret, token)}`;
 }
 
-export async function createSession(store, userId, secret) {
+export async function createSession(store, userId, secret, now = Date.now()) {
   const token = randomToken();
-  await store.put(await sessionKey(token, secret), { userId, createdAt: new Date().toISOString() }, { expirationTtl: SESSION_TTL });
+  const expiresAt = now + SESSION_TTL_MS;
+  // 쿠키 Max-Age·KV TTL 모두 3,600초. 레코드의 expiresAt 검사로 1시간 정각에 정확히 끊습니다.
+  await store.put(await sessionKey(token, secret), {
+    userId,
+    createdAt: new Date(now).toISOString(),
+    expiresAt,
+  }, { expirationTtl: SESSION_TTL });
   return token;
 }
 
@@ -373,14 +382,49 @@ export async function destroySession(store, token, secret) {
   if (token) await store.del(await sessionKey(token, secret));
 }
 
-export async function sessionUser(request, store, secret) {
-  const { readCookie } = await import('./http.mjs');
-  const token = readCookie(request, SESSION_COOKIE);
+/** 세션 키·레코드를 읽고 1시간 만료를 검사합니다(만료됐으면 키를 지우고 null). */
+async function readSession(store, token, secret, now = Date.now()) {
   if (!token) return null;
-  const session = await store.get(await sessionKey(token, secret));
+  const key = await sessionKey(token, secret);
+  const session = await store.get(key);
   if (!session || !session.userId) return null;
-  const user = await store.get(`user:${session.userId}`);
+  // expiresAt 이 없던 옛 세션은 만들어진 때로부터 1시간 뒤 만료된 것으로 봅니다.
+  const createdAtMs = Date.parse(session.createdAt || '');
+  const expiresAt = Number(session.expiresAt) || (Number.isFinite(createdAtMs) ? createdAtMs + SESSION_TTL_MS : 0);
+  if (!expiresAt || now >= expiresAt) {
+    try { await store.del(key); } catch (e) { /* 만료 세션 정리 실패는 무시합니다 */ }
+    return null;
+  }
+  return { key, session, expiresAt };
+}
+
+export async function sessionUser(request, store, secret, now = Date.now()) {
+  const { readCookie } = await import('./http.mjs');
+  const found = await readSession(store, readCookie(request, SESSION_COOKIE), secret, now);
+  if (!found) return null;
+  const user = await store.get(`user:${found.session.userId}`);
   return user || null;
+}
+
+/**
+ * 이 세션이 '뉴스픽 기사 보고 입장' 게이트를 통과했는지.
+ * 세션 KV 레코드에 gateAt 이 남아 있으면 통과 — 세션은 매일 자정에 만료되므로
+ * 다음 날 새로 로그인하면 다시 게이트가 뜽니다.
+ */
+export async function sessionGatePassed(request, store, secret, now = Date.now()) {
+  const { readCookie } = await import('./http.mjs');
+  const found = await readSession(store, readCookie(request, SESSION_COOKIE), secret, now);
+  return Boolean(found && found.session.gateAt);
+}
+
+/** 게이트 통과 표시 — 세션 남은 시간(자정까지)만큼만 저장 */
+export async function markSessionGate(request, store, secret, now = Date.now()) {
+  const { readCookie } = await import('./http.mjs');
+  const found = await readSession(store, readCookie(request, SESSION_COOKIE), secret, now);
+  if (!found) return false;
+  const ttl = Math.max(KV_MIN_TTL, Math.ceil((found.expiresAt - now) / 1000));
+  await store.put(found.key, { ...found.session, gateAt: new Date(now).toISOString() }, { expirationTtl: ttl });
+  return true;
 }
 
 /* ---------- 로그인 시도 제한 ---------- */

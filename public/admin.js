@@ -1,4 +1,4 @@
-import { escapeHtml } from '/lib.mjs';
+import { escapeHtml } from '/lib.mjs?v=3afd4edd86';
 
 const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];

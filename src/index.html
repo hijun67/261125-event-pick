@@ -90,102 +90,105 @@
   </section>
 
   <section class="filters" aria-label="검색과 필터">
-    <div class="search-row">
-      <label class="sr-only" for="q">키워드 검색</label>
-      <div class="search-box">
-        <span class="search-icon" aria-hidden="true">⌕</span>
-        <input id="q" type="search" placeholder="제목·주최·경품·단계로 검색 (예: 상품권, 서울, 초성퀴즈)" autocomplete="off" />
-        <button type="button" class="clear-btn" id="clear-q" aria-label="검색어 지우기" hidden>✕</button>
-      </div>
-      <label class="sort-label" for="sort">정렬
-        <select id="sort">
-          <option value="deadline" selected>마감임박순</option>
-          <option value="recent">최신등록순</option>
-        </select>
-      </label>
-    </div>
-
-    <div class="quick-row">
-      <button type="button" class="quick-chip" id="quick-free" aria-pressed="false" title="구매·결제 없이 응모하는 추첨·퀴즈·설문·이벤트만 모아 봅니다. 작품 공모전은 '응모 형태 → 공모·제출'에서 볼 수 있습니다.">
-        <span aria-hidden="true">🎁</span> 무료 추첨·응모만
-        <b class="quick-count" id="quick-free-count">0</b>
-      </button>
-      <p class="quick-note">유료 구매·할인 행사는 빼고, 응모만 하면 되는 것만</p>
-    </div>
-
-    <button type="button" class="filter-toggle" id="filter-toggle" aria-expanded="false" aria-controls="filter-groups">
-      <span aria-hidden="true">☰</span> <span>필터</span>
+    <button type="button" class="filter-panel-toggle" id="filter-panel-toggle" aria-expanded="false" aria-controls="filter-panel">
+      <span class="fpt-icon" id="filter-panel-icon" aria-hidden="true">🔍</span>
+      <span class="fpt-text" id="filter-panel-label">검색·필터 펼치기</span>
       <b class="filter-badge" id="filter-badge" hidden>0</b>
-      <span class="filter-chev" aria-hidden="true">▾</span>
+      <span class="fpt-chev" aria-hidden="true">▾</span>
     </button>
 
-    <div class="filter-groups" id="filter-groups">
-      <div class="fgroup">
-        <span class="flabel">주최</span>
-        <div class="pills" role="group" aria-label="주최 구분" data-group="category">
-          <button type="button" class="pill is-on" data-value="전체">전체</button>
-          <button type="button" class="pill" data-value="정부·지자체">정부·지자체</button>
-          <button type="button" class="pill" data-value="공공기관">공공기관</button>
-          <button type="button" class="pill" data-value="기업">기업</button>
+    <div class="filter-panel" id="filter-panel" hidden>
+      <div class="search-row">
+        <label class="sr-only" for="q">키워드 검색</label>
+        <div class="search-box">
+          <span class="search-icon" aria-hidden="true">⌕</span>
+          <input id="q" type="search" placeholder="제목·주최·경품·단계로 검색 (예: 상품권, 서울, 초성퀴즈)" autocomplete="off" />
+          <button type="button" class="clear-btn" id="clear-q" aria-label="검색어 지우기" hidden>✕</button>
         </div>
+        <label class="sort-label" for="sort">정렬
+          <select id="sort">
+            <option value="deadline" selected>마감임박순</option>
+            <option value="recent">최신등록순</option>
+          </select>
+        </label>
       </div>
-      <div class="fgroup">
-        <span class="flabel">응모 형태</span>
-        <div class="pills" role="group" aria-label="응모 형태" data-group="entry">
-          <button type="button" class="pill is-on" data-value="전체">전체</button>
-          <button type="button" class="pill" data-value="단순응모">단순응모</button>
-          <button type="button" class="pill" data-value="설문·투표">설문·투표</button>
-          <button type="button" class="pill" data-value="퀴즈·퍼즐">퀴즈·퍼즐</button>
-          <button type="button" class="pill" data-value="댓글·참여인증">댓글·참여인증</button>
-          <button type="button" class="pill" data-value="공모·제출">공모·제출</button>
+
+      <div class="quick-row">
+        <button type="button" class="quick-chip" id="quick-free" aria-pressed="false" title="구매·결제 없이 응모하는 추첨·퀴즈·설문·이벤트만 모아 봅니다. 작품 공모전은 '응모 형태 → 공모·제출'에서 볼 수 있습니다.">
+          <span aria-hidden="true">🎁</span> 무료 추첨·응모만
+          <b class="quick-count" id="quick-free-count">0</b>
+        </button>
+        <p class="quick-note">유료 구매·할인 행사는 빼고, 응모만 하면 되는 것만</p>
+      </div>
+
+      <div class="filter-groups" id="filter-groups">
+        <div class="fgroup">
+          <span class="flabel">주최</span>
+          <div class="pills" role="group" aria-label="주최 구분" data-group="category">
+            <button type="button" class="pill is-on" data-value="전체">전체</button>
+            <button type="button" class="pill" data-value="정부·지자체">정부·지자체</button>
+            <button type="button" class="pill" data-value="공공기관">공공기관</button>
+            <button type="button" class="pill" data-value="기업">기업</button>
+          </div>
         </div>
-      </div>
-      <div class="fgroup">
-        <span class="flabel">응모 채널</span>
-        <div class="pills" role="group" aria-label="응모 채널" data-group="channel">
-          <button type="button" class="pill is-on" data-value="전체">전체</button>
-          <button type="button" class="pill" data-value="웹사이트·폼">웹사이트·폼</button>
-          <button type="button" class="pill" data-value="유튜브">유튜브</button>
-          <button type="button" class="pill" data-value="인스타그램">인스타그램</button>
-          <button type="button" class="pill" data-value="블로그">블로그</button>
-          <button type="button" class="pill" data-value="앱·기타">앱·기타</button>
+        <div class="fgroup">
+          <span class="flabel">응모 형태</span>
+          <div class="pills" role="group" aria-label="응모 형태" data-group="entry">
+            <button type="button" class="pill is-on" data-value="전체">전체</button>
+            <button type="button" class="pill" data-value="단순응모">단순응모</button>
+            <button type="button" class="pill" data-value="설문·투표">설문·투표</button>
+            <button type="button" class="pill" data-value="퀴즈·퍼즐">퀴즈·퍼즐</button>
+            <button type="button" class="pill" data-value="댓글·참여인증">댓글·참여인증</button>
+            <button type="button" class="pill" data-value="공모·제출">공모·제출</button>
+          </div>
         </div>
-      </div>
-      <div class="fgroup">
-        <span class="flabel">경품 유형</span>
-        <div class="pills" role="group" aria-label="경품 유형" data-group="prize">
-          <button type="button" class="pill is-on" data-value="전체">전체</button>
-          <button type="button" class="pill" data-value="상품권·페이">상품권·페이</button>
-          <button type="button" class="pill" data-value="기프티콘">기프티콘</button>
-          <button type="button" class="pill" data-value="현물·전자기기">현물·전자기기</button>
-          <button type="button" class="pill" data-value="상금·시상">상금·시상</button>
+        <div class="fgroup">
+          <span class="flabel">응모 채널</span>
+          <div class="pills" role="group" aria-label="응모 채널" data-group="channel">
+            <button type="button" class="pill is-on" data-value="전체">전체</button>
+            <button type="button" class="pill" data-value="웹사이트·폼">웹사이트·폼</button>
+            <button type="button" class="pill" data-value="유튜브">유튜브</button>
+            <button type="button" class="pill" data-value="인스타그램">인스타그램</button>
+            <button type="button" class="pill" data-value="블로그">블로그</button>
+            <button type="button" class="pill" data-value="앱·기타">앱·기타</button>
+          </div>
         </div>
-      </div>
-      <div class="fgroup">
-        <span class="flabel">당첨 규모</span>
-        <div class="pills" role="group" aria-label="당첨 규모" data-group="scale">
-          <button type="button" class="pill is-on" data-value="전체">전체</button>
-          <button type="button" class="pill" data-value="~30명">소수정예 (~30명)</button>
-          <button type="button" class="pill" data-value="31~99명">31~99명</button>
-          <button type="button" class="pill" data-value="100명+">대량 (100명+)</button>
+        <div class="fgroup">
+          <span class="flabel">경품 유형</span>
+          <div class="pills" role="group" aria-label="경품 유형" data-group="prize">
+            <button type="button" class="pill is-on" data-value="전체">전체</button>
+            <button type="button" class="pill" data-value="상품권·페이">상품권·페이</button>
+            <button type="button" class="pill" data-value="기프티콘">기프티콘</button>
+            <button type="button" class="pill" data-value="현물·전자기기">현물·전자기기</button>
+            <button type="button" class="pill" data-value="상금·시상">상금·시상</button>
+          </div>
         </div>
-      </div>
-      <div class="fgroup">
-        <span class="flabel">참여 난이도</span>
-        <div class="pills" role="group" aria-label="참여 난이도" data-group="difficulty">
-          <button type="button" class="pill is-on" data-value="전체">전체</button>
-          <button type="button" class="pill" data-value="1분 간편">1분 간편</button>
-          <button type="button" class="pill" data-value="퀴즈·설문">퀴즈·설문</button>
-          <button type="button" class="pill" data-value="인증·공모">인증·공모</button>
+        <div class="fgroup">
+          <span class="flabel">당첨 규모</span>
+          <div class="pills" role="group" aria-label="당첨 규모" data-group="scale">
+            <button type="button" class="pill is-on" data-value="전체">전체</button>
+            <button type="button" class="pill" data-value="~30명">소수정예 (~30명)</button>
+            <button type="button" class="pill" data-value="31~99명">31~99명</button>
+            <button type="button" class="pill" data-value="100명+">대량 (100명+)</button>
+          </div>
         </div>
-      </div>
-      <div class="fgroup">
-        <span class="flabel">상태</span>
-        <div class="pills" role="group" aria-label="상태" data-group="status">
-          <button type="button" class="pill is-on" data-value="전체">전체</button>
-          <button type="button" class="pill" data-value="진행중">진행중</button>
-          <button type="button" class="pill" data-value="마감임박">마감임박 D-7</button>
-          <button type="button" class="pill" data-value="내 찜·참여완료"><span aria-hidden="true">♥</span> 내 찜·참여완료</button>
+        <div class="fgroup">
+          <span class="flabel">참여 난이도</span>
+          <div class="pills" role="group" aria-label="참여 난이도" data-group="difficulty">
+            <button type="button" class="pill is-on" data-value="전체">전체</button>
+            <button type="button" class="pill" data-value="1분 간편">1분 간편</button>
+            <button type="button" class="pill" data-value="퀴즈·설문">퀴즈·설문</button>
+            <button type="button" class="pill" data-value="인증·공모">인증·공모</button>
+          </div>
+        </div>
+        <div class="fgroup">
+          <span class="flabel">상태</span>
+          <div class="pills" role="group" aria-label="상태" data-group="status">
+            <button type="button" class="pill is-on" data-value="전체">전체</button>
+            <button type="button" class="pill" data-value="진행중">진행중</button>
+            <button type="button" class="pill" data-value="마감임박">마감임박 D-7</button>
+            <button type="button" class="pill" data-value="내 찜·참여완료"><span aria-hidden="true">♥</span> 내 찜·참여완료</button>
+          </div>
         </div>
       </div>
     </div>

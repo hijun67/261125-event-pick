@@ -2,6 +2,7 @@
 // data/events.json → public/ 정적 사이트 (목록·상세 페이지·sitemap·robots)
 import fs from 'node:fs';
 import path from 'node:path';
+import crypto from 'node:crypto';
 import {
   dday, statusOf, ddayLabel, fmtPeriod, fmtDate, escapeHtml, entryTypeOf, prizeTypeOf, winnersOf, announceOf, stepsOf, summarize,
   channelOf, difficultyOf, costOf, isFreeEntry,
@@ -258,5 +259,30 @@ fs.writeFileSync(path.join(PUB, 'robots.txt'), `User-agent: *\nAllow: /\nDisallo
 /* Cloudflare Pages 설정 (정적 사이트, 클린 URL) */
 fs.writeFileSync(path.join(PUB, '_headers'), `/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  X-Frame-Options: SAMEORIGIN\n\n/data/*\n  Cache-Control: public, max-age=300\n\n/ads.txt\n  Content-Type: text/plain; charset=utf-8\n  Cache-Control: public, max-age=3600\n\n/robots.txt\n  Content-Type: text/plain; charset=utf-8\n\n/sitemap.xml\n  Content-Type: application/xml; charset=utf-8\n\n/mybox*\n  X-Robots-Tag: noindex, nofollow\n  Cache-Control: no-store\n\n/admin*\n  X-Robots-Tag: noindex, nofollow\n  Cache-Control: no-store\n`);
 
-console.log(`빌드 완료 — 이벤트 ${events.length}건(마감임박 ${stats.soon}건, 공모전 ${stats.contest}건) · 상세 페이지 ${events.length}개 · sitemap ${urls.length}개 URL`);
+/* 정적 자산 캐시 무효화 — 배포할 때마다 CSS·JS 주소에 내용 해시(?v=)를 붙입니다.
+   Cloudflare Pages 기본 캐시(max-age 4시간) 때문에 바뀐 스타일·스크립트가 늦게 반영되는 것을 막습니다. */
+const ASSET_FILES = ['style.css', 'auth-header.js', 'app.js', 'mybox.js', 'admin.js', 'newsletter.js', 'ads.js', 'partner.js', 'site.js', 'lib.mjs'];
+const assetHash = crypto.createHash('sha256');
+for (const f of ASSET_FILES) assetHash.update(fs.readFileSync(path.join(PUB, f)));
+const ASSET_V = assetHash.digest('hex').slice(0, 10);
+const assetRe = new RegExp(`(["'])/(${ASSET_FILES.map((f) => f.replace('.', '\\.')).join('|')})\\1`, 'g');
+const stampAssets = (html) => html.replace(assetRe, (m, q, f) => `${q}/${f}?v=${ASSET_V}${q}`);
+// ES 모듈 안의 import 도 같은 해시를 답니다(ex: import ... from '/lib.mjs').
+for (const f of ASSET_FILES.filter((x) => x.endsWith('.js'))) {
+  const file = path.join(PUB, f);
+  const js = fs.readFileSync(file, 'utf8');
+  const next = js.replace(/(from\s+["'])\/([\w.-]+\.(?:js|mjs))(["'])/g, (m, a, dep, b) => `${a}/${dep}?v=${ASSET_V}${b}`);
+  if (next !== js) fs.writeFileSync(file, next);
+}
+const stampTargets = [
+  ...fs.readdirSync(PUB).filter((f) => f.endsWith('.html')).map((f) => path.join(PUB, f)),
+  ...fs.readdirSync(path.join(PUB, 'e')).filter((f) => f.endsWith('.html')).map((f) => path.join(PUB, 'e', f)),
+];
+for (const file of stampTargets) {
+  const html = fs.readFileSync(file, 'utf8');
+  const next = stampAssets(html);
+  if (next !== html) fs.writeFileSync(file, next);
+}
+
+console.log(`빌드 완료 — 이벤트 ${events.length}건(마감임박 ${stats.soon}건, 공모전 ${stats.contest}건) · 상세 페이지 ${events.length}개 · sitemap ${urls.length}개 URL (자산 v=${ASSET_V})`);
 console.log(`기준일 ${today} · 사이트 ${SITE}`);

@@ -7,8 +7,8 @@ import {
 } from './http.mjs';
 import {
   SESSION_COOKIE, checkLoginRate, clearLoginFailures, createSession, createUser, destroySession,
-  findUserByLogin, isPasswordAccount, normalizeLogin, noteLoginFailure, publicUser, secretOf, sessionMaxAge, sessionUser,
-  setUserPassword, storeOf, validateNewPassword, validateRegistration, verifyPassword,
+  findUserByLogin, isPasswordAccount, markSessionGate, normalizeLogin, noteLoginFailure, publicUser, secretOf,
+  sessionGatePassed, sessionMaxAge, sessionUser, setUserPassword, storeOf, validateNewPassword, validateRegistration, verifyPassword,
 } from './auth.mjs';
 import {
   createForUser, deleteForUser, getForUser, imageForUser, listForUser, updateForUser,
@@ -87,8 +87,20 @@ export const logout = guard(async (ctx) => {
 /* ---------- /api/auth/me ---------- */
 
 export const me = guard(async (ctx) => {
-  const { user } = await requireUser(ctx);
-  return json({ ok: true, user: publicUser(user, ctx.env) });
+  const { user, store, secret } = await requireUser(ctx);
+  const gatePassed = await sessionGatePassed(ctx.request, store, secret);
+  return json({ ok: true, user: publicUser(user, ctx.env), gatePassed });
+});
+
+/* ---------- /api/auth/gate ---------- */
+
+// `오늘의 추천 이슈(뉴스픽) 보고 입장` 게이트 통과 표시. 세션 레코드에 남기며, 세션이 자정에 만료되면 함께 사라집니다.
+export const gate = guard(async (ctx) => {
+  assertSameOrigin(ctx.request);
+  const { store, secret } = await requireUser(ctx);
+  const marked = await markSessionGate(ctx.request, store, secret);
+  if (!marked) throw new ApiError(401, 'unauthorized', '로그인이 필요합니다.');
+  return json({ ok: true, gatePassed: true });
 });
 
 /* ---------- /api/auth/change-password ---------- */

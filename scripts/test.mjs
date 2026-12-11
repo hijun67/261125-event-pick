@@ -15,7 +15,7 @@ import {
   parseTalkDaegu, parseTfoodNotice, parseKmaEvent, parseStampEvent, parseAcrcSurvey, parseGoodPriceNotice, periodFromText, enrichNotice,
 } from './collect.mjs';
 import {
-  register as apiRegister, login as apiLogin, logout as apiLogout, me as apiMe, changePassword as apiChangePassword,
+  register as apiRegister, login as apiLogin, logout as apiLogout, me as apiMe, changePassword as apiChangePassword, gate as apiGate,
   listSubmissions as apiList, createSubmission as apiCreate, readSubmission as apiRead,
   patchSubmission as apiPatch, removeSubmission as apiRemove, submissionImage as apiImage,
 } from '../server/api.mjs';
@@ -28,7 +28,7 @@ import {
 import {
   startOAuth, oauthCallback, providerStatus, parseStateCookie, STATE_COOKIE,
 } from '../server/oauth.mjs';
-import { verifyPassword as verifyPasswordWith } from '../server/auth.mjs';
+import { verifyPassword as verifyPasswordWith, SESSION_TTL, SESSION_TTL_MS } from '../server/auth.mjs';
 import {
   subscribe as apiNlSubscribe, unsubscribe as apiNlUnsubscribe,
   adminNewsletterSubscribers as apiAdminNl, adminNewsletterDelete as apiAdminNlDelete,
@@ -398,7 +398,9 @@ ok('목록에 토스트 알림 영역', indexHtml.includes('id="toast"'));
 ok('목록에 🎁 무료 추첨·응모 원클릭 필터', indexHtml.includes('id="quick-free"') && indexHtml.includes('무료 추첨·응모만') && indexHtml.includes('aria-pressed="false"'));
 ok('무료 필터 개수 표시 자리', indexHtml.includes('id="quick-free-count"') && indexHtml.includes('quick-note'));
 ok('무료 필터 스크립트·스타일 연결', fs.readFileSync(path.join(pub, 'app.js'), 'utf8').includes('quick-free') && fs.readFileSync(path.join(pub, 'lib.mjs'), 'utf8').includes('isFreeEntry') && fs.readFileSync(path.join(pub, 'style.css'), 'utf8').includes('.quick-chip'));
-ok('목록에 모바일 필터 접기 버튼', indexHtml.includes('id="filter-toggle"') && indexHtml.includes('id="filter-groups"') && indexHtml.includes('id="filter-badge"'));
+ok('검색·필터 패널은 첫 진입 시 접힌 상태 + 펼치기 바', indexHtml.includes('id="filter-panel-toggle"') && /id="filter-panel"[^>]*\shidden/.test(indexHtml) && indexHtml.includes('검색·필터 펼치기') && indexHtml.includes('aria-expanded="false"'));
+ok('펼치기 바 스크립트·스타일 연결', fs.readFileSync(path.join(pub, 'app.js'), 'utf8').includes('filter-panel-toggle') && fs.readFileSync(path.join(pub, 'style.css'), 'utf8').includes('.filter-panel-toggle') && !indexHtml.includes('id="filter-toggle"'));
+ok('정적 자산에 배포 해시(?v=) 붙어 캐시가 바로 갱신됨', /\/style\.css\?v=[a-f0-9]{10}/.test(indexHtml) && /\/app\.js\?v=[a-f0-9]{10}/.test(indexHtml) && /\/style\.css\?v=[a-f0-9]{10}/.test(fs.readFileSync(path.join(pub, 'mybox.html'), 'utf8')) && /from '\/lib\.mjs\?v=[a-f0-9]{10}'/.test(fs.readFileSync(path.join(pub, 'app.js'), 'utf8')));
 ok('목록에 정렬 선택', indexHtml.includes('id="sort"') && indexHtml.includes('마감임박순') && indexHtml.includes('최신등록순'));
 ok('목록에 보기 전환·테마 토글', indexHtml.includes('data-view="list"') && indexHtml.includes('id="theme-toggle"'));
 ok('목록에 D-3 하이라이트 영역', indexHtml.includes('id="spot-strip"') && indexHtml.includes('3일 안에 마감'));
@@ -535,6 +537,57 @@ const clearCookie = res.headers.get('set-cookie') || '';
 ok('로그아웃 → 쿠키 만료', res.status === 200 && /Max-Age=0/.test(clearCookie), clearCookie);
 res = await context(apiMe, 'GET', '/api/auth/me', { token: token2, origin: null });
 ok('로그아웃한 토큰 재사용 → 401', res.status === 401, String(res.status));
+
+/* 5-3-1. 세션은 로그인 후 1시간(3,600초)으로 제한 */
+ok('SESSION_TTL = 3,600초(1시간)', SESSION_TTL === 3600 && SESSION_TTL_MS === 3600000);
+for (const k of [...kv.map.keys()]) if (k.startsWith('sess:')) kv.map.delete(k);
+const loginAt = Date.now();
+res = await context(apiLogin, 'POST', '/api/auth/login', { body: { loginId: 'tester1', password: 'Passw0rd!2345' } });
+const hourToken = tokenOf(res);
+const hourCookie = res.headers.get('set-cookie') || '';
+const cookieMaxAge = Number((hourCookie.match(/Max-Age=(\d+)/) || [])[1]);
+ok('세션 쿠키 Max-Age = 3600', cookieMaxAge === 3600, `${cookieMaxAge}`);
+const hourRec = [...kv.map.entries()].filter(([k]) => k.startsWith('sess:')).map(([, v]) => JSON.parse(v));
+ok('세션 레코드에 1시간 뒤 만료 시각(expiresAt) 저장', hourRec.length === 1 && Math.abs(hourRec[0].expiresAt - (loginAt + SESSION_TTL_MS)) < 5000, JSON.stringify(hourRec));
+res = await context(apiMe, 'GET', '/api/auth/me', { token: hourToken, origin: null });
+ok('1시간 안의 세션은 유효', res.status === 200, String(res.status));
+// 1시간이 지난 상황: expiresAt 을 과거로 바꾸면 그 세션은 즉시 무효.
+const [sessKey] = [...kv.map.keys()].filter((k) => k.startsWith('sess:'));
+kv.map.set(sessKey, JSON.stringify({ ...JSON.parse(kv.map.get(sessKey)), expiresAt: Date.now() - 1000 }));
+res = await context(apiMe, 'GET', '/api/auth/me', { token: hourToken, origin: null });
+ok('1시간이 지난 세션 → 401', res.status === 401, String(res.status));
+ok('만료된 세션 키는 KV에서 삭제', !kv.map.has(sessKey));
+// 옛 형식(expiresAt 없음) 세션: 만들어진 지 1시간이 지났으면 무효
+for (const k of [...kv.map.keys()]) if (k.startsWith('sess:')) kv.map.delete(k);
+res = await context(apiLogin, 'POST', '/api/auth/login', { body: { loginId: 'tester1', password: 'Passw0rd!2345' } });
+const legacyToken = tokenOf(res);
+const [legacyKey] = [...kv.map.keys()].filter((k) => k.startsWith('sess:'));
+kv.map.set(legacyKey, JSON.stringify({ userId: JSON.parse(kv.map.get(legacyKey)).userId, createdAt: new Date(Date.now() - 7200 * 1000).toISOString() }));
+res = await context(apiMe, 'GET', '/api/auth/me', { token: legacyToken, origin: null });
+ok('expiresAt 없는 옛 세션 레코드도 1시간 뒤 만료', res.status === 401, String(res.status));
+
+/* 5-3-2. 뉴스픽 기사 보고 입장 게이트 — 세션당 1회 */
+for (const k of [...kv.map.keys()]) if (k.startsWith('sess:')) kv.map.delete(k);
+res = await context(apiLogin, 'POST', '/api/auth/login', { body: { loginId: 'tester1', password: 'Passw0rd!2345' } });
+const gateToken = tokenOf(res);
+res = await context(apiMe, 'GET', '/api/auth/me', { token: gateToken, origin: null });
+payload = await res.json();
+ok('로그인 직후 gatePassed=false (게이트 표시)', res.status === 200 && payload.gatePassed === false, JSON.stringify({ status: res.status, gatePassed: payload.gatePassed }));
+res = await context(apiGate, 'POST', '/api/auth/gate');
+ok('비로그인 게이트 저장 → 401', res.status === 401, String(res.status));
+res = await context(apiGate, 'POST', '/api/auth/gate', { token: gateToken, origin: 'https://evil.example' });
+ok('다른 출처 게이트 저장 → 403', res.status === 403, String(res.status));
+res = await context(apiGate, 'POST', '/api/auth/gate', { token: gateToken });
+payload = await res.json();
+ok('게이트 통과 저장 → 200 gatePassed=true', res.status === 200 && payload.gatePassed === true, `${res.status} ${JSON.stringify(payload)}`);
+res = await context(apiMe, 'GET', '/api/auth/me', { token: gateToken, origin: null });
+ok('게이트 통과한 세션은 me.gatePassed=true', (await res.json()).gatePassed === true);
+res = await context(apiLogin, 'POST', '/api/auth/login', { body: { loginId: 'tester1', password: 'Passw0rd!2345' } });
+const gateToken2 = tokenOf(res);
+res = await context(apiMe, 'GET', '/api/auth/me', { token: gateToken2, origin: null });
+ok('새 로그인(새 세션)은 게이트 다시 표시', (await res.json()).gatePassed === false);
+const gateRec = [...kv.map.entries()].filter(([k]) => k.startsWith('sess:')).map(([, v]) => JSON.parse(v)).filter((s) => s.gateAt);
+ok('게이트 통과 시각이 세션 레코드에 남고 만료 시각 유지', gateRec.length === 1 && !!gateRec[0].gateAt && gateRec[0].expiresAt > Date.now() && gateRec[0].expiresAt <= Date.now() + SESSION_TTL_MS, JSON.stringify(gateRec));
 res = await context(apiRegister, 'POST', '/api/auth/register', { body: { loginId: 'ratelimit', password: 'Passw0rd!2345', name: '제한' } });
 const rlToken = tokenOf(res);
 ok('로그인 제한 테스트 계정 생성', !!rlToken);
@@ -624,7 +677,7 @@ const scanTargets = [
   'server/newsletter.mjs',
   'functions/_middleware.js', 'functions/api/auth/register.js', 'functions/api/auth/login.js',
   'functions/api/auth/logout.js', 'functions/api/auth/me.js', 'functions/api/auth/providers.js',
-  'functions/api/auth/change-password.js',
+  'functions/api/auth/change-password.js', 'functions/api/auth/gate.js',
   'functions/api/auth/google.js', 'functions/api/auth/naver.js', 'functions/api/auth/kakao.js',
   'functions/api/auth/callback/google.js', 'functions/api/auth/callback/naver.js', 'functions/api/auth/callback/kakao.js',
   'functions/api/newsletter/subscribe.js', 'functions/api/newsletter/unsubscribe.js',
@@ -646,6 +699,9 @@ ok('public/mybox.html 생성', fs.existsSync(path.join(pub, 'mybox.html')));
 ok('public/mybox.js 생성', fs.existsSync(path.join(pub, 'mybox.js')));
 ok('내 응모함 페이지 noindex', myboxHtml.includes('noindex'));
 ok('내 응모함 로그인·목록 UI', myboxHtml.includes('id="login-form"') && myboxHtml.includes('id="subs"') && myboxHtml.includes('id="sub-form"') && myboxHtml.includes('/mybox.js'));
+ok('입장 게이트 UI — 제휴·뉴스픽 고지·기사 버튼', myboxHtml.includes('id="gate-view"') && myboxHtml.includes('제휴 · 뉴스픽') && myboxHtml.includes('뉴스픽 기사 보고 입장하기') && myboxHtml.includes('id="gate-article"'));
+ok('입장 게이트는 첫 진입에 숨김', /id="gate-view"[^>]*\shidden/.test(myboxHtml));
+ok('내 응모함 스크립트가 게이트 API·파트너 기사 사용', (() => { const js = fs.readFileSync(path.join(pub, 'mybox.js'), 'utf8'); return js.includes('/api/auth/gate') && js.includes('/api/partner/news') && js.includes('window.open'); })());
 ok('내 응모함은 sitemap에 없음', !sitemap.includes('/mybox'));
 ok('목록 상단에 내 응모함 링크', indexHtml.includes('href="/mybox"'));
 ok('_headers에 내 응모함 noindex', /\/mybox\*[\s\S]*X-Robots-Tag: noindex/.test(fs.readFileSync(path.join(pub, '_headers'), 'utf8')));
@@ -981,7 +1037,7 @@ ok('카드 HTML: 배지·새 창·스폰서 표시', cardHtml.includes('추천 �
 ok('카드 HTML: pn=661 링크·이스케이프', cardHtml.includes('pn=661') && cardHtml.includes('&lt;b&gt;') && !cardHtml.includes('<b>제목</b>'));
 ok('카드 HTML: 뉴스픽 아닌 링크는 그리지 않음', partnerUi.partnerCardHtml({ title: '충분히 긴 제목입니다', url: 'https://example.com/x' }) === '');
 ok('파트너 API·클라이언트 파일 배포본 포함', fs.existsSync(path.join(ROOT, 'functions/api/partner/news.js')) && fs.existsSync(path.join(pub, 'partner.js')));
-ok('목록 스크립트가 카드 모듈·API 사용', fs.readFileSync(path.join(pub, 'app.js'), 'utf8').includes("'/partner.js'") && fs.readFileSync(path.join(pub, 'partner.js'), 'utf8').includes('/api/partner/news'));
+ok('목록 스크립트가 카드 모듈·API 사용', /['"]\/partner\.js(\?v=[a-f0-9]+)?['"]/.test(fs.readFileSync(path.join(pub, 'app.js'), 'utf8')) && fs.readFileSync(path.join(pub, 'partner.js'), 'utf8').includes('/api/partner/news'));
 ok('카드 스타일·제휴 고지 포함', fs.readFileSync(path.join(pub, 'style.css'), 'utf8').includes('.pn-card') && indexHtml.includes('뉴스픽 파트너스 제휴 링크') && fs.readFileSync(path.join(pub, 'about.html'), 'utf8').includes('추천 이슈'));
 ok('카드가 이벤트 필터·검색 로직을 건드리지 않음', !fs.readFileSync(path.join(pub, 'partner.js'), 'utf8').includes('filterEvents'));
 

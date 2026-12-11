@@ -56,6 +56,22 @@
     </ul>
   </section>
 
+  <section id="gate-view" class="gate-card" hidden aria-labelledby="gate-title">
+    <p class="eyebrow">입장 전 잠깐 · 제휴 콘텐츠</p>
+    <h2 id="gate-title">📰 오늘의 추천 이슈를 확인하고 내 응모함에 입장해 주세요</h2>
+    <p class="gate-desc">뉴스픽 파트너스 추천 기사 1건을 보고 오시면 내 응모함이 열립니다. 기사는 새 탭에서 열립니다.</p>
+    <a class="gate-article" id="gate-article" href="#" target="_blank" rel="noopener noreferrer sponsored" hidden>
+      <img class="gate-thumb" id="gate-image" alt="" loading="lazy" hidden referrerpolicy="no-referrer" />
+      <span class="gate-body">
+        <span class="gate-source">제휴 · 뉴스픽</span>
+        <b class="gate-article-title" id="gate-article-title"></b>
+        <span class="gate-article-summary" id="gate-article-summary" hidden></span>
+      </span>
+    </a>
+    <button type="button" class="btn btn-primary gate-btn" id="gate-enter" disabled>뉴스픽 기사 보고 입장하기</button>
+    <p class="gate-note" id="gate-msg" role="status" aria-live="polite">추천 이슈를 불러오는 중…</p>
+  </section>
+
   <section id="auth-view" class="auth-card" hidden aria-label="로그인 또는 회원가입">
     <div class="social-login" role="group" aria-label="소셜 로그인·회원가입">
       <a class="social-btn google" data-provider="google" href="/api/auth/google?next=/mybox">

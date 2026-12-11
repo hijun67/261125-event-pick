@@ -1,9 +1,9 @@
 import {
   filterEvents, sortEvents, hotEvents, summarize, renderCard, renderRow, renderSpot, renderDetail,
   icsFor, todayKST, isFreeEntry,
-} from '/lib.mjs';
-import { mountAds } from '/ads.js';
-import { loadPartnerNews, partnerCardHtml, partnerInsertPositions } from '/partner.js';
+} from '/lib.mjs?v=3afd4edd86';
+import { mountAds } from '/ads.js?v=3afd4edd86';
+import { loadPartnerNews, partnerCardHtml, partnerInsertPositions } from '/partner.js?v=3afd4edd86';
 
 const LS = { theme: 'eventpick.theme.v1', view: 'eventpick.view.v1', saved: 'eventpick.saved.v1', done: 'eventpick.done.v1' };
 const state = {
@@ -26,8 +26,10 @@ const detailBody = $('#detail-body');
 const spotsEl = $('#spots');
 const spotStrip = $('#spot-strip');
 const toastEl = $('#toast');
-const filterToggle = $('#filter-toggle');
-const filterGroups = $('#filter-groups');
+const filterPanelToggle = $('#filter-panel-toggle');
+const filterPanel = $('#filter-panel');
+const filterPanelLabel = $('#filter-panel-label');
+const filterPanelIcon = $('#filter-panel-icon');
 const filterBadge = $('#filter-badge');
 const quickFree = $('#quick-free');
 const quickFreeCount = $('#quick-free-count');
@@ -252,10 +254,14 @@ function update(kind, value) {
 clearQ.addEventListener('click', () => { $('#q').value = ''; update('q', ''); $('#q').focus(); });
 $('#sort').addEventListener('change', (e) => update('sort', e.target.value));
 
-if (filterToggle) {
-  filterToggle.addEventListener('click', () => {
-    const open = filterGroups.classList.toggle('is-open');
-    filterToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+/* 검색·필터 패널 — 첫 진입은 접힌 상태(목록을 넓게), 바를 누르면 펼치고 다시 접습니다. */
+if (filterPanelToggle && filterPanel) {
+  filterPanelToggle.addEventListener('click', () => {
+    const open = filterPanel.hidden;
+    filterPanel.hidden = !open;
+    filterPanelToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if (filterPanelLabel) filterPanelLabel.textContent = open ? '검색·필터 접기' : '검색·필터 펼치기';
+    if (filterPanelIcon) filterPanelIcon.textContent = open ? '▲' : '🔍';
   });
 }
 
