@@ -14,6 +14,7 @@ import {
   parseHyundaiCard, parseKbCard, parseLotteCard, parseBrEvent, parseAladinEvent, parseNongshimEvent,
   parseBusanEvent, parseGgContest, parseIncheonEvent, PARSERS,
   parseTalkDaegu, parseTfoodNotice, parseKmaEvent, parseStampEvent, parseAcrcSurvey, parseGoodPriceNotice, periodFromText, enrichNotice,
+  isBenefitNotice, pruneStored, PRIZE_ENTRY_RE, BENEFIT_NOTICE_RE, CARD_BOARD_RE,
 } from './collect.mjs';
 import {
   register as apiRegister, login as apiLogin, logout as apiLogout, me as apiMe, changePassword as apiChangePassword, gate as apiGate,
@@ -82,7 +83,9 @@ ok('유의사항이 있는 항목 존재', data.filter((e) => e.cautions).length
 ok('응모 형태 4종 이상 등장', new Set(data.map(entryTypeOf)).size >= 4, [...new Set(data.map(entryTypeOf))].join(', '));
 ok('경품 유형 4종 모두 등장', PRIZE_TYPES.every((t) => data.some((e) => prizeTypeOf(e) === t)), JSON.stringify(PRIZE_TYPES.map((t) => [t, data.filter((e) => prizeTypeOf(e) === t).length])));
 const freeCount = data.filter(isFreeEntry).length;
-ok('무료 추첨·응모 항목 10건 이상·전체의 40% 미만', freeCount >= 10 && freeCount < data.length * 0.4, `${freeCount}/${data.length}`);
+// 2026-12-15 카드사·할인 혜택 공지를 걷어내자(202 → 52건) 구매·결제형 항목이 크게 줄어
+// 무료 응모 비중이 40%를 넘었습니다(12-15 22/52 = 42%). 상한을 60%로 두고 최소선은 그대로 봅니다.
+ok('무료 추첨·응모 항목 10건 이상·전체의 60% 미만', freeCount >= 10 && freeCount < data.length * 0.6, `${freeCount}/${data.length}`);
 const corpEvents = data.filter((e) => e.category === '기업');
 // 기업 이벤트는 월 단위로 마감·신규가 반복되어(v2.1 때 19건 → 12월 초 12건) 고정 건수 불변식은 매일 깨집니다.
 // 비중과 최소선으로 봅니다: 기업 이벤트가 12건 이상이고 전체의 35% 이상이면 보드 구성이 무너지지 않은 것으로 봅니다.
@@ -115,6 +118,27 @@ ok('sources.json URL이 모두 http(s)', sourceList.every((s) => /^https?:\/\//.
 ok('자동 수집 소스에 정부·기업이 모두 포함', new Set(sourceList.map((s) => s.category)).size >= 3, [...new Set(sourceList.map((s) => s.category))].join(', '));
 const collectText = fs.readFileSync(path.join(ROOT, 'scripts/collect.mjs'), 'utf8');
 ok('수집 스크립트에 eventhouse 파서 없음', !/eventhouse/i.test(collectText));
+
+/* 1-1. 카드사·할인 혜택 공지 필터 (2026-12-15) */
+console.log('\n[1-1] 카드사·할인 혜택 공지 필터');
+ok('카드사 항목은 응모·추첨·증정 신호가 있는 것만 남음', data.filter((e) => CARD_BOARD_RE.test(String(e.organizer || '').trim())).every((e) => PRIZE_ENTRY_RE.test(e.title)), data.filter((e) => CARD_BOARD_RE.test(String(e.organizer || '').trim()) && !PRIZE_ENTRY_RE.test(e.title)).map((e) => e.title).join(' / '));
+ok('데이터에 혜택 공지형 항목 0건', data.every((e) => !isBenefitNotice(e)), data.filter((e) => isBenefitNotice(e)).map((e) => e.title).slice(0, 3).join(' / '));
+ok('카드사 항목 3건 이상 유지(응모·추첨형)', data.filter((e) => CARD_BOARD_RE.test(String(e.organizer || '').trim())).length >= 3, `${data.filter((e) => CARD_BOARD_RE.test(String(e.organizer || '').trim())).length}건`);
+ok('필터: 무이자 할부 안내 제외', isBenefitNotice({ title: '국세·지방세 부분 무이자 할부 혜택', organizer: 'KB국민카드' }));
+ok('필터: 연회비 캐시백 제외', isBenefitNotice({ title: 'the Pink Edition3 신규 회원 연회비 캐시백 이벤트', organizer: '현대카드' }));
+ok('필터: 즉시할인·적립 공지 제외', isBenefitNotice({ title: '유니온페이 중국/일본 10% 캐시백', organizer: 'KB국민카드' }) && isBenefitNotice({ title: '쓸수록 커지는 혜택 메리 체크마스', organizer: 'KB국민카드' }));
+ok('필터: 카드사 추첨 이벤트는 유지', !isBenefitNotice({ title: '대한항공카드 이벤트 최대 1만 마일 적립 + 항공권&기프티콘 추첨', organizer: '현대카드' }));
+ok('필터: 카드사 증정·굿즈는 유지', !isBenefitNotice({ title: '두산베어스 KB카드 선수 포토카드 증정!', organizer: 'KB국민카드' }) && !isBenefitNotice({ title: '받!자! 두산베어스 굿즈 두산베어스 KB체크카드', organizer: 'KB국민카드' }));
+ok('필터: 카드사가 아닌 곳의 응모 이벤트는 유지', !isBenefitNotice({ title: '수능 끝! 버킷리스트 챌린지 — 응모하면 100% 선물', organizer: 'LG유플러스' }) && !isBenefitNotice({ title: '식품이력퀴즈 이벤트, 이력제품 찾아보자!', organizer: '식품안전정보원' }));
+ok('필터: 카드사가 아닌 곳의 포인트·쿠폰 안내는 제외', isBenefitNotice({ title: '현대카드 M포인트 50% 사용', organizer: '배스킨라빈스' }) && isBenefitNotice({ title: 'T 우주패스 구독 혜택 (모바일교환권)', organizer: '배스킨라빈스' }));
+ok('필터: 행운권 당첨 이벤트는 유지', !isBenefitNotice({ title: '배라 40주년x무신사 따자따자 무신사 행운권 100% 당첨 이벤트', organizer: '배스킨라빈스' }));
+const pruned = pruneStored([
+  { title: '신차 할부금융 다이렉트 최대 60개월로 빠르게!', organizer: 'KB국민카드', end: TODAY },
+  { title: '두산베어스 KB카드 선수 포토카드 증정!', organizer: 'KB국민카드', end: TODAY },
+  { title: '지난 이벤트', organizer: '부산광역시', end: '2026-01-01' },
+  { title: '숨은그림 찾기 이벤트', organizer: '부산광역시', end: TODAY },
+], TODAY);
+ok('prune: 혜택 공지·마감 지난 항목만 제외', pruned.removed === 2 && pruned.kept.length === 2 && pruned.kept.some((e) => /포토카드/.test(e.title)) && pruned.kept.some((e) => /숨은그림/.test(e.title)), JSON.stringify(pruned.kept.map((e) => e.title)));
 
 /* 2. 수집 파서 (실제 구조를 축약한 고정 HTML) */
 console.log('\n[2] 수집 파서');

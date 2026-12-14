@@ -46,6 +46,22 @@ export function classify(organizer = '', fallback = '공공기관') {
   return fallback;
 }
 
+/* ---------- 카드사 '혜택 공지' 걸러내기 ---------- */
+// 카드사 이벤트 목록에는 경품 응모가 아니라 연회비 캐시백·청구할인·무이자 할부·포인트 적립 같은
+// 상시 혜택 공지가 대부분 올라옵니다(2026-12-15 수집분 202건 중 카드사 141건, 그중 응모·추첨은 5건).
+// '공식 경품 이벤트' 보드라는 성격에 맞게, 참여(응모·추첨·퀴즈·증정) 신호가 없는 카드사 항목은 넣지 않습니다.
+export const PRIZE_ENTRY_RE = /(추첨|당첨|응모|퀴즈|럭키|드로우|경품|증정|선물|굿즈|포토카드|기프티콘|행운권|룰렛|방청권|응원|투표|설문|댓글|스탬프|출석|공모|참여)/;
+// 카드사가 아닌 곳(제과·서점·공공기관)의 목록에도 할인·적립 공지가 섞이므로, 혜택 어휘가 있고 참여 신호가 없으면 뺍니다.
+export const BENEFIT_NOTICE_RE = /(할인|캐시백|청구할인|무이자|할부|적립|포인트|연회비|발급|쿠폰|혜택|무료|OFF|지원금|배송비|구독|리스트|사용|세일|특전|프리패스)/;
+export const CARD_BOARD_RE = /카드$/;
+/** 응모·추첨 신호가 없는 카드사 혜택 공지, 또는 할인·적립만 알리는 일반 혜택 안내인지 */
+export function isBenefitNotice(ev = {}) {
+  const title = String(ev.title || '');
+  if (PRIZE_ENTRY_RE.test(title)) return false; // 응모·추첨·증정 신호가 있으면 경품 이벤트로 남깁니다.
+  if (CARD_BOARD_RE.test(String(ev.organizer || '').trim())) return true; // 카드사 목록은 기본이 혜택 공지입니다.
+  return BENEFIT_NOTICE_RE.test(title);
+}
+
 /* ---------- 공통 도우미 ---------- */
 export function circledSteps(text = '') {
   const out = [];
@@ -887,9 +903,12 @@ async function main() {
     } else {
       items = limited;
     }
+    const beforeFilter = items.length;
+    items = items.filter((it) => !isBenefitNotice(it));
     fetched += items.length;
     if (allOk) okLabels.add(source.id);
     console.log(`- ${source.id}: ${items.length}건 (HTTP ${status}${source.detail ? ', 상세 포함' : ''}${pageCount > 1 ? `, ${pageUrls.length}쪽` : ''})`);
+    if (beforeFilter > items.length) console.log(`  · 카드사·할인 혜택 공지 ${beforeFilter - items.length}건 제외`);
     for (const raw of items) fresh.push({ ...toEntry(raw), sourceId: source.id });
   }
 
@@ -927,15 +946,34 @@ async function main() {
   const before = db.length;
   // 수집에 성공한 소스의 자동 항목 중 이번 목록에 없는 것은 내려간 것으로 보고 뺍니다.
   const freshIds = new Set(fresh.map((e) => e.id));
-  const alive = merged.filter((e) => e.end >= today && (e.source !== '자동수집' || !okLabels.has(e.sourceId) || freshIds.has(e.id)));
+  // 예전에 들어온 혜택 공지도 같은 기준으로 함께 걷어냅니다(직접 확인 항목은 건드리지 않음).
+  const alive = merged.filter((e) => e.end >= today && (e.source !== '자동수집' || !isBenefitNotice(e)) && (e.source !== '자동수집' || !okLabels.has(e.sourceId) || freshIds.has(e.id)));
   alive.sort((a, b) => String(a.end).localeCompare(String(b.end)));
 
   fs.writeFileSync(DATA, JSON.stringify(alive, null, 2) + '\n');
   console.log(`수집 ${fetched}건 → 신규 ${added} · 갱신 ${updated} · 마감 지난 항목 정리 후 ${alive.length}건 (이전 ${before}건, 직접 확인 ${curated.length}건 유지)`);
 }
 
+/* ---------- --prune: 네트워크 없이 저장된 데이터에만 필터 적용 ---------- */
+export function pruneStored(data, todayIso = today) {
+  const kept = data.filter((e) => !isBenefitNotice(e) && e.end >= todayIso);
+  return { kept, removed: data.length - kept.length };
+}
+
+function pruneMain() {
+  const db = JSON.parse(fs.readFileSync(DATA, 'utf8'));
+  const before = db.filter((e) => e.source === '자동수집').length;
+  const { kept, removed } = pruneStored(db);
+  const after = kept.filter((e) => e.source === '자동수집').length;
+  kept.sort((a, b) => String(a.end).localeCompare(String(b.end)));
+  fs.writeFileSync(DATA, JSON.stringify(kept, null, 2) + '\n');
+  console.log(`혜택 공지 정리: ${db.length}건 → ${kept.length}건 (자동수집 ${before} → ${after}, 제외 ${removed}건)`);
+}
+
 const invokedDirectly = process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url;
-if (invokedDirectly) {
+if (invokedDirectly && process.argv.includes('--prune')) {
+  pruneMain();
+} else if (invokedDirectly) {
   main().catch((err) => {
     console.error('수집 실패:', err);
     process.exitCode = 1;
